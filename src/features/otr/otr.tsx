@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { statuses, validateIncident } from '@/operations/model'
 import type { IncidentInput, Operation, Operations } from '@/operations/model'
@@ -82,7 +83,7 @@ export function NewIncident({ update }: { update: (action: Operation) => void })
       <form className="panel incident-form" onSubmit={submit}>
         <div><Label htmlFor="unit">Unit ID</Label><Input id="unit" name="unit" required maxLength={32} placeholder="TRL-482" /></div>
         <div><Label htmlFor="location">Location</Label><Input id="location" name="location" required maxLength={120} placeholder="Calgary, AB" /></div>
-        <div><Label htmlFor="priority">Priority</Label><select id="priority" name="priority"><option>Standard</option><option>Urgent</option></select></div>
+        <div><Label htmlFor="priority">Priority</Label><Select name="priority" defaultValue="Standard"><SelectTrigger className="w-full" id="priority"><SelectValue /></SelectTrigger><SelectContent position="popper" align="start"><SelectGroup><SelectItem value="Standard">Standard</SelectItem><SelectItem value="Urgent">Urgent</SelectItem></SelectGroup></SelectContent></Select></div>
         <div><Label htmlFor="notes">Notes</Label><textarea id="notes" name="notes" rows={4} maxLength={600} /></div>
         {error && <p role="alert" className="error">{error}</p>}
         <Button type="submit">Create incident</Button>
@@ -105,10 +106,10 @@ export function IncidentDetails({ state, update }: { state: Operations; update: 
         <h2 id="details-title">Incident details</h2>
         <p className="detail-notes">{incident.notes || 'No notes added.'}</p>
         <div><Label htmlFor="status">Status</Label>
-          <select id="status" value={incident.status} onChange={(event) => {
-            const status = statuses.find((option) => option === event.currentTarget.value)
+          <Select value={incident.status} onValueChange={(value) => {
+            const status = statuses.find((option) => option === value)
             if (status) update({ type: 'status', id: incident.id, status })
-          }}>{statuses.map((item) => <option key={item}>{item}</option>)}</select>
+          }}><SelectTrigger className="w-full" id="status"><SelectValue /></SelectTrigger><SelectContent position="popper" align="start"><SelectGroup>{statuses.map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectGroup></SelectContent></Select>
         </div>
         <div className="handoff">
           <h3>Shop handoff</h3>
