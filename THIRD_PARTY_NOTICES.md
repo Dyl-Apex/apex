@@ -30,6 +30,8 @@ The dashboard refresh uses the user-supplied visual reference, unmodified Lucide
 | `vite` | 8.4.0 | MIT |
 | `vitest` | 5.1.2 | MIT |
 
+The tablet navigation side panel uses the installed Radix UI Dialog primitives for modal focus management, dismissal and scroll locking. Its local wrapper in `src/components/ui/sheet.tsx` and the panel styling were authored for this project; no additional package or registry source was downloaded.
+
 ## @fontsource/barlow / LICENSE
 
 ```text
