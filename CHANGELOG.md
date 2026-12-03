@@ -2,10 +2,31 @@
 
 ## Unreleased
 
+### 2026-12-03 — Split dashboard refinements into focused commits
+
+- Separate desktop sidebar readability, interactive workload/fleet charts, and adaptive tile layout into three dependency-ordered commits. Each commit carries its relevant tracking entries; the application source and README match the previously verified combined change. The layout commit also adds tall connection groups and all-hidden feedback.
+- Final validation repeated after reconstruction: `npm run lint`, `npm test` (6 passed), `npm run build` and `git diff --check` passed. Application source and README are identical to the original combined commit. Browser reconnection timed out in the previous verification pass; earlier visual checks and remaining limits are recorded below. No CI or deployment is claimed.
+
+### 2026-12-03 — Group connections within tall tiles
+
+- Added opt-in shape observation to `src/features/dashboard/dashboard-widget.tsx`, enabled only for Application Connections in `dashboard.tsx`. Cards at least 400px tall with height at least 85% of width use a desktop 2×2 connection grid. `src/workspace.css` groups each app's larger icon, name, connection status and full-width Test action into a bordered card. Shorter tiles retain the horizontal list; compact tablet/phone styling remains unchanged. The observer cleans up on unmount.
+- Verification: `npm run lint`, `npm test` (6 passed), `npm run build` and `git diff --check` passed. Native Brave checks at 75% zoom confirmed the tall three-tile grid, Shop Test feedback, AI Retry feedback and automatic return to the compact list with six widgets. Restored the user's three-tile arrangement. Source review covered desktop-only specificity, observer cleanup and unchanged simulated connection actions. Tablet collapsed layout was observed; expanded tablet, phone and assistive-technology checks were not repeated. No dependencies, commit, push or deployment.
+
 ### 2026-12-03 — Adapt fleet status to portrait cards
 
 - `src/features/dashboard/fleet-status-chart.tsx` now observes its actual content area and switches to portrait composition when at least 360px tall and its height reaches 90% of its width. `src/workspace.css` places a larger centered ring above the four aligned status rows, matching the supplied stacked reference. Wider cards retain the horizontal composition; the existing narrow-container layout remains available. The observer disconnects on unmount, and status interactions/data remain unchanged.
 - Verification: `npm run lint`, `npm test` (6 passed), `npm run build` and `git diff --check` passed. Native Brave checks at 75% zoom confirmed the tall three-tile portrait view, selecting In repair to display 48, automatic horizontal reflow with two wider tiles and restoration of the user's three-tile view with the default 348 center. Source review covered observer cleanup and CSS precedence. Mobile, assistive technology and reduced-motion behavior were not rechecked; no dependencies, commit, push or deployment.
+
+### 2026-12-03 — Close the remaining dashboard gaps
+
+- Replaced masonry packing with balanced complete rows in `src/workspace.css`. Five visible tiles now form three cards above two wider cards; four form a two-by-two grid. Smaller desktop layouts use two columns and widen an odd final card across the row. The desktop grid uses the available viewport height while allowing content to scroll on shorter screens. Charts and list rows expand with their cards, closing both uneven column tails and the large unused bottom area.
+- Simplified `src/features/dashboard/dashboard-widget.tsx` to a stable wrapper: layout no longer needs per-card height observers or inline row spans. Tablet/phone retain their compact expandable lists. Updated README guidance. This supersedes the natural-height masonry behavior in the preceding entry.
+- Verification: `npm run lint`, `npm test` (6 passed), `npm run build` and `git diff --check` passed. Native Brave checks at the existing 75% zoom covered five and six tiles on the maximized desktop, two-column resizing, an odd full-width final tile and compact tablet layout. Restored the maximized five-tile view with Incoming Units hidden. No visible overlap or horizontal overflow was observed. Source review covered one through six visible tiles, breakpoint specificity, stable component ownership and removal of the height observer. Phone, assistive-technology and full OTR workflow checks were not repeated. No dependencies, commit, push or deployment.
+
+### 2026-12-03 — Automatically repack dashboard tiles
+
+- Replaced fixed widget columns in `src/features/dashboard/dashboard.tsx` with independent tiles. `dashboard-widget.tsx` observes each card's content height, and `src/workspace.css` uses dense grid placement to fill space beneath shorter cards when filters, visibility or viewport width change. Desktop uses three columns above 1440px and two below, with full-width single-tile layouts; tablet and phone retain their expandable vertical lists. Cards keep their natural height and stable React ownership during repacking. Added feedback when every widget is hidden and updated README layout guidance.
+- Verification: `npm run lint` passed; `npm test` passed all 6 tests; `npm run build` passed; `git diff --check` passed. Native Brave checks at the existing 75% zoom covered three- and two-column layouts, tablet and phone resizing, hiding Incoming Units, shrinking Priority Center through its type filter, a full-width single tile and the all-hidden message. Restored all filters and the five-tile preview with Incoming Units hidden. No visible overlap or horizontal overflow was observed. Uneven bottom edges remain natural for differently sized cards; tiles are not stretched to fill the screen. No new dependencies, workflow/persistence changes, remote CI or deployment.
 
 ### 2026-12-03 — Upgrade the fleet status donut
 
