@@ -10,6 +10,10 @@
 
 - Added strict TypeScript coverage for Vite/Vitest and a separate referenced browser-test project for Playwright and optional local tests. Updated the source-package allowlist for the new config. Configuration inclusion was confirmed with `tsc --listFilesOnly`; the integrated build passed. The browser suite is local-only and unavailable in a clean clone without those files.
 
+### 2026-12-05 — Prepare the linked editable operations workflow
+
+- Kept domain transitions, validated migration, storage conflict handling, editing ownership and their UI callers together. Dashboard summaries and record-specific review links share the operations state. Integrated lint and all 42 unit tests passed; the build passed. Responsive browser results are recorded in the final verification entry.
+
 ### 2026-12-05 — Keep assessment folders and TODO local
 
 - Added root-scoped `/docs/`, `/e2e/` and `/TODO.md` exclusions in `.gitignore` at the user's request. These currently untracked files remain on disk; future clones will not receive these documentation/browser-test files through Git. Existing source packaging remains unchanged.
@@ -20,12 +24,44 @@
 - Updated `.gitignore` to explicitly match dependency/build directories and exclude coverage, Playwright blob reports, disposable Vite/Vitest/package-manager caches, TypeScript build metadata, local AWS configuration and Windows metadata. Retained existing private-tool, environment and artifact exclusions; source, tests, scripts, documentation and lockfiles remain eligible for Git.
 - Verification: `git check-ignore --quiet --no-index` passed 27 generated/private path checks and 12 source/config/documentation inclusion checks; `git ls-files -ci --exclude-standard` found no tracked files matching ignore rules. `git diff --check` passed. Reviewed the ignore-rule diff; no application behavior changed, so application tests/build were not rerun. No files deleted or untracked, commit or push.
 
+### 2026-12-05 — Complete local incident and Shop workflow improvements (E1–E6)
+
+- OTR now searches unit/location and sorts newest/oldest/urgent first while preserving URL filters. Shared create/edit fields retain validation, preserve correctable entries and support cancel/focus return. Queues and details show creation time and a compact reference with expandable full identity for sharing. Status, creation, edit and handoff results use explicit accessible feedback.
+- Shop adds exact work-order detail routes and reversible Queued/In progress/Completed states, independent of roadside status. Completion removes its unfinished-job contribution; total Work Orders includes completed orders. Source links remain intact. Existing prototype policy is explicit: resolved incidents can transfer once, transferring preserves roadside status, and reopening is allowed. Estimates, inventory and invoicing remain outside the prototype.
+- Domain operations validate runtime inputs, preserve IDs/timestamps/links on edit, and append events atomically only for accepted changes. Consequential domain and queue/handover regression tests cover retries, no-ops, invalid input, lifecycle and empty/filter combinations. Verification: current local lint, 42 unit tests and TypeScript/Vite build passed; see the final acceptance entry for browser results and limitations. No production backend or external service added.
+
+### 2026-12-05 — Record activity, reporting and record-specific review links (F1–F3, F5–F6, G7)
+
+- Dashboard priorities now derive from exact active incidents and unfinished orders; they change or disappear with resolution, handoff or completion. Recent Activity and the Activity timeline use recorded local events and exact source links, with stable reverse operation order even if clocks move. Legacy data has no fabricated history. Samples remain separately labelled.
+- Activity provides seven UTC calendar-day action counts anchored to the day the page opens. All events remain until confirmed reset; displayed event times use the browser timezone. These counts are recorded actions, not reconstructed historical job totals. Workload/KPI sparklines remain explicit fixed illustrations.
+- Rail can inspect one fictional reefer alert to prepare a handover; no safety thresholds or live action are invented. AI builds a deterministic linked handover of urgent incidents and unfinished orders, labels the simulation and warns when a displayed snapshot becomes stale. Extracted queue, history and handover helpers clarify ownership without changing the stack or broadly rewriting the inherited CSS cascade.
+- Verification: 2 queue, 4 operational-history and 2 handover tests pass within the 42-test suite; lint and build pass. Browser matrix and remaining hardware/accessibility limits are recorded separately. User text remains JSX text; the existing shadcn chart CSS injection receives static developer-owned chart configuration only.
+
+### 2026-12-05 — Migrate local snapshots and protect editing/reset boundaries (G1–G3, G8)
+
+- Storage keeps its original key and writes version 2. Valid version-1 snapshots preserve incident/order identity, migrate orders to Queued and begin with empty recorded history. Unsupported or invalid snapshots fall back visibly without automatic overwriting. Validation checks unique IDs, order/source relationships, event references and transfer-event destinations.
+- One Web Locks lease permits a single editing tab per origin. Additional tabs and browsers without that API are explicitly read-only; closing the writer and reloading another acquires fresh records. A comparison against the exact loaded raw snapshot prevents unexpected saved-data changes being silently overwritten. Failed saves keep usable in-tab state with an explicit reload-loss warning. Development StrictMode acquisition skips its disposed first effect request.
+- Settings adds reset with a separate confirm/cancel step, focus return and status feedback. It replaces only this application's snapshot with starter records and empty history. Save failures remain visible and do not claim persistence.
+- Verification: 12 targeted storage boundary tests and 9 domain tests pass, including legacy migration, malformed/duplicate/broken snapshots, unavailable storage, save failures, stale writes and invalid/repeated actions. Final browser fault/concurrency/reset checks are recorded in the final acceptance entry. No cross-device synchronization or production concurrency is claimed.
+
 ### 2026-12-05 — Add repeatable browser checks and measured performance budgets (G4, G6)
 
 - Added pinned Playwright Test 1.59.1, isolated browser fixtures, explicit Chromium/Firefox/WebKit projects and `npm run test:e2e`. Vitest discovery stays scoped to source unit tests. Browser traces/screenshots are ignored. The exact version matches the installed official test browser builds; a newer build download was cancelled after slow transfer, so this is a defined test matrix rather than a claim about the latest browsers.
 - Added `npm run measure:performance` for cold production-preview desktop/phone loads, lazy sparkline loading, expanded chart bounds and 500-incidents/100-orders/600-events fixtures. Initial Chromium 147.0.7727.15 observations: fresh desktop/phone LCP 728/412 ms, encoded JS 244790/154719 bytes; volume desktop/phone LCP 872/528 ms and queue rendering 662/758 ms. No page/chart/queue overflow or console errors; compact loads omit the sparkline chunk until desktop resize.
 - Set measured growth budgets of 300000/190000 encoded JS bytes and 500000/360000 resource-transfer bytes for desktop/compact; lab LCP and 500-record queue time have advisory 1500 ms thresholds. These are unthrottled workstation observations, not field Core Web Vitals or production guarantees. No bottleneck justified speculative optimization. The final acceptance entry records the successful script rerun and complete browser matrix.
 - npm installation audit reported zero vulnerabilities; notices include the developer-only Apache-2.0 Playwright dependency. No CI or remote configuration was changed because the user selected local assessment/prototype scope.
+
+### 2026-12-05 — Clarify dashboard samples and review actions (B1–B3, B5)
+
+- Dashboard, OTR and Shop now explain fixed sample contributions versus editable browser-local records. Work Orders and Attention Items names match their measures; open calls link to active incidents. Priority shortcuts reflect local records, omit empty urgent/handoff rows and report actual urgent counts. Removed unsupported invoicing/ETA claims, drag cues, static activity sort cues and connection claims; AI opens a sample and service controls explicitly simulate/explain.
+- Added visible context to arrivals, activity, workload and fleet widgets, and informative widget menus. Updated shared CSS for readable captions; browser testing caught and fixed a squeezed desktop heading. No dependencies, domain operations or stored schema changed.
+- Verification after final source fixes: `npm run lint` passed; `npm test` passed all 16 tests in 4 files; `npm run build` passed TypeScript and Vite. `git diff --check` passed. Independent read-only review found misleading fixed high-priority rows, now corrected; suspected application-caption overflow did not reproduce (all captions remained within their cards at 1101px; card scroll widths matched at 1101/1280/1920px).
+- ChatGPT in-app browser against the existing localhost Vite server: checked all app/workspace navigation destinations, back/forward, unknown hash/reload/recovery and missing-incident recovery. Checked dashboard page width at 320×700, 390×844, 768×1024, 1100×800, 1101×800, 1280×720 and 1920×1080 without horizontal overflow. Rechecked corrected desktop heading at 1280×900, urgent-only filtering, information popup and simulated-service feedback. At 390×844 expanded workload, selected Monday, dismissed via Escape and confirmed focus returned to Monday. No captured console warnings/errors. These are scoped smoke checks, not the complete A/C acceptance matrices; no new incident journey, storage-failure UI, screen-reader, real touch/pen, forced-colours, reduced-motion or cross-browser pass was completed. Existing demo records were preserved.
+
+### 2026-12-05 — Clarify period and Activity controls (B4, B5, F4)
+
+- Replaced the single-option reporting selector with wrapping sample-period text that explicitly says local records are not date-filtered. Replaced the notification bell/unread dot with an Activity shortcut. Changed `src/app/shell.tsx` and its styles in `src/workspace.css`; preserved navigation and shared underline focus.
+- Verification: the final lint, 16 tests, build and diff checks above passed; browser snapshots confirmed static period context on desktop/phone and the Activity destination. No unread/read service is implied or implemented.
 
 ### 2026-12-04 — Verify focused commits for publication
 

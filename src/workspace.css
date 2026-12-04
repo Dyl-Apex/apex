@@ -212,8 +212,7 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
 .brand strong { font-weight: 500; font-size: 18px; letter-spacing: 3px; line-height: 1; }
 .profile-name { text-align: left; }
 .profile-name small { display: block; font-size: .8em; color: #b8bec3; margin-top: 3px; }
-.notification-bell { position: relative; margin-right: 24px; }
-.notification-bell i { position: absolute; width: 6px; height: 6px; background: #ff363e; border-radius: 50%; right: 1px; top: -2px; }
+.activity-shortcut { position: relative; margin-right: 24px; }
 .desktop-dashboard { display: grid; gap: 14px; }
 .dashboard-hero { display: block; padding: 0; min-height: 70px; }
 .dashboard-hero h1 { font-size: 30px; letter-spacing: -.5px; }
@@ -399,9 +398,8 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
   .account-control { gap: .7rem; font-size: .72rem; }
   .account-control > svg { width: .9rem; height: .9rem; margin-left: .4rem; }
   .avatar { width: 2.2rem; height: 2.2rem; font-size: .8rem; }
-  .notification-bell { margin-right: 2rem; padding-right: 1rem; border-right: 1px solid #ffffff13; }
-  .notification-bell svg { width: 1.25rem; height: 1.25rem; }
-  .notification-bell i { width: .45rem; height: .45rem; right: 1rem; }
+  .activity-shortcut { margin-right: 2rem; padding-right: 1rem; border-right: 1px solid #ffffff13; }
+  .activity-shortcut svg { width: 1.25rem; height: 1.25rem; }
   .desktop-dashboard { gap: .8rem; }
   .dashboard-hero { min-height: 3.45rem; }
   .dashboard-hero h1 { font-size: 1.65rem; letter-spacing: -.025rem; }
@@ -645,9 +643,8 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
   .account-bar { top: -60px; right: 32px; height: 44px; gap: 12px; }
   .profile-name, .account-control > svg { display: none; }
   .account-bar .avatar { width: 40px; height: 40px; font-size: 14px; }
-  .notification-bell { display: grid; place-items: center; margin: 0; padding: 0; width: 44px; height: 44px; border: 0; }
-  .notification-bell svg { width: 22px; height: 22px; }
-  .notification-bell i { right: 9px; top: 8px; }
+  .activity-shortcut { display: grid; place-items: center; margin: 0; padding: 0; width: 44px; height: 44px; border: 0; }
+  .activity-shortcut svg { width: 22px; height: 22px; }
   .content { padding: 12px 36px 32px; }
   .desktop-dashboard { min-height: auto; gap: 20px; grid-template-rows: none; }
   .dashboard-hero { min-height: auto; padding: 0; }
@@ -720,8 +717,8 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
   .tablet-brand small { font-size: 6px; letter-spacing: 2px; margin-top: 3px; }
   .tablet-explore { display: none; }
   .account-bar { top: -52px; right: 14px; height: 40px; gap: 8px; }
-  .notification-bell { width: 40px; height: 40px; }
-  .notification-bell svg { width: 20px; height: 20px; }
+  .activity-shortcut { width: 40px; height: 40px; }
+  .activity-shortcut svg { width: 20px; height: 20px; }
   .account-bar .avatar { width: 32px; height: 32px; font-size: 12px; }
   .content { padding: 6px 16px calc(88px + env(safe-area-inset-bottom)); }
   .desktop-dashboard { gap: 12px; }
@@ -831,32 +828,24 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
   .chart-touch-hint { display: inline; }
 }
 
-/* The dashboard period sits beside notifications in the shared account row. */
-.dashboard-hero { min-height: auto; padding-right: 24rem; }
+/* Sample context stays readable outside the compact account toolbar. */
+.desktop-dashboard .dashboard-hero { display: block; min-height: auto; padding-right: 14rem; }
 .dashboard-heading-meta { margin-top: 8px; }
 .dashboard-heading-meta p { margin: 0; }
-.dashboard-period { flex: none; }
-.dashboard-period .dashboard-select { width: 168px; height: 36px; min-height: 36px; padding: 6px 10px; font-size: 13px; }
-.dashboard-period .date-select-label { gap: 8px; }
-.dashboard-period .date-select-label > svg { width: 16px; height: 16px; }
-.account-bar:has(.dashboard-period) { gap: 16px; }
-.account-bar:has(.dashboard-period) .notification-bell { margin-right: 8px; }
+.dashboard-period { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; max-width: 100%; color: #b8bec5; font-size: 13px; line-height: 1.45; }
+.dashboard-period > svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+.dashboard-period > span { min-width: 0; overflow-wrap: anywhere; }
+.sample-context, .summary-context { color: #b8bec5; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; flex: none; }
+.sample-context { padding: 7px 12px; }
+.summary-context { margin: 0; }
+.dashboard-hero > .summary-context { display: block; margin-top: 6px; color: #b8bec5; font-size: 12px; line-height: 1.45; }
 @media (max-width: 1100px) {
-  .dashboard-hero { padding-right: 0; }
+  .desktop-dashboard .dashboard-hero { padding-right: 0; }
   .dashboard-compact-heading { display: inline; }
-  .dashboard-period .dashboard-select { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; border: 0; background: transparent; box-shadow: none; }
-  .dashboard-period .dashboard-select:hover { background: #ffffff09; }
-  .dashboard-period [data-slot="select-value"], .dashboard-period .dashboard-select > svg { display: none; }
-  .dashboard-period .date-select-label { gap: 0; }
-  .dashboard-period .date-select-label > svg { width: 22px; height: 22px; }
-  .shell:has(.dashboard-period) .tablet-explore { margin-right: 176px; }
-  .account-bar:has(.dashboard-period) .notification-bell { margin-right: 0; }
 }
 @media (max-width: 700px) {
   .dashboard-heading-meta { margin-top: 4px; }
-  .account-bar:has(.dashboard-period) { gap: 6px; }
-  .account-bar:has(.dashboard-period) .notification-bell { width: 36px; }
-  .dashboard-period .date-select-label > svg { width: 20px; height: 20px; }
+  .dashboard-period { font-size: 12px; margin-bottom: 10px; }
 }
 
 /* The accent follows the outer corner, then curves into the shorter lower edge. */
@@ -873,4 +862,26 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
 @media (forced-colors: active) {
   :root :is(a, button, input, select, textarea, [tabindex="0"], [role="combobox"], [role="menuitem"], [role="option"]):not(svg *):focus-visible { border-block-end: 2px solid Highlight; }
   .chart-detail-close::before { background: ButtonText; }
+}
+
+/* Prototype workflow controls: wrap naturally without introducing interaction frames. */
+.queue-controls { display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; align-items: end; }
+.queue-controls > div { display: grid; gap: 7px; min-width: 0; flex: 1 1 220px; }
+.queue-controls input { width: 100%; }
+.queue-controls label { color: #d4d8de; }
+.queue-count, .incident-meta, .record-metadata { color: #b8bec5; font-size: 13px; line-height: 1.5; }
+.queue-count { padding: 0 16px 12px; }
+.incident-reference, .record-reference { overflow-wrap: anywhere; min-width: 0; }
+.incident-reference summary, .record-reference summary { cursor: pointer; padding-block: 8px; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.success { color: #9ae5c1; }
+.reset-confirmation { display: grid; gap: 12px; padding-block: 16px; border-block-start: 1px solid #ffffff20; }
+.records li > *, .records li a { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .queue-controls { gap: 12px; }
+  .queue-controls > div { flex-basis: 100%; }
+  .form-actions > button, .form-actions > a { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  .success, .sample-context, .summary-context { color: CanvasText; }
 }
