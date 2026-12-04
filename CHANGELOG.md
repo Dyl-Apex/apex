@@ -22,6 +22,10 @@
 
 - Kept shared status presentation, all consumers, text reflow and third-party attribution together. Integrated lint, 42 unit tests and build passed; final browser evidence is recorded separately.
 
+### 2026-12-05 — Prepare compact Priority Center previews independently
+
+- Isolated the three-row preview, expansion, filter reset, exact-record row links and responsive styling. Integrated lint, 42 unit tests and build passed; final browser evidence is recorded separately.
+
 ### 2026-12-05 — Keep assessment folders and TODO local
 
 - Added root-scoped `/docs/`, `/e2e/` and `/TODO.md` exclusions in `.gitignore` at the user's request. These currently untracked files remain on disk; future clones will not receive these documentation/browser-test files through Git. Existing source packaging remains unchanged.
@@ -31,6 +35,13 @@
 
 - Updated `.gitignore` to explicitly match dependency/build directories and exclude coverage, Playwright blob reports, disposable Vite/Vitest/package-manager caches, TypeScript build metadata, local AWS configuration and Windows metadata. Retained existing private-tool, environment and artifact exclusions; source, tests, scripts, documentation and lockfiles remain eligible for Git.
 - Verification: `git check-ignore --quiet --no-index` passed 27 generated/private path checks and 12 source/config/documentation inclusion checks; `git ls-files -ci --exclude-standard` found no tracked files matching ignore rules. `git diff --check` passed. Reviewed the ignore-rule diff; no application behavior changed, so application tests/build were not rerun. No files deleted or untracked, commit or push.
+
+### 2026-12-05 — Reduce Priority Center crowding
+
+- Priority Center now previews three matching items with Show more/Show fewer and an accurate visible/total count. Filters and sorting apply before the preview limit and reset expansion. Default priority ordering keeps local records ahead of the sample Rail item; no records or dashboard counts are removed or changed.
+- Shortened repeated titles to unit IDs and concise source/context subtitles. Shop items show their actual Queued/In progress status instead of repeating REVIEW. Replaced each icon-disc/text/badge/button combination with one full-row source link, a plain icon, compact status badge and chevron; rows have more vertical space and preserve visible accent-text focus. Accessible names include source, unit and status, and unexpanded items leave the tab order.
+- Changed `dashboard.tsx`, presentation metadata in `operational-history.ts`, and scoped Priority Center CSS only; no domain/storage change. Added `e2e/priority-center.spec.ts` covering three-item previews, expansion/collapse, filters, exact record links and keyboard activation at 320/390/768/1280px. Visually inspected captured 390px/1280px component screenshots using isolated fictional records.
+- Verification: `npm run lint` passed; `npm test` passed all 42 unit tests; `npm run build` passed TypeScript/Vite; `npm run test:e2e -- --grep "priority preview|CSS text|complete editable workflow"` passed all 27 affected Chromium/Firefox/WebKit checks (exit 0), including phone/desktop workflows and 200% text enlargement. `git diff --check` passed. Independent read-only review found no actionable issue with visibility, navigation, filters, ranking, counts or focus styling. Updated README and local source package; no commit, push or publication.
 
 ### 2026-12-05 — Adopt compact Shadcn Studio dot/small badge patterns
 

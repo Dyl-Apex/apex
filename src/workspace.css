@@ -911,3 +911,22 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
   .status-badge-dot { background: CanvasText; }
 }
 .incident-form [role="combobox"]:has(.status-badge) { height: auto; min-height: 32px; padding-block: 3px; }
+
+/* Priority previews keep one action per row and leave room to scan. */
+.priority-widget .priority-rows { flex: 0 0 auto; padding-bottom: 0; }
+.priority-widget .priority-rows > li { display: block; flex: 0 0 auto; min-height: 0; padding: 0; }
+.priority-row-link { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 16px; align-items: center; gap: 12px; min-height: 72px; padding: 15px 4px; }
+.priority-row-link .record-copy { grid-column: auto; overflow-wrap: anywhere; }
+.priority-row-link .record-copy strong { font-size: 14px; line-height: 20px; }
+.priority-row-link .record-copy > span { margin-top: 3px; font-size: 12px; line-height: 18px; color: #aebbc5; }
+.priority-row-icon { width: 20px; height: 20px; color: #aebbc5; }
+.priority-row-arrow { width: 16px; height: 16px; color: #82929f; }
+.priority-row-link:hover .record-copy strong { color: #ffb4bb; }
+:root .priority-row-link:focus-visible .record-copy :is(strong, span) { color: var(--keyboard-focus-color); }
+.priority-list-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 16px 10px; color: #aebbc5; font-size: 12px; }
+.priority-list-toggle { min-height: 40px; padding: 6px 0; border: 0; background: none; color: #ffb4bb; cursor: pointer; }
+@media (max-width: 700px) {
+  .priority-row-link { grid-template-columns: 18px minmax(0, 1fr) auto 14px; gap: 8px; padding-block: 16px; }
+  .priority-row-icon { width: 18px; height: 18px; }
+  .priority-row-arrow { width: 14px; height: 14px; }
+}
