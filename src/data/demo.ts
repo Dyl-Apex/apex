@@ -4,6 +4,15 @@ import type { Operations } from '@/operations/model'
 // Keep these baselines shared by the dashboard summaries and application cards.
 export const sampleSummary = { workOrders: 127, shopJobs: 17, openCalls: 10, overdue: 5, unitsInService: 348 }
 
+// Six fictional prior-day counts. Sparklines append the current domain count;
+// these samples are illustrations, not a history of the browser's local edits.
+export const sampleKpiHistory = {
+  workOrders: [112, 116, 114, 120, 119, 124],
+  openCalls: [16, 15, 17, 14, 15, 13],
+  overdue: [4, 5, 4, 5, 7, 5],
+  unitsInService: [336, 339, 338, 342, 341, 345],
+} as const
+
 export const railSamples = [
   { unit: 'RF-118', detail: 'Repair complete · Railroad confirmation pending', status: 'Rail hold' },
   { unit: 'RF-207', detail: 'Temperature: -12 C · Fuel: 24%', status: 'Check required' },

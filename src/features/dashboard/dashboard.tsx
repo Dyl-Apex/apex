@@ -1,16 +1,17 @@
 import { useId, useState, type ReactNode } from 'react'
-import { ArrowRight, Boxes, Check, ChevronDown, ChevronRight, CircleCheck, Clock, FileText, GripVertical, Grid2X2, MoreHorizontal, MoreVertical, Settings2, TramFront, Truck, Wrench } from 'lucide-react'
+import { ArrowRight, Boxes, Check, ChevronDown, ChevronRight, CircleCheck, Clock, FileText, GripVertical, MoreHorizontal, MoreVertical, Settings2, TramFront, Truck, Wrench } from 'lucide-react'
 import { Popover } from 'radix-ui'
 import { Link } from 'react-router'
 import { Card } from '@/components/ui/card'
 import { Select as SelectRoot, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { apps } from '@/app/catalog'
-import { railSamples, sampleSummary } from '@/data/demo'
+import { railSamples, sampleKpiHistory, sampleSummary } from '@/data/demo'
 import type { Operations } from '@/operations/model'
 import { WorkloadChart } from './workload-chart'
 import { FleetStatusChart } from './fleet-status-chart'
 import { DashboardWidget } from './dashboard-widget'
+import { KpiSparkline } from './kpi-sparkline'
 
 const incoming = [
   { unit: 'TR-204', source: 'OTR', expected: '10:30 AM', path: '/otr', delayed: false },
@@ -45,8 +46,8 @@ export function Applications({ state, standalone = true }: { state: Operations; 
   return <>
     {standalone && <div className="page-heading"><div><h1>Applications</h1><p>Your operations, connected in one workspace. Counts include fictional sample jobs.</p></div></div>}
     <section aria-label="Apex Applications" className="applications-panel panel">
-      <div className="applications-heading"><Grid2X2 aria-hidden="true" /><h2>Apex Applications</h2></div>
-      <div className="apps">{apps.map(({ name, path, icon: Icon }) => <Card key={path} className={`app-card ${path === '/ai' ? 'app-disconnected' : ''}`}><Link to={path} aria-label={`Open ${name}`}><div className="app-card-heading"><Icon className="app-icon" strokeWidth={1.35} aria-hidden="true" /><div><h3><span className="full-label">{name}</span><span className="compact-label">{name.replace('Apex ', '')}</span></h3><span className="app-status"><i className={appStatus[path].tone} aria-hidden="true" /><span className="full-label">{appStatus[path].text}</span><span className="compact-label">{path === '/shop' ? `${sampleSummary.shopJobs + state.workOrders.length} jobs` : path === '/rail' ? `${railSamples.length} alert${railSamples.length === 1 ? '' : 's'}` : path === '/otr' ? `${sampleSummary.openCalls + active.length} calls` : 'Offline'}</span></span></div><ChevronRight className="app-chevron" aria-hidden="true" /></div><span className="open-app">Open<MoreVertical aria-hidden="true" /></span></Link></Card>)}</div>
+      <div className="applications-heading"><h2>Apex Applications</h2></div>
+      <div className="apps">{apps.map(({ name, path, icon: Icon }) => <Card key={path} className={`app-card ${path === '/ai' ? 'app-disconnected' : ''}`}><Link to={path} aria-label={`Open ${name}`}><div className="app-card-heading"><Icon className="app-icon" strokeWidth={1.35} aria-hidden="true" /><div><h3><span className="full-label">{name}</span><span className="compact-label">{name.replace('Apex ', '')}</span></h3><span className="app-status"><i className={appStatus[path].tone} aria-hidden="true" /><span className="full-label">{appStatus[path].text}</span><span className="compact-label">{path === '/shop' ? `${sampleSummary.shopJobs + state.workOrders.length} jobs` : path === '/rail' ? `${railSamples.length} alert${railSamples.length === 1 ? '' : 's'}` : path === '/otr' ? `${sampleSummary.openCalls + active.length} calls` : 'Offline'}</span></span></div><ChevronRight className="app-chevron" aria-hidden="true" /></div><span className="open-app"><span className="desktop-app-action">{path === '/ai' ? 'Connect' : 'Open app'}</span><span className="compact-app-action">Open</span><ArrowRight className="desktop-app-action" aria-hidden="true" /><MoreVertical className="compact-app-action" aria-hidden="true" /></span></Link></Card>)}</div>
     </section>
   </>
 }
@@ -74,11 +75,11 @@ export function Dashboard({ state }: { state: Operations }) {
       </div>
     </header>
     <section className="kpi-grid" aria-label="Operations summary including sample jobs">{[
-      { label: 'Active Work Orders', shortLabel: 'WO', value: sampleSummary.workOrders + state.workOrders.length, trend: '+12%', icon: Wrench, path: '/shop', bad: false },
-      { label: 'Open Calls', shortLabel: 'Calls', value: sampleSummary.openCalls + active.length, trend: '−25%', icon: Truck, path: '/otr', bad: false },
-      { label: 'Overdue Items', shortLabel: 'Overdue', value: sampleSummary.overdue + urgent.length, trend: '+50%', icon: Clock, path: '/otr?filter=urgent', bad: true },
-      { label: 'Units In Service', shortLabel: 'In Service', value: sampleSummary.unitsInService, trend: '+3%', icon: Boxes, path: '/incoming', bad: false },
-    ].map(({ label, shortLabel, value, trend, icon: Icon, path, bad }) => <Link className="kpi-card" to={path} key={label}><Icon aria-hidden="true" /><div><h2><span className="full-label">{label}</span><span className="compact-label">{shortLabel}</span></h2><strong>{value}</strong><span className={`trend ${bad ? 'negative' : ''}`}>⌃ {trend}</span></div></Link>)}</section>
+      { label: 'Active Work Orders', shortLabel: 'WO', value: sampleSummary.workOrders + state.workOrders.length, history: sampleKpiHistory.workOrders, icon: Wrench, path: '/shop', bad: false },
+      { label: 'Open Calls', shortLabel: 'Calls', value: sampleSummary.openCalls + active.length, history: sampleKpiHistory.openCalls, icon: Truck, path: '/otr', bad: false },
+      { label: 'Overdue Items', shortLabel: 'Overdue', value: sampleSummary.overdue + urgent.length, history: sampleKpiHistory.overdue, icon: Clock, path: '/otr?filter=urgent', bad: true },
+      { label: 'Units In Service', shortLabel: 'In Service', value: sampleSummary.unitsInService, history: sampleKpiHistory.unitsInService, icon: Boxes, path: '/incoming', bad: false },
+    ].map(({ label, shortLabel, value, history, icon: Icon, path, bad }) => <Link className="kpi-card" to={path} key={label}><Icon aria-hidden="true" /><div><h2><span className="full-label">{label}</span><span className="compact-label">{shortLabel}</span></h2><strong>{value}</strong><KpiSparkline label={label} history={history} value={value} negative={bad} /></div></Link>)}</section>
     <Applications state={state} standalone={false} />
     <div className="dashboard-widgets" data-count="6">
       <DashboardWidget><WidgetPanel className="panel priority-widget" title="Priority Center" badge={`HIGH (${rows.filter(row => row.tone === 'high').length})`}><WidgetHeader title="Priority Center" /><div className="widget-filters"><Select label="Priority item type" value={source} onChange={setSource}><SelectItem value="All types">All types</SelectItem><SelectItem value="Shop">Shop</SelectItem><SelectItem value="Rail">Rail</SelectItem><SelectItem value="OTR">OTR</SelectItem></Select><Select label="Priority item urgency" value={priority} onChange={setPriority}><SelectItem value="All priorities">All priorities</SelectItem><SelectItem value="Urgent">Urgent</SelectItem><SelectItem value="Standard">Standard</SelectItem></Select><Select label="Priority sort" value={sort} onChange={setSort}><SelectItem value="Priority">Sort: Priority</SelectItem><SelectItem value="Title">Sort: Title</SelectItem></Select></div><ul className="priority-rows">{rows.map(({ title, detail, tone, badge, action, path, icon: Icon }) => <li key={title}><span className="record-icon"><Icon aria-hidden="true" /></span><div className="record-copy"><strong>{title}</strong><span>{detail}</span></div><span className={`priority ${tone}`}>{badge}</span><Link className="row-action" to={path}>{action}</Link></li>)}</ul>{!rows.length && <p className="empty">No matching priority items.</p>}</WidgetPanel></DashboardWidget>
