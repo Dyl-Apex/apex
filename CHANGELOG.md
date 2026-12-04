@@ -14,6 +14,10 @@
 
 - Kept domain transitions, validated migration, storage conflict handling, editing ownership and their UI callers together. Dashboard summaries and record-specific review links share the operations state. Integrated lint and all 42 unit tests passed; the build passed. Responsive browser results are recorded in the final verification entry.
 
+### 2026-12-05 — Prepare accent-text keyboard focus independently
+
+- Isolated the shared focus, profile-menu and SVG chart-label changes from workflow and status presentation. Integrated lint, 42 unit tests and build passed; browser checks and remaining device limitations are recorded in the final verification entry.
+
 ### 2026-12-05 — Keep assessment folders and TODO local
 
 - Added root-scoped `/docs/`, `/e2e/` and `/TODO.md` exclusions in `.gitignore` at the user's request. These currently untracked files remain on disk; future clones will not receive these documentation/browser-test files through Git. Existing source packaging remains unchanged.
@@ -23,6 +27,13 @@
 
 - Updated `.gitignore` to explicitly match dependency/build directories and exclude coverage, Playwright blob reports, disposable Vite/Vitest/package-manager caches, TypeScript build metadata, local AWS configuration and Windows metadata. Retained existing private-tool, environment and artifact exclusions; source, tests, scripts, documentation and lockfiles remain eligible for Git.
 - Verification: `git check-ignore --quiet --no-index` passed 27 generated/private path checks and 12 source/config/documentation inclusion checks; `git ls-files -ci --exclude-standard` found no tracked files matching ignore rules. `git diff --check` passed. Reviewed the ignore-rule diff; no application behavior changed, so application tests/build were not rerun. No files deleted or untracked, commit or push.
+
+### 2026-12-05 — Remove white focus highlights across the platform
+
+- Removed the shared inset white bottom shadow that caused the screenshot's focus highlight. Shared focus rules now suppress focus-added outlines/shadows across inputs, textareas, buttons, links, summaries and menu/select controls, including portalled primitives. Removed the default base outline tint and Select item focus backgrounds; profile menu highlighting uses text styling. Ordinary component borders, validation and meaningful navigation/selection states remain.
+- Keyboard focus uses accent-coloured italic text and associated labels; chart day/fleet labels follow the same treatment instead of underlining. Forced colours use system LinkText with the same non-frame cue. Programmatic main/drawer focus does not restyle all descendant text. Updated README/TODO interaction guidance and local ignored project guidance to match the user's new direction.
+- Added a browser regression covering search/input/textarea/button/select/menu/chart focus, unchanged input border, no outline/shadow and visible text/label cues. Updated the keyboard journey's old white-shadow expectation and checked skip-link focus scope. Final verification: `npm run lint` passed; `npm test` passed all 42 unit tests; `npm run build` passed TypeScript/Vite; `npm run test:e2e -- --grep "platform focus|keyboard-only|keyboard drawer|compact chart|forced"` passed 14 affected checks across Chromium/Firefox/WebKit, with the existing Windows-WebKit full keyboard-link limitation explicitly skipped once (exit 0). `git diff --check` passed. The full prototype matrix and performance measurements below predate this styling change and were not repeated for it.
+- Separate final review of the focus selectors, chart labels, primitive styles and documentation found no remaining issue. No dependencies or workflow/domain behavior changed. Refreshed the local source ZIP/manifest; no commit, push or publication.
 
 ### 2026-12-05 — Complete local incident and Shop workflow improvements (E1–E6)
 

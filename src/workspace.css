@@ -110,7 +110,7 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
 .floating-panel h2 { font-size: 16px; }
 .floating-panel p { font-size: 12px; color: #b9c2cc; line-height: 1.5; margin: 7px 0 12px; }
 .profile-menu a { display: block; padding: 10px; border-radius: 6px; }
-.profile-menu a[data-highlighted] { background: #303b41; }
+.profile-menu a[data-highlighted] { color: var(--keyboard-focus-color); font-style: italic; }
 .inline-link { color: #ff9da2; text-decoration: underline; text-underline-offset: .2em; font-weight: 630; }
 .back { justify-self: start; font-size: .9rem; }
 .filters, .badges { display: flex; gap: .35rem; flex-wrap: wrap; }
@@ -343,7 +343,7 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
 .workload-day { pointer-events: none; }
 .workload-bar-entrance { pointer-events: none; }
 .workload-reference-bar.is-active, .workload-reference-bar:focus-visible { filter: brightness(1.15); }
-.workload-reference-bar:focus-visible + .workload-day { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.workload-reference-bar:focus-visible + .workload-day { fill: var(--keyboard-focus-color); font-style: italic; }
 @keyframes workload-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes workload-jelly {
   0%, 100% { transform: scale(1, 1); }
@@ -802,7 +802,7 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
 .fleet-ring-segment { outline: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-touch-callout: none; }
 .fleet-ring-face { pointer-events: none; transform-origin: 100px 100px; }
 .fleet-ring-segment.is-active .fleet-ring-face { filter: brightness(1.15); }
-.fleet-status-ring:has(.fleet-ring-segment:focus-visible) .fleet-ring-label span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.fleet-status-ring:has(.fleet-ring-segment:focus-visible) .fleet-ring-label span { color: var(--keyboard-focus-color); font-style: italic; }
 .fleet-sample-note { margin-top: 4px; color: #a4abb1; font-size: 11px; }
 .fleet-status-chart.is-portrait .fleet-status-content { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 420px; align-self: center; }
 .fleet-status-chart.is-portrait .fleet-status-ring { width: min(80%, 300px); }
@@ -856,11 +856,15 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
   .app-card::before, .kpi-card::before { width: 60px; height: 12px; clip-path: path('M0 12C0 5.373 5.373 0 12 0H60C56.25 0 51.75 7.875 45 7.875H10.5C5.25 7.875 1.5 9 0 12Z'); }
 }
 
-/* Platform focus treatment: one neutral underline, never an enclosing frame.
-   SVG chart controls use their associated labels instead (see rules above). */
-:root :is(a, button, input, select, textarea, [tabindex="0"], [role="combobox"], [role="menuitem"], [role="option"]):not(svg *):focus-visible { outline: none; box-shadow: inset 0 -2px 0 #eeeef0; }
+/* Focus changes the text/label, never the control's outline, border or shadow. */
+:root { --keyboard-focus-color: #ffb4bb; }
+:root :is(a, button, input, select, textarea, summary, [tabindex], [role="combobox"], [role="menuitem"], [role="option"]):not(svg *):focus { outline: none; box-shadow: none; }
+:root :is(a, button, input, select, textarea, summary, [tabindex="0"], [role="combobox"], [role="menuitem"], [role="option"]):not(svg *):focus-visible { color: var(--keyboard-focus-color); caret-color: var(--keyboard-focus-color); font-style: italic; }
+:root label:has(+ :focus-visible) { color: var(--keyboard-focus-color); font-style: italic; }
+:root :is(a, button, [role="menuitem"], [role="option"]):focus-visible svg { color: var(--keyboard-focus-color); }
+.chart-detail-close:focus-visible::before { background: var(--keyboard-focus-color); }
 @media (forced-colors: active) {
-  :root :is(a, button, input, select, textarea, [tabindex="0"], [role="combobox"], [role="menuitem"], [role="option"]):not(svg *):focus-visible { border-block-end: 2px solid Highlight; }
+  :root { --keyboard-focus-color: LinkText; }
   .chart-detail-close::before { background: ButtonText; }
 }
 
