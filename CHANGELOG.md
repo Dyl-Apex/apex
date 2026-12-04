@@ -6,6 +6,10 @@
 
 - Reviewed ignore rules and retained local instructions, documentation, browser tests and artifacts outside Git. `git diff --check` passed. Existing historical verification entries describe their original execution.
 
+### 2026-12-05 — Check tooling and optional local browser tests explicitly
+
+- Added strict TypeScript coverage for Vite/Vitest and a separate referenced browser-test project for Playwright and optional local tests. Updated the source-package allowlist for the new config. Configuration inclusion was confirmed with `tsc --listFilesOnly`; the integrated build passed. The browser suite is local-only and unavailable in a clean clone without those files.
+
 ### 2026-12-05 — Keep assessment folders and TODO local
 
 - Added root-scoped `/docs/`, `/e2e/` and `/TODO.md` exclusions in `.gitignore` at the user's request. These currently untracked files remain on disk; future clones will not receive these documentation/browser-test files through Git. Existing source packaging remains unchanged.
@@ -15,6 +19,13 @@
 
 - Updated `.gitignore` to explicitly match dependency/build directories and exclude coverage, Playwright blob reports, disposable Vite/Vitest/package-manager caches, TypeScript build metadata, local AWS configuration and Windows metadata. Retained existing private-tool, environment and artifact exclusions; source, tests, scripts, documentation and lockfiles remain eligible for Git.
 - Verification: `git check-ignore --quiet --no-index` passed 27 generated/private path checks and 12 source/config/documentation inclusion checks; `git ls-files -ci --exclude-standard` found no tracked files matching ignore rules. `git diff --check` passed. Reviewed the ignore-rule diff; no application behavior changed, so application tests/build were not rerun. No files deleted or untracked, commit or push.
+
+### 2026-12-05 — Add repeatable browser checks and measured performance budgets (G4, G6)
+
+- Added pinned Playwright Test 1.59.1, isolated browser fixtures, explicit Chromium/Firefox/WebKit projects and `npm run test:e2e`. Vitest discovery stays scoped to source unit tests. Browser traces/screenshots are ignored. The exact version matches the installed official test browser builds; a newer build download was cancelled after slow transfer, so this is a defined test matrix rather than a claim about the latest browsers.
+- Added `npm run measure:performance` for cold production-preview desktop/phone loads, lazy sparkline loading, expanded chart bounds and 500-incidents/100-orders/600-events fixtures. Initial Chromium 147.0.7727.15 observations: fresh desktop/phone LCP 728/412 ms, encoded JS 244790/154719 bytes; volume desktop/phone LCP 872/528 ms and queue rendering 662/758 ms. No page/chart/queue overflow or console errors; compact loads omit the sparkline chunk until desktop resize.
+- Set measured growth budgets of 300000/190000 encoded JS bytes and 500000/360000 resource-transfer bytes for desktop/compact; lab LCP and 500-record queue time have advisory 1500 ms thresholds. These are unthrottled workstation observations, not field Core Web Vitals or production guarantees. No bottleneck justified speculative optimization. The final acceptance entry records the successful script rerun and complete browser matrix.
+- npm installation audit reported zero vulnerabilities; notices include the developer-only Apache-2.0 Playwright dependency. No CI or remote configuration was changed because the user selected local assessment/prototype scope.
 
 ### 2026-12-04 — Verify focused commits for publication
 

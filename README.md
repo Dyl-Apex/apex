@@ -95,3 +95,7 @@ Move writes to an authenticated API backed by a database. Authorize changes per 
 ### Development tools
 
 VS Code-compatible source, Node.js, npm, Vite, React, TypeScript, React Router, Tailwind CSS, shadcn/ui, Lucide, Oxlint and Vitest. OpenAI Codex assisted with implementation, tests and documentation. See [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Local verification tooling
+
+The build strictly checks Vite, Vitest and Playwright configuration plus optional local `e2e/**/*.ts` files. Browser tests and assessment documentation are intentionally Git-ignored. Clean clones run lint, unit tests and build; browser execution requires the local tests, and an empty suite fails. Use `npm run test:e2e` with installed Playwright browsers. `npm run measure:performance` measures a running local production preview. `pwsh -NoProfile -File scripts/package-source.ps1` creates a local source archive; it does not publish it.
