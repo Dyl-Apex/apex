@@ -1,7 +1,8 @@
-import { Activity, Bell, ChartNoAxesCombined, ChevronDown, Grid2X2, House, Menu, MoreHorizontal, Plus, Search, Settings, Sparkles, Square, TrainFront, Truck, Workflow, Wrench } from 'lucide-react'
+import { Activity, Bell, CalendarDays, ChartNoAxesCombined, ChevronDown, Grid2X2, House, Menu, MoreHorizontal, Plus, Search, Settings, Sparkles, Square, TrainFront, Truck, Workflow, Wrench } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { DropdownMenu } from 'radix-ui'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@/components/ui/select'
 import apexLogo from '@/assets/apex-logo.svg'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 
@@ -83,6 +84,12 @@ export function Shell({ warning }: { warning: string }) {
       </aside>
       <main className="main" id="main" tabIndex={-1}>
         <div className="account-bar">
+          {pathname === '/' && <div className="dashboard-period">
+            <Select defaultValue="Last 7 days">
+              <SelectTrigger className="dashboard-select" aria-label="Reporting period" title="Reporting period: Last 7 days"><span className="date-select-label"><CalendarDays aria-hidden="true" /><SelectValue /></span></SelectTrigger>
+              <SelectContent position="popper" align="end"><SelectGroup><SelectItem value="Last 7 days">Last 7 days</SelectItem></SelectGroup></SelectContent>
+            </Select>
+          </div>}
           <Link className="notification-bell" to="/activity" aria-label="View recent activity"><Bell size={19} /><i /></Link>
           <DropdownMenu.Root>
             <DropdownMenu.Trigger className="account-control" aria-label="Owner profile menu">
