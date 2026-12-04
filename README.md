@@ -55,10 +55,12 @@ Run the local gates after changes:
 npm run lint
 npm test
 npm run build
+npm run typecheck:tooling
+npm run typecheck:browser
 git diff --check
 ```
 
-The build strictly type-checks application code, Vite/Vitest configuration, Playwright configuration and any local `e2e/**/*.ts` files. The `e2e/`, `docs/` and `TODO.md` paths are intentionally local-only and excluded from Git. A clean clone can run lint, unit tests and build, but needs the local browser-test files to execute the browser suite; an empty suite fails rather than silently passing.
+`npm run check` runs lint, unit tests and the build together. `npm run typecheck` runs the complete referenced TypeScript graph without bundling; the two explicit checks above allow tooling and browser-test results to be reported separately. The build strictly type-checks application code, Vite/Vitest configuration, Playwright configuration and any local `e2e/**/*.ts` files. The `e2e/`, `docs/` and `TODO.md` paths are intentionally local-only and excluded from Git. A clean clone can run lint, unit tests and build, but needs the local browser-test files to execute the browser suite; an empty suite fails rather than silently passing.
 
 With those local tests present, install the test browsers, then run the browser suite:
 
@@ -82,6 +84,14 @@ The publication checks passed lint, 42 unit tests, the strict TypeScript/Vite bu
 - **Shared navigation:** employees have a consistent route home and to the other apps instead of learning a different navigation pattern in each one.
 - **Exception links:** attention rows lead to the relevant source app or pending incident, and the urgent queue narrows the local records requiring review. Sample exceptions are identified separately from editable records.
 - **Linked handoff:** one transfer creates one Shop work order with links in both directions, avoiding duplicate entry and making the source easy to trace.
+
+## Source and stylesheet ownership
+
+`src/App.tsx` composes routes and wires the shared operations hook. Applications, Incoming Units, Activity and Settings have their own feature-local page files. Overview embeds the public `ApplicationsPanel`, `IncomingUnits` and `EventRow` components; it does not import another feature's route page. Activity owns event history/link presentation and its tests; dashboard priorities and their filtering remain in the dashboard feature.
+
+`src/operations/model.ts` owns atomic transitions and runtime predicates; `selectors.ts` owns the shared active/unfinished definitions and local summary selection. Screens add explicitly labelled fictional baselines. `src/data/storage.ts` validates/migrates snapshots using those domain predicates, while `src/app/use-operations.ts` coordinates persistence and the single-editor lock.
+
+Styles load explicitly in `src/main.tsx`: `index.css` (tokens, resets, shared status/focus rules), `workspace.css` (shell/navigation and shared workflow layout), `components/widget-panel.css`, then feature styles for applications, dashboard composition/charts, incoming arrivals and activity. Keep conditional rules beside their owner, preserve selector specificity, and check cross-owner selector lists before changing this order. The 1100px boundary, hover-capability fallback, reduced motion and forced colours are preserved. CSS refactoring is checked against computed styles/geometry and rendered desktop/phone screens, separately from compilation.
 
 ## Technical challenge
 

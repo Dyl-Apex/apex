@@ -1,0 +1,22 @@
+/* Local activity previews and timeline. */
+.recent-activity { list-style: none; margin: 0; padding: 0 11px 5px; }
+.recent-activity > li { display: flex; align-items: center; gap: 11px; min-height: 43px; border-bottom: 1px solid #ffffff08; }
+.recent-activity > li > svg:first-child { width: 22px; height: 22px; flex: none; stroke-width: 1.4; }
+.recent-activity .completed { color: #35db78; fill: #147841; }
+.recent-activity li > a, .recent-activity li > span { flex: 1; }
+.recent-activity strong { display: block; font-size: 11px; line-height: 14px; font-weight: 500; }
+.recent-activity span span, .recent-activity a span { display: block; font-size: 10px; color: #b8c1c7; line-height: 13px; }
+.recent-activity li > svg:last-child { width: 12px; height: 12px; }
+@media (min-width: 701px) {
+  .recent-activity { padding: 0 .65rem .4rem; }
+  .recent-activity > li { gap: .7rem; min-height: 2.3rem; }
+  .recent-activity > li > svg:first-child { width: 1.2rem; height: 1.2rem; }
+  .recent-activity strong { font-size: .63rem; line-height: .85rem; }
+  .recent-activity span span, .recent-activity a span { font-size: .58rem; line-height: .8rem; }
+  .recent-activity li > svg:last-child { width: .75rem; height: .75rem; }
+}
+@media (max-width: 1100px) {
+  .recent-activity > li { min-height: 58px; }
+  .recent-activity strong { font-size: 14px; line-height: 20px; }
+  .recent-activity a span, .recent-activity span span { font-size: 12px; line-height: 18px; }
+}

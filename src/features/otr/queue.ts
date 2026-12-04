@@ -1,10 +1,11 @@
+import { isActiveIncident } from '@/operations/selectors'
 import type { Incident } from '@/operations/model'
 
 export function selectIncidents(incidents: Incident[], filter: string | null, search: string, sort: string) {
   const term = search.trim().toLocaleLowerCase()
   return incidents.filter(item =>
-    (filter !== 'active' || item.status !== 'Resolved') &&
-    (filter !== 'urgent' || (item.status !== 'Resolved' && item.priority === 'Urgent')) &&
+    (filter !== 'active' || isActiveIncident(item)) &&
+    (filter !== 'urgent' || (isActiveIncident(item) && item.priority === 'Urgent')) &&
     (!term || `${item.unit} ${item.location}`.toLocaleLowerCase().includes(term)),
   ).sort((a, b) => {
     if (sort === 'priority' && a.priority !== b.priority) return a.priority === 'Urgent' ? -1 : 1

@@ -1,0 +1,55 @@
+/* Reusable widget panels, filters and compact expansion. */
+.dashboard-select { display: flex; position: relative; min-width: 0; background: linear-gradient(#252d33, #171e23); border: 1px solid #ffffff14; box-shadow: inset 0 1px #ffffff05, 0 2px 5px #0004; border-radius: 6px; height: auto; width: 100%; appearance: none; color: #eef0f2; padding: 8px 22px 8px 10px; font-size: 12px; cursor: pointer; }
+.dashboard-select > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dashboard-select > svg { position: absolute; width: 11px; height: 11px; right: 8px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.widget-header { display: flex; justify-content: space-between; align-items: center; height: 39px; padding: 0 11px; background: linear-gradient(#ffffff04,transparent); border-bottom: 1px solid #ffffff08; gap: 5px; }
+.widget-header h2 { display: flex; align-items: center; gap: 10px; font-size: 17px; white-space: nowrap; }
+.widget-header h2 > svg { height: 17px; width: 17px; }
+.widget-menu { display: flex; align-items: center; gap: 8px; background: none; border: 0; cursor: pointer; }
+.widget-menu svg { width: 13px; height: 13px; }
+.widget-filters { display: flex; gap: 8px; padding: 6px 12px; }
+.widget-filters .dashboard-select { flex: 1; font-size: 11px; padding: 5px 20px 5px 8px; }
+.widget-filters > span { display: flex; align-items: center; justify-content: space-between; flex: 1; font-size: 11px; background: #20282e; border: 1px solid #ffffff07; border-radius: 5px; padding: 5px 8px; }
+.widget-filters > span svg { height: 10px; width: 10px; }
+@media (min-width: 701px) {
+  .dashboard-select { border-radius: .45rem; font-size: .7rem; padding: .45rem 1.6rem .45rem .8rem; }
+  .dashboard-select > svg { width: .65rem; height: .65rem; right: .5rem; }
+  .widget-header { height: 2.1rem; padding: 0 .65rem; gap: .3rem; }
+  .widget-header h2 { font-size: .96rem; gap: .6rem; letter-spacing: -.02rem; }
+  .widget-header h2 > svg { width: .9rem; height: .9rem; }
+  .widget-menu { gap: .6rem; }
+  .widget-menu svg { width: .8rem; height: .8rem; }
+  .widget-filters { gap: .45rem; padding: .4rem .65rem; }
+  .widget-filters .dashboard-select, .widget-filters > span { font-size: .64rem; padding: .35rem 1.1rem .35rem .6rem; }
+  .widget-filters > span svg { width: .6rem; height: .6rem; }
+}
+@media (min-width: 1101px) {
+  .widget-header, .widget-filters, .incoming-more { flex: none; }
+}
+.tablet-widget-heading, .widget-badge-phone { display: none; }
+.widget-body { display: contents; }
+@media (max-width: 1100px) {
+  .tablet-widget-heading { display: block; }
+  .tablet-widget-heading button { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 50px; padding: 0 18px; background: none; border: 0; border-radius: 9px; text-align: left; cursor: pointer; color: inherit; }
+  .tablet-widget-heading svg { width: 20px; height: 20px; color: #bbc3ca; flex: none; }
+  .tablet-widget-heading span { flex: 1; font-size: 18px; }
+  .tablet-widget-heading small { font-family: var(--font-sans); font-size: 13px; font-weight: 500; padding: 3px 10px; background: #ffffff0d; border: 1px solid #ffffff12; border-radius: 14px; white-space: nowrap; }
+  .tablet-widget-heading .alert-summary { color: #ffb9bc; border-color: #c4313b80; background: #8a222959; }
+  .tablet-widget-heading button[aria-expanded="true"] > svg:last-child { transform: rotate(90deg); }
+  .tablet-collapsible { display: none; }
+  .tablet-collapsible.is-expanded { display: flex; flex-direction: column; padding-bottom: 10px; }
+  .tablet-collapsible > .widget-header { height: 36px; }
+  .tablet-collapsible > .widget-header h2 { display: none; }
+  .tablet-collapsible > .widget-header .widget-menu { margin-left: auto; min-height: 32px; padding: 8px; }
+  .widget-filters .dashboard-select { min-height: 40px; font-size: 13px; }
+}
+@media (max-width: 700px) {
+  .tablet-widget-heading button { min-height: 44px; padding: 0 12px; gap: 10px; }
+  .tablet-widget-heading svg { width: 16px; height: 16px; }
+  .tablet-widget-heading span { font-size: 15px; }
+  .tablet-widget-heading small { min-width: 22px; padding: 2px 6px; text-align: center; font-size: 11px; line-height: 16px; }
+  .widget-badge-full { display: none; }
+  .tablet-widget-heading .widget-badge-phone { display: inline; font-size: 11px; }
+  .widget-filters { flex-wrap: wrap; }
+  .widget-filters .dashboard-select { flex: 1 1 110px; }
+}
