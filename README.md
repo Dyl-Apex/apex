@@ -1,97 +1,112 @@
 # Apex Command Centre
 
-A React and TypeScript assessment prototype for Apex Trailer Group. It gives employees one place to open Apex Shop, Apex Rail, Apex OTR and Apex AI.
+A responsive React and TypeScript assessment prototype for Apex Trailer Group. Employees can open Apex Shop, Rail, OTR and AI from one shared workspace and carry a fictional roadside incident through a linked Shop handoff. Records stay in this browser; no account, API key or environment variables are required.
+
+## Assessment requirements and where to find them
+
+The original assessment brief is retained locally in `docs/ASSESSMENT_BRIEF.md` and is excluded from Git. The table below maps its requirements to this implementation. Local persistence, expanded workflow features and detailed chart/input-device rules are implementation choices and later project requests.
+
+| Original requirement | Demonstration or explanation |
+| --- | --- |
+| 3A: unified dashboard with four identifiable apps | Overview (`#/`) contains Shop, Rail, OTR and AI entry cards in one shared shell; Applications (`#/applications`) provides another entry list. |
+| 3B: enter each app and return to the dashboard | Use the shared app links and **Overview** from each screen; phone **More** opens the full navigation drawer. Mock Rail/AI screens are explicitly identified. |
+| 3C: at least one practical, working employee workflow | Follow the OTR-to-Shop demonstration below: create an incident, locate it in the queue, review/update it and create a linked mock Shop order. This implements the brief's example without claiming full OTR or Shop scope. |
+| 3D: three improvement ideas and their employee benefits | See **Three improvements** below: shared navigation, exception links and a linked handoff. |
+| 4: React, TypeScript, modern responsive UI and maintainable code | Resize Overview and the workflow to phone/tablet widths. `src/app` owns navigation, feature folders own screens, and `src/operations/model.ts` owns shared workflow rules. shadcn primitives are a chosen library in `src/components/ui`, rather than a brief requirement. |
+| 4: identify simulated functionality; backend/authentication not required | See **Functional and simulated boundaries** below. This is a fictional browser-local prototype with labelled sample services and no production backend or authentication. |
 
 ## Run locally
 
-Use Node.js 22.19.0 and npm, the runtime used to build the project.
+Use Node.js 22.19.0 and npm, the runtime documented for this project.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. No account, API keys or environment variables are required.
+Open the URL printed by Vite. To serve a production build locally, run `npm run build`, then `npm run preview`.
+
+## Demonstrate the workflow
+
+1. Open **Apex OTR**, then **New incident**. Enter a unique fictional unit ID and location, choose **Urgent** and create the incident.
+2. Change its status to **Dispatched**. Return to the queue and find it in **All**, **Active** and **Urgent**. Search its unit/location and try date or priority sorting. The detail screen shows its creation time and expandable full reference; edit its notes to demonstrate a persisted correction.
+3. Open the incident and choose **Transfer to Apex Shop**. Follow its work-order link to the Shop detail screen.
+4. On the work-order detail screen, change **Queued** to **In progress**, then **Completed**. Shop status is independent of roadside status; it can return to an earlier state for correction. Use **View source incident**, confirm the existing order link replaces another transfer, and reload to check persistence.
+5. Return to **Overview**. Creating this active urgent incident adds one open call and one urgent contribution to the summary; its transfer adds one work order and one unfinished Shop job. Completing the order removes that unfinished-job contribution; the total Work Orders measure still includes it. The **Attention Items** measure combines sample exceptions with active urgent incidents; it does not calculate overdue ETAs. Baseline sample counts are separate from the editable queues.
+6. Open **Activity** to see the recorded creation, edit, status and transfer actions. Inspect a fixed sample reefer in Rail; generate a deterministic, linked handover in AI. Repeat the navigation on a phone-sized viewport; compact widgets expand to reveal their content.
+
+Use an isolated browser profile or origin for a clean demonstration; existing records are preserved in local storage. Do not enter real customer or employee data.
+
+## Functional and simulated boundaries
+
+- **Functional:** shared navigation; combined OTR search, All/Active/Urgent filters and date/priority sorting; incident creation, editing, references and status changes; one linked Shop work order per incident; dashboard updates; confirmed demo reset in Settings; validated browser-local persistence.
+- **Shop lifecycle:** Queued, In progress and Completed are reversible states for local review/correction. They do not change roadside status. Resolved incidents may transfer once and may reopen. Estimates, inventory, invoicing and external dispatch are outside this prototype.
+- **Recorded history:** incident creation, edits, status changes and Shop transfers/status updates append local events in the same domain operation. Activity and Recent Activity show these events in operation order, newest first. Activity counts actions over seven UTC calendar days through the day the page opened; displayed event times use the browser timezone. These counts are not historical job snapshots. Events remain until reset; migrated records receive no invented past events.
+- **Fixed samples:** Rail readings, fleet totals, incoming schedules and workload-chart history. Their links may open a source application rather than a matching record. KPI sparklines combine six fictional prior-day values with the current total; they are not recorded history.
+- **Mixed summaries:** Work Orders adds 127 samples to all local orders; Shop jobs adds a separate 17 samples to unfinished local orders. Open Calls adds 10 samples to active local incidents; Attention Items adds five sample exceptions to active urgent local incidents. Editable queues show local records only. Overview's sample-period text does not filter records; Activity's seven-day UTC table has its own explicit boundaries.
+- **Simulated services:** connection checks make no network calls. Rail inspection explains fixed sample alerts without contacting a provider or authorising release. Apex AI uses a deterministic template to list current active urgent incidents and unfinished orders with source links, empty states and a stale-snapshot warning; no AI provider is connected. The fictional owner profile provides no access control.
+- **Persistence and concurrency:** state belongs to one browser profile and origin. A Web Lock permits one editing tab; other tabs are read-only and must reload after the writer closes to take over. Browsers without Web Locks are read-only. Valid v1 snapshots migrate to v2 with Queued orders and empty event history. Invalid snapshots show starter data and a warning. Save failures preserve in-tab changes, but unsaved changes cannot survive reload; an unexpected saved-state conflict blocks further edits. Settings reset requires confirmation, affects only this prototype's records/history, and reports persistence warnings.
+
+## Verification
+
+Run the local gates after changes:
 
 ```sh
 npm run lint
 npm test
 npm run build
+git diff --check
 ```
 
-Run `npm run preview` to serve the production build locally.
+The build strictly type-checks application code, Vite/Vitest configuration, Playwright configuration and any local `e2e/**/*.ts` files. The `e2e/`, `docs/` and `TODO.md` paths are intentionally local-only and excluded from Git. A clean clone can run lint, unit tests and build, but needs the local browser-test files to execute the browser suite; an empty suite fails rather than silently passing.
 
-## Try the workflow
+With those local tests present, install the test browsers, then run the browser suite:
 
-1. From Command Centre, open Apex OTR and choose **New incident**.
-2. Enter a fictional unit ID and location, choose a priority and create the incident.
-3. Set its status to **Dispatched**, return to the incident queue and find the updated entry.
-4. Open the incident, choose **Transfer to Apex Shop**, and follow the work-order link.
-5. Use the work order's **View source incident** link. The incident now links to its existing order. Reload to check that the records persist.
-6. Return to Command Centre. Open the Rail and AI sample screens and test the same navigation on a phone-sized viewport.
+```sh
+npx playwright install chromium firefox webkit
+npm run test:e2e
+```
 
-## Verification
+To measure a production build, first run `npm run build`, then keep a preview running in one terminal:
 
-The earlier responsive UI refresh passed `npm run lint`, `npm test` (3 tests), and `npm run build`. The tests cover the OTR-to-Shop flow, duplicate transfer prevention, invalid input and corrupt snapshots. Browser checks on the Vite development server covered the dashboard at 1282 × 806, 768 × 1024, 390 × 844 and 320 × 800, required-field validation, incident creation, queue status updates, the linked Shop transfer, reload persistence, updated dashboard counts, app entry and return paths, the AI sample brief, panel visibility toggles and the profile/settings menu. No browser console errors or warnings appeared during those checks. These are local checks; no remote CI or deployment was performed.
+```sh
+npm run preview -- --host 127.0.0.1 --port 4173
+```
 
-The desktop reference matching pass passed `npm run lint`, `npm test` (3 tests), and `npm run build`. Browser checks at 1280 × 900 and the native desktop viewport covered the dashboard layout, priority type and incoming-source filters, widget visibility, reorder/reset, simulated AI connection feedback, and the full incident creation → Dispatched queue entry → Shop transfer → source link → reload flow. Dashboard counters updated after creation and transfer. No browser console errors or warnings were captured. Mobile was not reverified in this pass. No remote CI or deployment was performed.
+In another terminal run `npm run measure:performance`. The script uses isolated Chromium contexts for fresh desktop/phone loads and fictional 500-incident fixtures. It reports resource sizes, lab LCP observations, chart/queue overflow and compact-to-desktop sparkline loading. Local unthrottled measurements do not establish field performance.
 
-The dropdown update uses the official shadcn/ui Select generated by the installed CLI with the existing Radix Nova preset. The popup uses the standard library component and theme tokens; dashboard trigger spacing retains the existing layout. Browser checks covered mouse selection, ArrowDown/End/Enter selection, Escape dismissal and focus return, incoming filtering, the incident-priority form value, and a status update surviving reload. The existing fictional test incident was restored to its previous status after verification. `npm run lint`, `npm test` (3 tests), and `npm run build` passed. No console errors or warnings were captured in the verification tab.
+The publication checks passed lint, 42 unit tests, the strict TypeScript/Vite build and the complete browser suite (86 passed, one explicit Windows-WebKit full keyboard-link traversal skip). Browser execution required running outside this workstation's process sandbox after Firefox failed during page creation. The matrix uses Chromium 147, Firefox 148 and WebKit 26.4. Real screen-reader speech, physical touch/pen, native browser zoom and comprehensive gradient/status contrast remain manual checks. See [CHANGELOG.md](CHANGELOG.md) for exact commands/results; the local-only `TODO.md` records remaining acceptance work. Earlier performance observations were not repeated for publication. No remote CI or deployment was performed.
 
-The desktop responsiveness update passed `npm run lint`, `npm test` (3 tests), and `npm run build`. Browser layout checks at 1920 x 1080, 1440 x 900, 1280 x 720 and 1024 x 768 found no horizontal page overflow or overlapping widget panels. The dashboard filled the available height at the larger desktop sizes; the compact 1024px layout scrolled vertically. The bottom toolbar remains removed.
-The typography update uses self-hosted Barlow for body text and controls and Barlow Semi Condensed for headings and KPI numbers, with tabular figures for dashboard totals and tables. Latin font files are bundled locally through Fontsource; font loading does not require a third-party runtime request. Browser checks at 1920 x 1080, 1280 x 720 and 1024 x 768 confirmed the font families, no clipped dashboard labels or horizontal overflow, and working priority selection. Portalled select menus also use Barlow. Lint, all 3 tests, and the production build passed. The isolated verification tab captured no browser errors or warnings.
-The tablet reference update passed `npm run lint`, `npm test` (3 tests), and `npm run build`. Browser checks covered the compact dashboard at 768 x 820, 768 x 1024 and 1024 x 768, plus phone (390 x 844) and desktop (1280 x 900) layouts. No horizontal page overflow was observed. Tablet checks covered menu navigation, widget expansion and keyboard collapse, priority filtering, enabling and expanding the workload chart, and incident creation -> Dispatched queue entry -> Shop transfer -> source link -> reload persistence. Dashboard totals updated to 129 work orders and 13 calls after the fictional TABLET-DEMO record and handoff. No browser errors or warnings were captured. Verification used local browser state; no remote CI or deployment ran. No new third-party dependencies were added.
+## Three improvements
 
-The tablet navigation now uses a full-height left side panel built on the installed Radix Dialog primitive. Browser checks at 768 x 1024 and 1024 x 768 verified opening, the close button, Escape, backdrop dismissal, keyboard focus containment and return, automatic close after navigation, active-route styling, and panel scrolling. Resizing to 1280 x 900 closed the panel and released the body scroll lock. No browser errors or warnings were captured. `npm run lint`, `npm test` (3 tests), `npm run build`, and `git diff --check` passed locally. No new dependencies, remote CI or deployment were involved.
+- **Shared navigation:** employees have a consistent route home and to the other apps instead of learning a different navigation pattern in each one.
+- **Exception links:** attention rows lead to the relevant source app or pending incident, and the urgent queue narrows the local records requiring review. Sample exceptions are identified separately from editable records.
+- **Linked handoff:** one transfer creates one Shop work order with links in both directions, avoiding duplicate entry and making the source easy to trace.
 
-The phone reference update passed `npm run lint`, `npm test` (3 tests), `npm run build`, and `git diff --check`. Browser checks at 390 x 844 and 320 x 700 covered the compact cards, collapsed widget summaries, priority filtering, keyboard collapse, icon-only Customize, bottom Apps navigation, both side-panel openers and focus return, and simulated connection feedback. A fictional PHONE-DEMO incident was created, updated to Dispatched, found in the phone queue, transferred to Shop, and followed back to its source after reload. Dashboard counters updated to 130 work orders and 14 calls in the verification browser. Tablet (768 x 1024) and desktop (1280 x 900) layouts were rechecked. No horizontal page overflow or console errors/warnings were observed. Short phones scroll vertically; the bottom navigation has reserved content space and safe-area padding. No new dependencies, remote CI, or deployment were involved.
+## Technical challenge
 
-The desktop sidebar now stays at the top of the viewport while the page scrolls and scrolls internally when its links exceed the available height. Browser checks at 1280 x 600 verified the pinned sidebar during page scrolling and keyboard access to saved dashboard links; at 1280 x 900 it filled the viewport without horizontal page overflow. Lint, all 3 tests, the production build and the diff whitespace check passed locally.
-
-## Reference UI
-
-Operations at a Glance uses a shaded SVG fleet ring with a darker lower rim, a default “348 In service” center and aligned status rows. Narrow containers stack the rows below the ring. On desktop, hovering or keyboard focus on a ring segment/status row previews its count, returning to the default after pointer/focus leave. On tablet/phone, tapping or Enter/Space selects a count until another status is selected. There is no close control; motion respects reduced-motion preferences. The four fictional counts total 420, and all ring proportions and displayed percentages derive from those counts. The in-service count shares the dashboard baseline. Lint, all 6 tests and the build passed. Later native Brave checks covered the center readout and portrait/horizontal reflow; verification details and remaining limits are recorded in `CHANGELOG.md`.
-
-The workload detail ticket uses the selected Precision Ticket concept: clipped corners, a red dispatch tab, a large current total, aligned counts, a dashed divider and a decorative barcode. It is rendered in HTML/CSS and sits beside the active bar, switching sides near chart edges while leaving clearance for the wobble. On narrow or short charts, its width, typography and spacing compact to fit inside the plot without growing the page when opened. A below-plot fallback is retained only when neither side fits the smallest card. Counts continue to follow the visible series.
-
-The workload chart uses a fictional sample week with data-derived stacks, daily totals, legend percentages and axis bounds. It measures the available plot width and height rather than scaling a fixed screenshot layout, so it fills compact and expanded widgets. Legend buttons show or hide applications. Desktop mouse hover and keyboard focus preview daily counts; moving away closes the preview, and desktop mouse clicks do not pin it. At tablet/phone widths (up to 1100px), tap/click or Enter/Space opens persistent details; a small red dash at the upper right closes the ticket. Hover previews have no close button and do not intercept the pointer. Opening and closing use the selected Shadcn Studio Zoom in style: a center-origin scale from/to zero with a fade over 400ms. Radix Presence retains the ticket until its exit finishes; closing content is inert and hidden from assistive technology, and quick reopening cancels removal. Reduced motion skips the animation. The fleet chart shares the desktop hover/compact selection policy and has no close control. Desktop hover requires at least 1101px plus a fine, hover-capable primary pointer. Touch/pen activation remains available on hybrid devices and desktop layouts without hover support. For workload tickets, Enter or Space opens details; Escape or the labelled close button dismisses them and returns focus to the selected chart control. Changing between hover and tap layouts clears old interaction state. The day labels share the chart hit area, and close controls and compact fleet status rows have at least 44px targets. Hiding every workload application shows an empty-state prompt. Entrance animation respects reduced-motion preferences. These samples are not connected to live or browser-local OTR/Shop history. See `CHANGELOG.md` for current checks and limitations, including real touch-device and runtime reduced-motion verification.
-
-The desktop sidebar shares the drawer's Linear-inspired palette, compact branding, Workspace and Applications groups, quiet active state and Settings footer. The duplicate My dashboards shortcuts have been removed; their destinations remain available through Overview, the app links and Activity. The 224px sidebar stays pinned and scrolls internally on shorter screens. Earlier browser checks covered Rail and Settings navigation, the former default dashboard shortcut, active states, internal scrolling at 1280 x 600, layouts at 1280 x 900 and 1920 x 1080, and the tablet drawer at 768 x 1024. Those earlier checks found no horizontal page overflow or console errors/warnings and passed lint, all 3 then-existing tests, the production build and the diff whitespace check. The subsequent shortcut cleanup passed lint, all 9 current tests, the build and diff check; browser checks confirmed all nine remaining sidebar destinations and active states. No new dependencies, copied third-party code, remote CI or deployment were involved in the sidebar changes.
-
-The tablet and phone navigation drawer takes visual inspiration from [Linear's sidebar refresh](https://linear.app/now/behind-the-latest-design-refresh): a compact brand header, muted icons, grouped destinations and a restrained active row with an Apex red marker. OTR is listed once under Applications; Settings sits in the footer. The existing Radix Dialog continues to manage focus and dismissal. No Linear source code or assets were copied and no dependencies were added. Local verification passed lint, all 3 tests and the production build. Browser checks at 768 x 1024, 400 x 844 and 320 x 560 covered keyboard opening, navigation to OTR and Settings, active destinations, Escape, close-button dismissal, focus return and access to links on short screens. The 1280 x 900 desktop layout was checked for sidebar visibility and horizontal overflow. No console errors or warnings were captured. No remote CI or deployment ran.
-
-The dashboard reporting-period selector sits directly to the left of the notification bell in the shared account row, and appears only on Overview. On phones and tablets it shows only a calendar icon in a 44×44px control, with an accessible label and descriptive title. Desktop retains the full date dropdown. The phone brand keeps its logo, APEX / PLATFORM wordmark and accessible home-link label. The separate filter toolbar, top-level Units/Locations/Priority controls and Customize Dashboard have been removed. Priority Center retains its own urgency/type/sort controls, and Incoming Units retains its source/sort controls. The reporting period still exposes the existing Last 7 days sample option.
-
-All six widgets remain available. Desktop uses balanced complete rows with three columns above 1440px and two below, filling available height while shorter screens scroll. Its Overview heading reads Good morning, Nick; the sidebar provides the Apex identity and workspace navigation. The Apex Applications section uses a plain text heading without the decorative grid icon or horizontal rule. Tablet retains the Apex Command Centre heading and phone retains Command Centre, with their existing Operations Dashboard dropdown. Tablet and phone widgets start collapsed and expand to reveal their content, including the workload and fleet charts. Widget option menus provide sample-data context and a Settings link; widgets can no longer be hidden. The shared shell retains four KPI and application cards, navigation, the fictional owner profile, and phone bottom navigation. On phones, More opens the full navigation drawer; the header menu trigger is shown only on tablets.
-
-All records and summaries are fictional. KPI and application counts combine the shared sample baselines in `src/data/demo.ts` with editable local incident/work-order records, so they change as the OTR-to-Shop workflow is used. Reporting period currently exposes a single sample option. Priority filters affect Priority Center; incoming source and sort controls affect the arrival table. Workload/fleet charts, recent activity entries and connection statuses are static samples. Connection Test/Retry reports simulated feedback and makes no network calls. Arrival and recent-activity links open the relevant application. The AI card reports no live connection while its local sample brief remains available. Widget options identify the fictional sample data and local prototype. Exact font rendering varies by browser, and this is a close reconstruction from a raster reference rather than a verified pixel-identical copy.
-
-Desktop KPI cards replace percentage badges with animated seven-day sparklines, using the official [shadcn/ui Chart](https://ui.shadcn.com/docs/components/radix/chart) primitive and Recharts 3.8.0. The selected [shadcn.io sparkline](https://www.shadcn.io/charts/sparkline) informed the visual direction; its account-gated chart kit was not installed or copied. Each line uses six fictional prior-day counts and the current domain count as its last point, visibly labelled Sample 7d. These samples are not recorded browser history. The chart code loads separately and only on desktop; tablet/phone retain the compact count-only cards. The 900ms reveal and endpoint fade respect reduced-motion preferences. The chart adds no nested keyboard stops or actions to the summary links.
+A single operations reducer owns incidents, work orders and operational events together, rejects duplicate handoffs and validates incoming actions. They persist in one versioned snapshot. Runtime validation rejects duplicate IDs, duplicate transfers and broken source/event links; v1 migration preserves record identity while introducing order states and empty history. Web Locks and a saved-snapshot comparison protect the supported single-editor policy. Domain and storage tests cover action failures, lifecycle changes, migration, broken links and storage errors. Production would still need authenticated server operations, database transactions and uniqueness constraints, durable concurrency handling and an access-controlled audit trail.
 
 ## Interaction styling
 
-Keep interactions free of boxed highlights, enclosing outlines, focus rings and glow frames. Apply this across navigation, cards, buttons, menus, forms and charts, including future shadcn additions. Keyboard focus uses the shared neutral bottom underline; SVG charts underline the associated label. Hover and activation must not introduce a frame around the target. Preserve visible keyboard focus, normal component borders, validation feedback and meaningful navigation/status states. Desktop charts preview on hover/keyboard focus; mouse clicks do not pin details. Tablet/phone charts use tap/click selection. Compact workload tickets close with the upper-right control or Escape; fleet readouts have no close control. Retain this distinction in future changes.
+Status badges adapt the published Shadcn Studio Dot and Small examples (sources and terms in THIRD_PARTY_NOTICES.md). They use a 20px minimum height, 12px text, 6px dots and tighter spacing; enlarged text can grow naturally. They share one palette across queues, details, dropdown choices, dashboard priorities/arrivals and Rail/AI views: amber for Open/Queued/Delayed/Review, blue for Dispatched/Expected, cyan for In progress, green for Resolved/Completed, red for Urgent, orange for Check required and purple for Rail hold. Standard priorities and sample labels use neutral slate. Each badge retains its text and a matching dot; colour supplements the label. Solid badge foreground/background combinations are browser-checked for at least 4.5:1 text contrast, and forced-colour modes retain readable labels.
 
-## Assessment notes
+Keep interactions free of boxed highlights, enclosing outlines, focus rings and glow frames across navigation, cards, buttons, menus, forms and charts, including future shadcn additions. Keyboard focus uses accent-coloured italic text or labels, including chart labels; it adds no underline, ring, border or shadow. Ordinary link underlines remain link affordances. Preserve ordinary component borders, validation feedback, visible keyboard focus and meaningful navigation/status states.
 
-### Three improvements
+Desktop chart hover requires at least 1101px and a fine, hover-capable primary pointer. Mouse hover and keyboard focus preview details; desktop mouse clicks do not pin them. At widths up to 1100px, and with touch/pen or desktop devices without hover support, tap/click or Enter/Space selects details. Switching interaction modes clears old selection. Compact workload tickets close with their upper-right 44px control or Escape and return focus to the selected control. Fleet readouts have no close control. Workload legend buttons filter series; hiding all series shows an empty-state prompt. Closing tickets are inert and hidden from assistive technology; motion respects reduced-motion preferences.
 
-- **Shared navigation.** Persistent Overview and Applications links give employees the same path home or to another app from all four applications.
-- **Exception links.** Attention rows open the relevant app or pending incident, and OTR follow-ups open the active queue. The queue provides an urgent filter to narrow the records that require attention.
-- **Linked handoff.** Transferring an incident creates one Shop work order and links both screens, saving employees from re-entering details and giving them a way to trace the handoff.
+Priority Center initially shows three matching items; Show more/Show fewer controls the full list. Filters/sorting apply before the limit, and default priority sorting places local records ahead of sample items. Each concise row opens its exact source record.
 
-### Technical challenge
+All six widgets remain available. Desktop uses balanced rows; tablet and phone widgets begin collapsed. Short screens scroll, the desktop sidebar scrolls internally, and phone bottom navigation reserves content space. Charts measure their available area and reflow for narrow/tall cards. Runtime accessibility, hardware and browser-matrix checks remain subject to the recorded verification limits.
 
-The cross-app handoff had to stay consistent through repeated actions and reloads. A single operations reducer owns the incident and work-order state, rejects transfers when an order already exists, and persists both collections in one versioned snapshot. Snapshot validation catches duplicate IDs, duplicate handoffs and broken links. The workflow test exercises creation, status updates, persistence and a repeated transfer.
+## Attribution and source handoff
 
-### Functional and simulated
+The stack uses Vite, React, TypeScript, React Router, Tailwind CSS, shadcn/ui with Radix primitives, Lucide, Recharts, Fontsource, Oxlint, Vitest and Playwright. OpenAI Codex assisted with implementation, tests and documentation. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) records package versions/licenses, generated shadcn source, locally hosted Barlow fonts, the traced user-supplied Apex artwork and visual references.
 
-Navigation, queue filters, incident creation and status changes, Shop transfers, dashboard counts and browser persistence work in the prototype. Initial records are fictional. Rail telemetry is static sample data, and the Apex AI brief is generated from local records using a fixed template. Shop work orders are local demo records. Browser state is per browser profile and origin. Concurrent tabs can overwrite each other's snapshots.
+The navigation draws on [Linear's sidebar refresh](https://linear.app/now/behind-the-latest-design-refresh); no Linear source or assets were copied. KPI charts use the official shadcn Chart primitive and Recharts; the shadcn.io sparkline kit was not copied. The workload ticket's zoom pattern references Shadcn Studio and uses existing animation utilities. The dashboard is a reconstruction from supplied raster references, without a pixel-identical claim. Original reference assets and their permission history are not included in this checkout.
 
-### Next steps for production
+For a source handoff, review the actual file list. Include the application source, manifests/lockfile, build configuration, README, changelog and third-party notices. Exclude `node_modules`, build outputs, secrets, private knowledge/indexes and local assistant instructions/hooks. An ignored path can still be copied by a folder archive; `.gitignore` alone does not verify a submission package. Packaging, publication, repository sharing and deployment require explicit authorisation.
 
-Move writes to an authenticated API backed by a database. Authorize changes per employee and operation. Enforce one work order per incident with a database uniqueness constraint, wrap transfers in a transaction, and add an audit trail. Integrate rail feeds and AI services after defining access, monitoring and failure handling.
+For the requested local review package, run `pwsh -NoProfile -File scripts/package-source.ps1` in PowerShell 7. It creates an ignored source ZIP and SHA-256 manifest in `artifacts/`, then verifies every archived entry. It does not upload or publish anything.
 
-### Development tools
-
-VS Code-compatible source, Node.js, npm, Vite, React, TypeScript, React Router, Tailwind CSS, shadcn/ui, Lucide, Oxlint and Vitest. OpenAI Codex assisted with implementation, tests and documentation. See [third-party notices](THIRD_PARTY_NOTICES.md).
+Earlier UI verification is preserved in [CHANGELOG.md](CHANGELOG.md).

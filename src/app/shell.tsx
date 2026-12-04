@@ -1,8 +1,7 @@
-import { Activity, Bell, CalendarDays, ChartNoAxesCombined, ChevronDown, Grid2X2, House, Menu, MoreHorizontal, Search, Settings, Sparkles, TrainFront, Truck, Workflow, Wrench } from 'lucide-react'
+import { Activity, CalendarDays, ChartNoAxesCombined, ChevronDown, Grid2X2, House, Menu, MoreHorizontal, Search, Settings, Sparkles, TrainFront, Truck, Workflow, Wrench } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { DropdownMenu } from 'radix-ui'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@/components/ui/select'
 import apexLogo from '@/assets/apex-logo.svg'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 
@@ -83,13 +82,7 @@ export function Shell({ warning }: { warning: string }) {
       </aside>
       <main className="main" id="main" tabIndex={-1}>
         <div className="account-bar">
-          {pathname === '/' && <div className="dashboard-period">
-            <Select defaultValue="Last 7 days">
-              <SelectTrigger className="dashboard-select" aria-label="Reporting period" title="Reporting period: Last 7 days"><span className="date-select-label"><CalendarDays aria-hidden="true" /><SelectValue /></span></SelectTrigger>
-              <SelectContent position="popper" align="end"><SelectGroup><SelectItem value="Last 7 days">Last 7 days</SelectItem></SelectGroup></SelectContent>
-            </Select>
-          </div>}
-          <Link className="notification-bell" to="/activity" aria-label="View recent activity"><Bell size={19} /><i /></Link>
+          <Link className="activity-shortcut" to="/activity" aria-label="Open Activity" title="Open Activity"><Activity size={19} aria-hidden="true" /></Link>
           <DropdownMenu.Root>
             <DropdownMenu.Trigger className="account-control" aria-label="Owner profile menu">
               <span className="avatar">NR</span><span className="profile-name">Nick Roberts<small>Owner</small></span><ChevronDown size={16} aria-hidden="true" />
@@ -102,6 +95,7 @@ export function Shell({ warning }: { warning: string }) {
           </DropdownMenu.Root>
         </div>
         <div className="content">
+          {pathname === '/' && <p className="dashboard-period"><CalendarDays aria-hidden="true" /><span>Sample week · Charts are fictional; local records are not filtered by date.</span></p>}
           {warning && <p className="warning" role="status">{warning}</p>}
           <Outlet />
         </div>

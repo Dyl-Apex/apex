@@ -20,10 +20,11 @@ export const railSamples = [
 ]
 
 export const demoOperations: Operations = {
+  events: [],
   incidents: [
     { id: 'OTR-1042', unit: 'TRL-482', location: 'Highway 2, near Red Deer, AB', notes: 'Driver reported a loss of air pressure. Awaiting a service provider.', priority: 'Urgent', status: 'Open', createdAt: '2026-12-01T15:30:00Z' },
     { id: 'OTR-1041', unit: 'TRL-206', location: 'Calgary, AB', notes: 'Roadside tire service dispatched.', priority: 'Standard', status: 'Dispatched', createdAt: '2026-12-01T14:45:00Z' },
     { id: 'OTR-1040', unit: 'TRL-315', location: 'Medicine Hat, AB', notes: 'Temporary repair complete. Follow-up inspection booked.', priority: 'Standard', status: 'Resolved', createdAt: '2026-12-01T13:10:00Z' },
   ],
-  workOrders: [{ id: 'WO-302', incidentId: 'OTR-1040', createdAt: '2026-12-01T15:00:00Z' }],
+  workOrders: [{ id: 'WO-302', incidentId: 'OTR-1040', status: 'Queued', createdAt: '2026-12-01T15:00:00Z' }],
 }
