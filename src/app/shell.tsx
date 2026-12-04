@@ -1,4 +1,4 @@
-import { Activity, Bell, CalendarDays, ChartNoAxesCombined, ChevronDown, Grid2X2, House, Menu, MoreHorizontal, Plus, Search, Settings, Sparkles, Square, TrainFront, Truck, Workflow, Wrench } from 'lucide-react'
+import { Activity, Bell, CalendarDays, ChartNoAxesCombined, ChevronDown, Grid2X2, House, Menu, MoreHorizontal, Search, Settings, Sparkles, TrainFront, Truck, Workflow, Wrench } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { DropdownMenu } from 'radix-ui'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
@@ -76,7 +76,6 @@ export function Shell({ warning }: { warning: string }) {
           <h3>Applications</h3>
           {applications.map(({ path, label, icon: Icon }) => <NavLink key={path} to={path}><Icon aria-hidden="true" /><span>{label}</span></NavLink>)}
         </nav>
-        <div className="saved-dashboards"><div>My dashboards <Link to="/applications" aria-label="Explore dashboard applications"><Plus size={14} /></Link></div><Link className={pathname === '/' ? 'selected' : ''} to="/"><Square />Operations (Default)</Link><Link to="/rail"><Square />Rail Ops</Link><Link to="/otr"><Square />OTR Ops</Link><Link to="/shop"><Square />Shop Ops</Link><Link to="/activity"><Square />Executive</Link></div>
         <footer className="sheet-footer desktop-sidebar-footer">
           <NavLink to="/settings"><Settings aria-hidden="true" /><span>Settings</span></NavLink>
           <div className="sheet-workspace-note"><span className="sheet-workspace-mark">A</span><span>Apex workspace<small>Local demo</small></span></div>

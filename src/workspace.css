@@ -218,12 +218,6 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
 .profile-name small { display: block; font-size: .8em; color: #b8bec3; margin-top: 3px; }
 .notification-bell { position: relative; margin-right: 24px; }
 .notification-bell i { position: absolute; width: 6px; height: 6px; background: #ff363e; border-radius: 50%; right: 1px; top: -2px; }
-.saved-dashboards { padding: 18px 12px; border-top: 1px solid #ffffff12; margin-top: 18px; }
-.saved-dashboards > div { display: flex; justify-content: space-between; font-size: 9px; margin-bottom: 12px; }
-.saved-dashboards > a { display: flex; align-items: center; gap: 9px; padding: 9px 5px; font-size: 10px; }
-.saved-dashboards > a svg { width: 8px; height: 8px; }
-.saved-dashboards .selected { background: #57262a65; border-radius: 5px; }
-.saved-dashboards i { width: 6px; height: 6px; background: #f1343d; border-radius: 50%; }
 .desktop-dashboard { display: grid; gap: 14px; }
 .dashboard-hero { display: block; padding: 0; min-height: 70px; }
 .dashboard-hero h1 { font-size: 30px; letter-spacing: -.5px; }
@@ -390,11 +384,6 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
   .sidebar nav a svg { width: 1.05rem; height: 1.05rem; }
   .sidebar-footer { padding: 2.8rem 1.3rem; font-size: .64rem; line-height: .95rem; letter-spacing: .15rem; }
   .sidebar-footer::before { width: 2.1rem; margin-bottom: .8rem; }
-  .saved-dashboards { padding: 1.1rem .65rem; margin-top: .9rem; }
-  .saved-dashboards > div { font-size: .56rem; margin-bottom: .5rem; padding: 0 .5rem; }
-  .saved-dashboards > a { font-size: .61rem; gap: .8rem; padding: .65rem .65rem; }
-  .saved-dashboards > a svg { width: .5rem; height: .5rem; }
-  .saved-dashboards i { width: .55rem; height: .55rem; }
   .content { padding: .65rem .9rem .65rem 1.3rem; max-width: none; gap: .8rem; }
   .account-bar { top: .9rem; right: 1.5rem; height: 2.5rem; }
   .account-bar::before { display: none; }
@@ -478,7 +467,6 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
   .standalone-incoming { grid-column: auto; grid-row: auto; }
 }
 @media (max-width: 700px) {
-  .saved-dashboards { display: none; }
   .brand strong { font-size: 16px; }
   .sidebar nav a { font-size: 9px; }
   .account-bar { top: -124px; }
@@ -742,7 +730,7 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
   .sidebar { padding: 16px 12px 12px; background: #141619; box-shadow: none; border-right: 1px solid #ffffff12; color: #b9bbc2; }
   .desktop-brand { display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 0 8px 24px; }
   .desktop-brand img { width: 30px; height: 30px; }
-  .desktop-brand > span { font-size: 15px; font-weight: 600; letter-spacing: 1.2px; line-height: 20px; }
+  .desktop-brand > span { font-size: 15px; font-weight: 600; letter-spacing: 1.2px; line-height: 20px; color: #eeeef0; }
   .desktop-brand small { display: block; font-size: 13px; font-weight: 400; letter-spacing: 0; color: #a4a7ae; }
   .sidebar nav { gap: 2px; }
   .sidebar nav h3 { font-size: clamp(13px, .72rem, 15px); }
@@ -751,13 +739,6 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
   .sidebar nav a[aria-current="page"] { background: #25272c; box-shadow: none; }
   .sidebar nav a[aria-current="page"] svg { color: #e0e1e5; }
   .sidebar nav a[aria-current="page"]::before { top: 14px; bottom: 14px; }
-  .sidebar .saved-dashboards { margin: 26px 0 24px; padding: 0; border: 0; }
-  .sidebar .saved-dashboards > div { align-items: center; margin: 0 0 8px; padding: 0 12px; color: #a4a7ae; font-size: clamp(13px, .72rem, 15px); font-weight: 500; }
-  .sidebar .saved-dashboards > div > a { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; }
-  .sidebar .saved-dashboards > a { min-height: 38px; padding: 8px 12px; gap: 10px; border-radius: 5px; font-size: clamp(14px, .78rem, 16px); line-height: 22px; color: #b9bbc2; }
-  .sidebar .saved-dashboards > a svg { width: 18px; height: 18px; flex-shrink: 0; color: #969aa3; stroke-width: 1.5; }
-  .sidebar .saved-dashboards .selected { background: #25272c; color: #f5f5f6; }
-  .sidebar .saved-dashboards a:hover { background: #ffffff06; color: #f1f2f4; }
   .desktop-sidebar-footer { flex-shrink: 0; }
   .sidebar a:focus-visible { outline: 2px solid #f17a81; outline-offset: -2px; }
 }

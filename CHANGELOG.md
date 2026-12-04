@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### 2026-12-04 — Remove duplicate desktop dashboard shortcuts
+
+- Removed the My dashboards section from `src/app/shell.tsx`: Operations (Default), Rail Ops, OTR Ops, Shop Ops and Executive were aliases for Overview, Rail, OTR, Shop and Activity. Removed the group's duplicate Applications shortcut and unused Plus/Square imports. The Workspace and Applications sections, Settings footer, brand home link and compact navigation remain. Removed all unused `.saved-dashboards` rules from `src/workspace.css`; README describes the simplified sidebar.
+- Verification: `npm run lint`, `npm test` (9 passed), `npm run build` and `git diff --check` passed. Brave at 1920×941 confirmed the group is absent and the nine remaining navigation/footer destinations are unique, with no horizontal page overflow. Opened Applications, Shop, Rail, OTR, AI, Activity, Reports and Settings through the sidebar, confirming each destination heading and `aria-current="page"`, then returned to Overview. No browser errors/warnings were captured. Source review checked retained routes, active-state ownership, footer placement and removal of unused selectors/imports.
+- No dependencies or domain behavior changed. Compact drawer interactions and the full incident workflow were not rerun for this desktop shortcut cleanup. Preserved the earlier local changes. No commit, push, remote CI or deployment.
+
+### 2026-12-04 — Match the desktop APEX wordmark to the greeting colour
+
+- Set `.desktop-brand > span` in `src/workspace.css` to `#eeeef0`, matching the Good morning heading. The Command Centre subtitle keeps its existing muted colour; the change is scoped to the desktop wordmark.
+- Verification: `npm run lint`, `npm test` (9 passed), `npm run build` and `git diff --check` passed. Brave at 1920×997 visually confirmed the brighter APEX text; computed colours for APEX and the greeting both equal `rgb(238, 238, 240)`, while the subtitle remains `rgb(164, 167, 174)`. Source review confirmed only the intended colour declaration changed. Compact layouts and the incident workflow were not rerun for this one-property CSS edit. No dependencies, commit, push, remote CI or deployment.
+
 ### 2026-12-04 — Use the greeting as the aligned desktop dashboard heading
 
 - Promoted Good morning, Nick to the desktop Overview `h1` in `src/features/dashboard/dashboard.tsx`, replacing the repeated Apex Command Centre title and Operations Dashboard dropdown because the desktop sidebar already supplies workspace identity/navigation. Tablet retains Apex Command Centre and phone retains Command Centre, with their existing Operations Dashboard popover. `src/workspace.css` switches the visible heading at the existing 1100px breakpoint, reserves account-row clearance and hides the compact popover portal on desktop, including when resizing an open compact menu.
