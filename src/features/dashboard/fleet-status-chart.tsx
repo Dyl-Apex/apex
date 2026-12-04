@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { sampleSummary } from '@/data/demo'
+import { useChartSelection } from './use-chart-selection'
 
 const statuses = [
   { label: 'In service', count: sampleSummary.unitsInService, top: '#48e47a', bottom: '#139747', dark: '#0a5c2a' },
@@ -25,7 +26,8 @@ const slices = statuses.map((status, index) => {
 
 export function FleetStatusChart() {
   const id = useId().replace(/:/g, '')
-  const [active, setActive] = useState<number | null>(null)
+  const selection = useChartSelection()
+  const active = selection.active
   const frame = useRef<HTMLDivElement>(null)
   const [portrait, setPortrait] = useState(false)
   useEffect(() => {
@@ -43,7 +45,7 @@ export function FleetStatusChart() {
     <div className="fleet-status-content">
       <div className="fleet-status-ring">
         <svg viewBox="0 0 200 204" role="group" aria-labelledby={`${id}-title`}>
-          <title id={`${id}-title`}>Fictional fleet status: {total} units. Hover or focus a segment or status for details.</title>
+          <title id={`${id}-title`}>Fictional fleet status: {total} units. On desktop, hover or use keyboard focus on a segment or status to preview its count. On tablets and phones, tap or press Enter or Space to select a count; select another status to update the center readout.</title>
           <defs>
             {statuses.map((status, index) => <linearGradient key={status.label} id={`${id}-segment-${index}`} x1="0" y1="0" x2="1" y2="1"><stop stopColor={status.top} /><stop offset=".45" stopColor={status.bottom} /><stop offset=".75" stopColor={status.top} /><stop offset="1" stopColor={status.bottom} /></linearGradient>)}
             <radialGradient id={`${id}-hole`}><stop stopColor="#151b1f" /><stop offset="1" stopColor="#0c1114" /></radialGradient>
@@ -51,7 +53,7 @@ export function FleetStatusChart() {
           </defs>
           <circle cx="100" cy="100" r="59" fill={`url(#${id}-hole)`} />
           <g className="fleet-ring-entrance" filter={`url(#${id}-shadow)`}>
-            {statuses.map((status, index) => <g key={status.label} className={`fleet-ring-segment ${active === index ? 'is-active' : ''}`} tabIndex={0} role="img" aria-label={`${status.label}: ${status.count} units, ${Math.round(status.count / total * 100)} percent`} onMouseEnter={() => setActive(index)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(index)} onBlur={() => setActive(null)} onKeyDown={event => { if (event.key === 'Escape') setActive(null) }}>
+            {statuses.map((status, index) => <g key={status.label} className={`fleet-ring-segment ${active === index ? 'is-active' : ''}`} aria-label={`${status.label}: ${status.count} units, ${Math.round(status.count / total * 100)} percent`} {...selection.itemProps(index)}>
               <path d={slices[index]} fill="transparent" />
               <g className="fleet-ring-face">
                 <path d={slices[index]} transform="translate(0 3)" fill={status.dark} />
@@ -64,8 +66,8 @@ export function FleetStatusChart() {
         </svg>
         <div className="fleet-ring-label" aria-hidden="true"><strong>{selected.count}</strong><span>{selected.label}</span></div>
       </div>
-      <ul className="fleet-status-list" aria-label="Fictional fleet status counts">{statuses.map((status, index) => <li key={status.label}><button type="button" className={active === index ? 'is-active' : ''} onMouseEnter={() => setActive(index)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(index)} onBlur={() => setActive(null)} onClick={() => setActive(index)} onKeyDown={event => { if (event.key === 'Escape') setActive(null) }} aria-label={`${status.label}: ${status.count} units, ${Math.round(status.count / total * 100)} percent`}><i style={{ background: `radial-gradient(circle at 30% 20%, ${status.top}, ${status.bottom})` }} aria-hidden="true" /><span>{status.label}</span><b>{status.count} <small>({Math.round(status.count / total * 100)}%)</small></b></button></li>)}</ul>
+      <ul className="fleet-status-list" aria-label="Fictional fleet status counts">{statuses.map((status, index) => <li key={status.label}><button type="button" className={active === index ? 'is-active' : ''} aria-label={`${status.label}: ${status.count} units, ${Math.round(status.count / total * 100)} percent`} {...selection.itemProps(index, true)}><i style={{ background: `radial-gradient(circle at 30% 20%, ${status.top}, ${status.bottom})` }} aria-hidden="true" /><span>{status.label}</span><b>{status.count} <small>({Math.round(status.count / total * 100)}%)</small></b></button></li>)}</ul>
     </div>
-    <p className="fleet-sample-note">Fictional fleet snapshot · {total} units</p>
+    <p className="fleet-sample-note">Fictional fleet snapshot · {total} units<span className="chart-touch-hint"> · Tap a segment or status to select</span></p>
   </div>
 }
