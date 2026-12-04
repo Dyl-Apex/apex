@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### 2026-12-05 — Prepare local-file exclusions for publication
+
+- Reviewed ignore rules and retained local instructions, documentation, browser tests and artifacts outside Git. `git diff --check` passed. Existing historical verification entries describe their original execution.
+
+### 2026-12-05 — Keep assessment folders and TODO local
+
+- Added root-scoped `/docs/`, `/e2e/` and `/TODO.md` exclusions in `.gitignore` at the user's request. These currently untracked files remain on disk; future clones will not receive these documentation/browser-test files through Git. Existing source packaging remains unchanged.
+- Verification: `git check-ignore` confirmed all three exclusions; source, README, scripts and lockfile remain eligible for Git. `git ls-files -- docs e2e TODO.md` found no tracked paths requiring removal. `git diff --check` passed. No application code changed; application checks were not rerun.
+
+### 2026-12-05 — Ignore generated and machine-local files
+
+- Updated `.gitignore` to explicitly match dependency/build directories and exclude coverage, Playwright blob reports, disposable Vite/Vitest/package-manager caches, TypeScript build metadata, local AWS configuration and Windows metadata. Retained existing private-tool, environment and artifact exclusions; source, tests, scripts, documentation and lockfiles remain eligible for Git.
+- Verification: `git check-ignore --quiet --no-index` passed 27 generated/private path checks and 12 source/config/documentation inclusion checks; `git ls-files -ci --exclude-standard` found no tracked files matching ignore rules. `git diff --check` passed. Reviewed the ignore-rule diff; no application behavior changed, so application tests/build were not rerun. No files deleted or untracked, commit or push.
+
 ### 2026-12-04 — Verify focused commits for publication
 
 - Prepared five dependency-ordered commits for dashboard header/navigation, sidebar cleanup, card presentation and KPI sparklines, responsive chart interactions, and shared keyboard-focus styling. Each carries its related tracking notes and documentation; earlier no-commit/push statements describe the state when each change was implemented.

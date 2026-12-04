@@ -7,9 +7,27 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencies and generated builds
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Test reports, coverage and local handoff artifacts
+playwright-report/
+test-results/
+blob-report/
+coverage/
+.nyc_output/
+artifacts/
+
+# Disposable tool caches
+.cache/
+.vite/
+.vite-temp/
+.vitest/
+.npm/
+.pnpm-store/
 *.local
 
 # Editor directories and files
@@ -17,6 +35,8 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.suo
 *.ntvs*
 *.njsproj
@@ -26,6 +46,7 @@ dist-ssr
 # Secrets and local configuration
 .env
 .env.*
+/.aws/
 
 # Local knowledge-tool output
 /.obsidian/
@@ -36,3 +57,8 @@ dist-ssr
 /.agents/
 AGENTS.md
 /CONTRIBUTING.md
+
+# Local assessment documentation, browser checks and task tracking
+/docs/
+/e2e/
+/TODO.md
