@@ -68,6 +68,10 @@ All records and summaries are fictional. KPI and application counts combine the 
 
 Desktop KPI cards replace percentage badges with animated seven-day sparklines, using the official [shadcn/ui Chart](https://ui.shadcn.com/docs/components/radix/chart) primitive and Recharts 3.8.0. The selected [shadcn.io sparkline](https://www.shadcn.io/charts/sparkline) informed the visual direction; its account-gated chart kit was not installed or copied. Each line uses six fictional prior-day counts and the current domain count as its last point, visibly labelled Sample 7d. These samples are not recorded browser history. The chart code loads separately and only on desktop; tablet/phone retain the compact count-only cards. The 900ms reveal and endpoint fade respect reduced-motion preferences. The chart adds no nested keyboard stops or actions to the summary links.
 
+## Interaction styling
+
+Keep interactions free of boxed highlights, enclosing outlines, focus rings and glow frames. Apply this across navigation, cards, buttons, menus, forms and charts, including future shadcn additions. Keyboard focus uses the shared neutral bottom underline; SVG charts underline the associated label. Hover and activation must not introduce a frame around the target. Preserve visible keyboard focus, normal component borders, validation feedback and meaningful navigation/status states. Desktop charts preview on hover/keyboard focus; mouse clicks do not pin details. Tablet/phone charts use tap/click selection. Compact workload tickets close with the upper-right control or Escape; fleet readouts have no close control. Retain this distinction in future changes.
+
 ## Assessment notes
 
 ### Three improvements

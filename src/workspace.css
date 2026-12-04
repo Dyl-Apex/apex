@@ -867,7 +867,10 @@ nav, button, label, [data-slot="select-item"] { font-weight: 500; }
   .app-card::before, .kpi-card::before { width: 60px; height: 12px; clip-path: path('M0 12C0 5.373 5.373 0 12 0H60C56.25 0 51.75 7.875 45 7.875H10.5C5.25 7.875 1.5 9 0 12Z'); }
 }
 
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #ff6267; outline-offset: 3px; }
-.app-card > a:focus-visible { outline-offset: -4px; }
-.sheet-content a:focus-visible, .sheet-close:focus-visible { outline: 2px solid #f17a81; outline-offset: -2px; }
-.sidebar a:focus-visible { outline: 2px solid #f17a81; outline-offset: -2px; }
+/* Platform focus treatment: one neutral underline, never an enclosing frame.
+   SVG chart controls use their associated labels instead (see rules above). */
+:root :is(a, button, input, select, textarea, [tabindex="0"], [role="combobox"], [role="menuitem"], [role="option"]):not(svg *):focus-visible { outline: none; box-shadow: inset 0 -2px 0 #eeeef0; }
+@media (forced-colors: active) {
+  :root :is(a, button, input, select, textarea, [tabindex="0"], [role="combobox"], [role="menuitem"], [role="option"]):not(svg *):focus-visible { border-block-end: 2px solid Highlight; }
+  .chart-detail-close::before { background: ButtonText; }
+}
