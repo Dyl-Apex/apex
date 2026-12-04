@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { Badge } from '@/components/ui/badge'
+import { StatusBadge } from '@/components/status-badge'
 import { Label } from '@/components/ui/label'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@/components/ui/select'
 import { sampleSummary } from '@/data/demo'
@@ -22,7 +22,7 @@ export function Shop({ state }: { state: Operations }) {
         const incident = state.incidents.find(item => item.id === order.incidentId)
         return <li key={order.id} id={order.id}>
           <div><Link className="inline-link" to={`/shop/${order.id}`}><strong>{incident?.unit ?? 'Source unavailable'}</strong><span>Review work order</span></Link><Reference order={order} /><Link className="inline-link" to={`/otr/${order.incidentId}`}>View source incident</Link></div>
-          <Badge variant="secondary">{order.status}</Badge>
+          <StatusBadge status={order.status} />
         </li>
       })}</ul> : <p className="empty">No work orders yet. <Link className="inline-link" to="/otr">Open OTR and transfer an incident</Link> to get started.</p>}
     </section>
@@ -42,11 +42,11 @@ function WorkOrderEditor({ order, incident, update }: { order: WorkOrder; incide
   const [error, setError] = useState('')
   return <>
     <Link className="inline-link back" to="/shop">Back to work orders</Link>
-    <div className="page-heading"><div><h1>Work order for {incident.unit}</h1><p>{incident.location}</p></div><Badge variant="secondary">{order.status}</Badge></div>
+    <div className="page-heading"><div><h1>Work order for {incident.unit}</h1><p>{incident.location}</p></div><StatusBadge status={order.status} /></div>
     <section className="panel incident-form" aria-labelledby="work-order-title">
       <h2 id="work-order-title">Shop follow-up</h2>
       <Reference order={order} />
-      <p>Source priority: <Badge variant="secondary">{incident.priority}</Badge> · Roadside status: <Badge variant="secondary">{incident.status}</Badge></p>
+      <p>Source priority: <StatusBadge status={incident.priority} /> · Roadside status: <StatusBadge status={incident.status} /></p>
       <p className="detail-notes">{incident.notes || 'No source notes added.'}</p>
       <p className="summary-context">Source details follow the current incident. Shop status is independent of roadside status. Any Shop status can be selected for review or correction; reopening a completed order returns it to unfinished job counts. This local simulation does not invoice or assign repairs.</p>
       <div><Label htmlFor="work-order-status">Work-order status</Label>
@@ -59,7 +59,7 @@ function WorkOrderEditor({ order, incident, update }: { order: WorkOrder; incide
           if (update({ type: 'work-order-status', id: order.id, status, createdAt: new Date().toISOString() })) {
             setFeedback(`Work-order status updated to ${status} in this tab.`)
           } else setError('The status could not be changed. Review the workspace warning and current order before trying again.')
-        }}><SelectTrigger className="w-full" id="work-order-status"><SelectValue /></SelectTrigger><SelectContent position="popper" align="start"><SelectGroup>{workOrderStatuses.map(status => <SelectItem key={status} value={status}><Badge variant="secondary">{status}</Badge></SelectItem>)}</SelectGroup></SelectContent></Select>
+        }}><SelectTrigger className="w-full" id="work-order-status"><SelectValue /></SelectTrigger><SelectContent position="popper" align="start"><SelectGroup>{workOrderStatuses.map(status => <SelectItem key={status} value={status}><StatusBadge status={status} /></SelectItem>)}</SelectGroup></SelectContent></Select>
       </div>
       <p role="status">{feedback}</p>
       {error && <p role="alert" className="error">{error}</p>}

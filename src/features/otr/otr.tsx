@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
-import { Badge } from '@/components/ui/badge'
+import { StatusBadge } from '@/components/status-badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -52,9 +52,9 @@ export function OtrQueue({ state }: { state: Operations }) {
       {incidents.length ? <>
         <div className="desktop-queue"><Table><TableHeader><TableRow><TableHead>Unit / reference</TableHead><TableHead>Location</TableHead><TableHead>Priority</TableHead><TableHead>Status</TableHead></TableRow></TableHeader><TableBody>{incidents.map(incident => <TableRow key={incident.id}>
           <TableCell><Link className="inline-link" to={`/otr/${incident.id}`}>{incident.unit}</Link><p className="incident-meta">{incidentLabel(incident.id)}<br /><time dateTime={incident.createdAt}>{incidentTime(incident.createdAt)}</time></p></TableCell>
-          <TableCell>{incident.location}</TableCell><TableCell><Badge variant="secondary">{incident.priority}</Badge></TableCell><TableCell><Badge variant="secondary">{incident.status}</Badge></TableCell>
+          <TableCell>{incident.location}</TableCell><TableCell><StatusBadge status={incident.priority} /></TableCell><TableCell><StatusBadge status={incident.status} /></TableCell>
         </TableRow>)}</TableBody></Table></div>
-        <ul className="records mobile-queue">{incidents.map(incident => <li key={incident.id}><Link to={`/otr/${incident.id}`}><strong>{incident.unit}</strong><span>{incident.location}</span><span className="incident-meta">{incidentLabel(incident.id)} · <time dateTime={incident.createdAt}>{incidentTime(incident.createdAt)}</time></span></Link><div className="badges"><Badge variant="secondary">{incident.priority}</Badge><Badge variant="secondary">{incident.status}</Badge></div></li>)}</ul>
+        <ul className="records mobile-queue">{incidents.map(incident => <li key={incident.id}><Link to={`/otr/${incident.id}`}><strong>{incident.unit}</strong><span>{incident.location}</span><span className="incident-meta">{incidentLabel(incident.id)} · <time dateTime={incident.createdAt}>{incidentTime(incident.createdAt)}</time></span></Link><div className="badges"><StatusBadge status={incident.priority} /><StatusBadge status={incident.status} /></div></li>)}</ul>
       </> : <div className="empty"><p>No incidents match your search and filter.</p><Link className="inline-link" to="/otr">Clear search and filters</Link> · <Link className="inline-link" to="/otr/new">Create an incident</Link></div>}
     </section>
   </>
@@ -64,7 +64,7 @@ function IncidentFields({ incident }: { incident?: IncidentInput }) {
   return <>
     <div><Label htmlFor="unit">Unit ID</Label><Input id="unit" name="unit" required maxLength={32} defaultValue={incident?.unit} placeholder="TRL-482" /></div>
     <div><Label htmlFor="location">Location</Label><Input id="location" name="location" required maxLength={120} defaultValue={incident?.location} placeholder="Calgary, AB" /></div>
-    <div><Label htmlFor="priority">Priority</Label><Select name="priority" defaultValue={incident?.priority ?? 'Standard'}><SelectTrigger className="w-full" id="priority"><SelectValue /></SelectTrigger><SelectContent position="popper" align="start"><SelectGroup><SelectItem value="Standard"><Badge variant="secondary">Standard</Badge></SelectItem><SelectItem value="Urgent"><Badge variant="secondary">Urgent</Badge></SelectItem></SelectGroup></SelectContent></Select></div>
+    <div><Label htmlFor="priority">Priority</Label><Select name="priority" defaultValue={incident?.priority ?? 'Standard'}><SelectTrigger className="w-full" id="priority"><SelectValue /></SelectTrigger><SelectContent position="popper" align="start"><SelectGroup><SelectItem value="Standard"><StatusBadge status="Standard" /></SelectItem><SelectItem value="Urgent"><StatusBadge status="Urgent" /></SelectItem></SelectGroup></SelectContent></Select></div>
     <div><Label htmlFor="notes">Notes</Label><textarea id="notes" name="notes" rows={4} maxLength={600} defaultValue={incident?.notes} /></div>
   </>
 }
@@ -145,7 +145,7 @@ function IncidentRecord({ incident, state, update }: { incident: Incident; state
   }
   return <>
     <Link className="inline-link back" to="/otr">Back to incident queue</Link>
-    <div className="page-heading"><div><h1>Incident for {incident.unit}</h1><p>{incident.location}</p><p className="incident-meta">{incidentLabel(incident.id)} · Created <time dateTime={incident.createdAt}>{incidentTime(incident.createdAt)}</time></p></div><div className="badges"><Badge variant="secondary">{incident.priority}</Badge><Badge variant="secondary">{incident.status}</Badge></div></div>
+    <div className="page-heading"><div><h1>Incident for {incident.unit}</h1><p>{incident.location}</p><p className="incident-meta">{incidentLabel(incident.id)} · Created <time dateTime={incident.createdAt}>{incidentTime(incident.createdAt)}</time></p></div><div className="badges"><StatusBadge status={incident.priority} /><StatusBadge status={incident.status} /></div></div>
     <p className="success" role="status">{notice}</p>
     {!editing && error && <p role="alert" className="error">{error}</p>}
     <section className="panel incident-form" aria-labelledby="details-title">
@@ -165,7 +165,7 @@ function IncidentRecord({ incident, state, update }: { incident: Incident; state
           setError('')
           if (update({ type: 'status', id: incident.id, status, createdAt: new Date().toISOString() })) setNotice(`Incident status updated to ${status}.`)
           else { setNotice(''); setError('Status could not be changed. Check the workspace warning before retrying.') }
-        }}><SelectTrigger className="w-full" id="status"><SelectValue /></SelectTrigger><SelectContent position="popper" align="start"><SelectGroup>{statuses.map(item => <SelectItem key={item} value={item}><Badge variant="secondary">{item}</Badge></SelectItem>)}</SelectGroup></SelectContent></Select></div>
+        }}><SelectTrigger className="w-full" id="status"><SelectValue /></SelectTrigger><SelectContent position="popper" align="start"><SelectGroup>{statuses.map(item => <SelectItem key={item} value={item}><StatusBadge status={item} /></SelectItem>)}</SelectGroup></SelectContent></Select></div>
         <div className="handoff"><h3>Shop handoff</h3><p>Any incident can transfer once, including resolved incidents. Transferring keeps the current incident status; resolved incidents may be reopened.</p>
           {workOrder ? <p>Linked Shop work order. <Link className="inline-link" to={`/shop/${workOrder.id}`}>View work order</Link></p> : <Button onClick={() => {
             setError('')
