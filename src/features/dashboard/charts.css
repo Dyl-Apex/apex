@@ -1,0 +1,142 @@
+/* Dashboard charts: workload tickets, KPI sparklines and fleet readouts. */
+.workload-widget { grid-column: 1; grid-row: 2; }
+.reference-workload-chart { width: 100%; flex: 1; min-width: 0; display: flex; flex-direction: column; background: transparent; }
+.workload-chart-frame { position: relative; flex: 1; min-height: 180px; height: clamp(180px, 15vw, 280px); }
+.workload-chart-frame > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.reference-workload-chart text { fill: #f1f2f3; font-family: var(--font-sans); font-weight: 400; letter-spacing: 0; }
+.reference-workload-chart .workload-axis, .reference-workload-chart .workload-day { font-size: clamp(12px, .85rem, 16px); }
+.workload-chart-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; padding: 8px 14px 0; }
+.workload-chart-legend button { position: relative; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 9px; border: 1px solid transparent; border-radius: 0; color: #e5e8ea; background: transparent; font-size: clamp(12px, .85rem, 16px); cursor: pointer; }
+.workload-chart-legend button[aria-pressed="false"] { color: #a4abb1; text-decoration: line-through; }
+.workload-chart-legend button[aria-pressed="false"] i { opacity: .35; }
+.workload-chart-legend button:hover, .workload-chart-legend button:focus-visible { color: #fff5f1; }
+.workload-chart-legend i { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+.workload-sample-note { padding: 2px 14px 10px; color: #a4abb1; font-size: 11px; }
+.workload-tooltip { --ticket-shape: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% 52%, calc(100% - 6px) calc(52% + 6px), calc(100% - 6px) calc(52% + 18px), 100% calc(52% + 24px), 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); position: absolute; z-index: 2; top: 8px; padding: 1px; clip-path: var(--ticket-shape); background: #6d7b85; color: #f4f1ed; font-size: 13px; font-variant-numeric: tabular-nums; pointer-events: auto; }
+.workload-ticket { position: relative; padding: 12px 16px 14px 26px; clip-path: var(--ticket-shape); background: repeating-linear-gradient(125deg, #ffffff02 0 1px, transparent 1px 4px), linear-gradient(135deg, #182128, #0b1217 70%); }
+.workload-tooltip.is-docked { position: relative; top: auto; align-self: center; flex: none; margin: 8px 0; }
+.workload-tooltip[data-state="closed"] { pointer-events: none; }
+.workload-tooltip[data-interaction="hover"] { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .workload-tooltip { animation: none; }
+}
+.chart-touch-hint { display: none; }
+.chart-detail-close { position: absolute; top: 0; right: 0; z-index: 1; width: 44px; height: 44px; min-width: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; touch-action: manipulation; }
+.chart-detail-close::before { content: ''; position: absolute; top: 12px; right: 10px; width: 18px; height: 4px; border-radius: 2px; background: #ff3545; }
+.chart-detail-close:hover::before { background: #ff7a83; }
+.workload-ticket-tab { position: absolute; top: 0; left: 0; width: 16px; height: 80px; background: #ff3545; clip-path: polygon(0 0, 100% 0, 100% 72%, 0 100%); }
+.workload-ticket-tab::after { content: ''; position: absolute; inset: 47px 0 0; background: repeating-linear-gradient(135deg, transparent 0 7px, #10181d 7px 11px); }
+.workload-ticket-day { padding-right: 32px; font-size: 13px; font-weight: 500; line-height: 18px; }
+.workload-ticket-total { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 4px 0 12px; border-bottom: 1px dashed #77858e; }
+.workload-ticket-total strong { font-family: var(--font-heading); font-size: 46px; font-weight: 700; line-height: 1; letter-spacing: -1px; }
+.workload-ticket-total > span { padding-bottom: 3px; border-bottom: 2px solid #ff3545; color: #c4ccd1; font-size: 12px; font-weight: 600; line-height: 17px; text-transform: uppercase; letter-spacing: .8px; }
+.workload-ticket-rows { margin: 6px 0 10px; }
+.workload-ticket-rows > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 26px; border-bottom: 1px solid #74818a33; }
+.workload-ticket-rows dt { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.workload-ticket-rows i { width: 10px; height: 10px; flex: none; }
+.workload-ticket-rows dd { margin: 0; font-size: 14px; font-weight: 600; }
+.workload-ticket-barcode { width: 88px; height: 10px; opacity: .65; background: repeating-linear-gradient(90deg, #a1afb8 0 2px, transparent 2px 4px, #a1afb8 4px 5px, transparent 5px 8px, #a1afb8 8px 12px, transparent 12px 15px, #a1afb8 15px 17px, transparent 17px 21px); }
+.workload-tooltip.is-compact .workload-ticket { padding: 8px 10px 8px 16px; }
+.workload-tooltip.is-compact .workload-ticket-tab { width: 9px; height: 44px; }
+.workload-tooltip.is-compact .workload-ticket-tab::after { inset-block-start: 26px; }
+.workload-tooltip.is-compact .workload-ticket-day { padding-right: 32px; font-size: 11px; line-height: 14px; }
+.workload-tooltip.is-compact .workload-ticket-total { gap: 4px; padding: 2px 0 5px; }
+.workload-tooltip.is-compact .workload-ticket-total strong { font-size: 26px; letter-spacing: 0; }
+.workload-tooltip.is-compact .workload-ticket-total > span { font-size: 9px; line-height: 12px; letter-spacing: .3px; padding-bottom: 1px; }
+.workload-tooltip.is-compact .workload-ticket-rows { margin: 3px 0 5px; }
+.workload-tooltip.is-compact .workload-ticket-rows > div { gap: 4px; min-height: 20px; }
+.workload-tooltip.is-compact .workload-ticket-rows dt { gap: 4px; font-size: 11px; }
+.workload-tooltip.is-compact .workload-ticket-rows i { width: 7px; height: 7px; }
+.workload-tooltip.is-compact .workload-ticket-rows dd { font-size: 11px; }
+.workload-tooltip.is-compact .workload-ticket-barcode { width: min(100%, 60px); height: 6px; }
+.workload-reference-bar { outline: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-touch-callout: none; }
+.workload-day { pointer-events: none; }
+.workload-bar-entrance { pointer-events: none; }
+.workload-reference-bar.is-active, .workload-reference-bar:focus-visible { filter: brightness(1.15); }
+.workload-reference-bar:focus-visible + .workload-day { fill: var(--keyboard-focus-color); font-style: italic; }
+@keyframes workload-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes workload-jelly {
+  0%, 100% { transform: scale(1, 1); }
+  18% { transform: scale(1.1, .96); }
+  36% { transform: scale(.94, 1.025); }
+  54% { transform: scale(1.045, .985); }
+  72% { transform: scale(.98, 1.008); }
+  86% { transform: scale(1.01, .996); }
+}
+@keyframes workload-legend-pop {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.25, .85); }
+  48% { transform: scale(.9, 1.15); }
+  70% { transform: scale(1.08, .95); }
+  85% { transform: scale(.98, 1.03); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workload-reference-bar { transition: filter 150ms ease; }
+  .workload-bar-entrance { animation: workload-rise 650ms cubic-bezier(.22, 1, .36, 1) both; }
+  .workload-bar-body[data-jelly="true"] { animation: workload-jelly 680ms ease-out; }
+  .workload-chart-legend button:hover > i, .workload-chart-legend button:focus-visible > i { animation: workload-legend-pop 520ms ease-out; }
+}
+@keyframes kpi-endpoint-enter {
+  0%, 90% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kpi-sparkline-endpoint { animation: kpi-endpoint-enter 900ms ease-in-out both; }
+}
+@media (min-width: 1101px) {
+  .kpi-sparkline { min-width: 0; width: min(100%, 110px); height: 38px; justify-self: end; align-self: center; pointer-events: none; }
+  .kpi-sparkline [data-slot="chart"], .kpi-sparkline-placeholder { width: 100%; height: 28px; aspect-ratio: auto; }
+  .kpi-sparkline-caption { display: block; text-align: right; color: #a4abb1; font-size: 9px; line-height: 10px; }
+  .dashboard-widgets .workload-chart-frame { height: auto; min-height: 160px; }
+  .dashboard-widgets .workload-chart-legend { gap: 4px; padding: 4px 10px 0; }
+  .dashboard-widgets .workload-chart-legend button { min-height: 32px; padding: 4px; gap: 6px; font-size: clamp(11px, .7rem, 14px); }
+}
+@media (max-width: 1100px) {
+  .workload-widget { order: 5; }
+}
+.fleet-status-chart { container-type: inline-size; display: flex; flex-direction: column; justify-content: center; flex: 1; min-width: 0; padding: 8px 14px 10px; }
+.fleet-status-content { display: grid; grid-template-columns: minmax(140px, .9fr) minmax(170px, 1.2fr); align-items: center; gap: 16px; width: 100%; }
+.fleet-status-ring { position: relative; width: min(100%, 230px); justify-self: center; }
+.fleet-status-ring svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fleet-ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 4px; pointer-events: none; }
+.fleet-ring-label strong { font-family: var(--font-heading); font-size: clamp(25px, 7cqi, 36px); font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.fleet-ring-label span { max-width: 80px; margin-top: 3px; color: #c1cac7; text-align: center; font-size: 11px; line-height: 14px; }
+.fleet-status-list { list-style: none; margin: 0; padding: 0; min-width: 0; }
+.fleet-status-list li + li { border-top: 1px solid #ffffff0c; }
+.fleet-status-list button { touch-action: manipulation; user-select: none; -webkit-touch-callout: none; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; padding: 4px 5px; border: 0; border-radius: 4px; background: transparent; color: #dbe1e3; font-size: clamp(12px, .75rem, 15px); text-align: left; cursor: pointer; }
+.fleet-status-list button:hover, .fleet-status-list button.is-active { background: #ffffff07; color: #fff; }
+.fleet-status-list i { width: 10px; height: 10px; flex: none; border-radius: 50%; box-shadow: inset 0 1px 1px #ffffff45, 0 1px 3px #0008; }
+.fleet-status-list b { margin-left: auto; font-size: 12px; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fleet-status-list small { color: #aeb9be; font-size: 11px; }
+.fleet-ring-segment { outline: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-touch-callout: none; }
+.fleet-ring-face { pointer-events: none; transform-origin: 100px 100px; }
+.fleet-ring-segment.is-active .fleet-ring-face { filter: brightness(1.15); }
+.fleet-status-ring:has(.fleet-ring-segment:focus-visible) .fleet-ring-label span { color: var(--keyboard-focus-color); font-style: italic; }
+.fleet-sample-note { margin-top: 4px; color: #a4abb1; font-size: 11px; }
+.fleet-status-chart.is-portrait .fleet-status-content { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 420px; align-self: center; }
+.fleet-status-chart.is-portrait .fleet-status-ring { width: min(80%, 300px); }
+.fleet-status-chart.is-portrait .fleet-status-list { width: 100%; }
+.fleet-status-chart.is-portrait .fleet-status-list button { min-height: 42px; }
+.fleet-status-chart.is-portrait .fleet-ring-label strong { font-size: clamp(32px, 8cqi, 48px); }
+.fleet-status-chart.is-portrait .fleet-sample-note { margin-top: 16px; text-align: center; }
+@container (max-width: 340px) {
+  .fleet-status-content { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .fleet-status-ring { width: 150px; }
+  .fleet-status-list { width: 100%; }
+  .fleet-status-list button { min-height: 38px; }
+  .fleet-ring-label strong { font-size: 30px; }
+}
+@keyframes fleet-ring-enter { from { opacity: 0; transform: scale(.9) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes fleet-ring-jelly { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.045, .98); } 50% { transform: scale(.985, 1.025); } 75% { transform: scale(1.01, .995); } }
+@media (prefers-reduced-motion: no-preference) {
+  .fleet-ring-entrance { transform-origin: 100px 100px; animation: fleet-ring-enter 700ms cubic-bezier(.22, 1, .36, 1); }
+  .fleet-ring-segment.is-active .fleet-ring-face { animation: fleet-ring-jelly 600ms ease-out; }
+}
+@media (max-width: 1100px), (pointer: coarse) {
+  .fleet-status-list button, .fleet-status-chart.is-portrait .fleet-status-list button { min-height: 44px; }
+  .chart-touch-hint { display: inline; }
+}
+.chart-detail-close:focus-visible::before { background: var(--keyboard-focus-color); }
+@media (forced-colors: active) {
+  .chart-detail-close::before { background: ButtonText; }
+}

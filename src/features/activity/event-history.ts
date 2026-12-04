@@ -26,15 +26,3 @@ export function utcDailyEvents(events: OperationEvent[], now: Date) {
   }
   return days
 }
-
-export function operationalPriorities(state: Operations) {
-  const incidents = state.incidents.filter(incident => incident.status !== 'Resolved').flatMap(incident => {
-    const transferred = state.workOrders.some(order => order.incidentId === incident.id)
-    if (incident.priority !== 'Urgent' && transferred) return []
-    return [{ key: incident.id, title: incident.unit, detail: `OTR · ${transferred ? 'Shop handoff linked' : 'Awaiting Shop handoff'}`, tone: incident.priority === 'Urgent' ? 'high' : 'low', badge: incident.priority === 'Urgent' ? 'Urgent' : incident.status, path: `/otr/${incident.id}`, type: 'OTR' }]
-  })
-  const orders = state.workOrders.filter(order => order.status !== 'Completed').map(order => ({
-    key: order.id, title: state.incidents.find(incident => incident.id === order.incidentId)?.unit ?? 'Source incident', detail: 'Shop · Work order', tone: 'medium', badge: order.status, path: `/shop/${order.id}`, type: 'Shop',
-  }))
-  return [...incidents, ...orders]
-}

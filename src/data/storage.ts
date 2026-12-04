@@ -1,4 +1,4 @@
-import { priorities, statuses, validateIncident, workOrderStatuses, eventTypes } from '@/operations/model'
+import { priorities, statuses, validateIncident, workOrderStatuses, eventTypes, validRecordId, validTimestamp } from '@/operations/model'
 import type { Incident, OperationEvent, Operations, WorkOrder } from '@/operations/model'
 import { demoOperations } from './demo'
 
@@ -8,24 +8,18 @@ export const snapshotVersion = 2
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
-function date(value: unknown): value is string {
-  return typeof value === 'string' && Number.isFinite(Date.parse(value))
-}
-function id(value: unknown): value is string {
-  return typeof value === 'string' && /^[A-Z0-9-]{1,40}$/.test(value)
-}
 function incident(value: unknown): value is Incident {
-  return record(value) && id(value.id) && date(value.createdAt) &&
+  return record(value) && validRecordId(value.id) && validTimestamp(value.createdAt) &&
     typeof value.unit === 'string' && typeof value.location === 'string' && typeof value.notes === 'string' &&
     priorities.some(priority => priority === value.priority) && statuses.some(status => status === value.status) &&
     !validateIncident(value as Incident)
 }
 function workOrder(value: unknown, legacy: boolean): value is WorkOrder {
-  return record(value) && id(value.id) && id(value.incidentId) && date(value.createdAt) &&
+  return record(value) && validRecordId(value.id) && validRecordId(value.incidentId) && validTimestamp(value.createdAt) &&
     (legacy || workOrderStatuses.some(status => status === value.status))
 }
 function operationEvent(value: unknown): value is OperationEvent {
-  return record(value) && id(value.id) && id(value.recordId) && date(value.createdAt) &&
+  return record(value) && validRecordId(value.id) && validRecordId(value.recordId) && validTimestamp(value.createdAt) &&
     eventTypes.some(type => type === value.type) &&
     typeof value.description === 'string' && value.description.trim().length > 0 && value.description.length <= 600
 }

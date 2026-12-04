@@ -1,3 +1,4 @@
+import { isUnfinishedWorkOrder } from '@/operations/selectors'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { StatusBadge } from '@/components/status-badge'
@@ -12,7 +13,7 @@ function Reference({ order }: { order: WorkOrder }) {
 }
 
 export function Shop({ state }: { state: Operations }) {
-  const active = state.workOrders.filter(order => order.status !== 'Completed').length
+  const active = state.workOrders.filter(isUnfinishedWorkOrder).length
   return <>
     <div className="page-heading"><div><h1>Apex Shop</h1><p>Review roadside handoffs and update their local repair workflow.</p></div></div>
     <p className="summary-context">This queue shows {state.workOrders.length} browser-local orders ({active} unfinished). Overview Work Orders adds {sampleSummary.workOrders} fixed samples to all local orders; the application card adds {sampleSummary.shopJobs} sample jobs to unfinished local orders. Samples are not editable here. Estimates, inventory and invoicing are unavailable.</p>

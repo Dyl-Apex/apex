@@ -1,7 +1,11 @@
 import { HashRouter, Link, Route, Routes } from 'react-router'
 import { Shell } from '@/app/shell'
 import { useOperations } from '@/app/use-operations'
-import { Activity, Applications, Dashboard, IncomingUnits, Settings } from '@/features/dashboard/dashboard'
+import { Dashboard } from '@/features/dashboard/dashboard'
+import { ActivityPage } from '@/features/activity/activity-page'
+import { ApplicationsPage } from '@/features/applications/applications-page'
+import { IncomingPage } from '@/features/incoming/incoming-page'
+import { SettingsPage } from '@/features/settings/settings-page'
 import { IncidentDetails, NewIncident, OtrQueue } from '@/features/otr/otr'
 import { Shop, WorkOrderDetails } from '@/features/shop/shop'
 import { ApexAi, Rail } from '@/features/simulated/simulated'
@@ -13,10 +17,10 @@ export default function App() {
       <Routes>
         <Route element={<Shell warning={warning} />}>
           <Route index element={<Dashboard state={state} />} />
-          <Route path="applications" element={<Applications state={state} />} />
-          <Route path="activity" element={<Activity state={state} />} />
-          <Route path="settings" element={<Settings reset={reset} canEdit={canEdit} />} />
-          <Route path="incoming" element={<IncomingUnits standalone />} />
+          <Route path="applications" element={<ApplicationsPage state={state} />} />
+          <Route path="activity" element={<ActivityPage state={state} />} />
+          <Route path="settings" element={<SettingsPage reset={reset} canEdit={canEdit} />} />
+          <Route path="incoming" element={<IncomingPage />} />
           <Route path="otr" element={<OtrQueue state={state} />} />
           <Route path="otr/new" element={<NewIncident update={update} />} />
           <Route path="otr/:id" element={<IncidentDetails state={state} update={update} />} />

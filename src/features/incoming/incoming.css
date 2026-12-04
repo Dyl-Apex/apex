@@ -1,0 +1,28 @@
+/* Incoming sample arrivals: embedded and standalone. */
+.incoming-widget { grid-column: 2; grid-row: 1; }
+.incoming-widget table { width: 100%; font-size: 11px; }
+.incoming-widget [data-slot=table-container] { padding: 0 8px; }
+.incoming-widget td, .incoming-widget th { height: 34px; padding: 5px 9px; border-color: #ffffff08; }
+.incoming-widget th { font-size: 10px; font-weight: 400; color: #c2c9ce; height: 28px; }
+.incoming-widget td:first-child { font-weight: 600; }
+.delayed-row { background: #64242b66; }
+.incoming-more { display: flex; align-items: center; justify-content: flex-end; gap: 5px; font-size: 11px; padding: 9px 13px; }
+.incoming-more svg { width: 13px; height: 13px; }
+@media (min-width: 701px) {
+  .incoming-widget table { font-size: .67rem; }
+  .incoming-widget td { height: 1.8rem; padding: .35rem .6rem; }
+  .incoming-widget th { height: 1.7rem; font-size: .57rem; padding: .3rem .6rem; }
+  .incoming-more { font-size: .66rem; gap: .3rem; padding: .65rem .85rem; }
+  .incoming-more svg { width: .8rem; height: .8rem; }
+  .standalone-incoming { grid-column: auto; grid-row: auto; }
+}
+@media (min-width: 1101px) {
+  .dashboard-widgets .incoming-widget td { height: 1.6rem; padding-block: .25rem; }
+  .dashboard-widgets .incoming-widget th { height: 1.45rem; padding-block: .25rem; }
+  .dashboard-widgets .incoming-more { padding-block: .4rem; }
+}
+@media (max-width: 1100px) {
+  .incoming-widget { order: 2; }
+  .incoming-widget table { font-size: 14px; }
+  .incoming-widget th, .incoming-widget td { height: 42px; font-size: 13px; }
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { OperationEvent, Operations } from '@/operations/model'
-import { eventPath, operationalPriorities, recentEvents, utcDailyEvents } from './operational-history'
+import { eventPath, recentEvents, utcDailyEvents } from './event-history'
 
 const state: Operations = {
   incidents: [{ id: 'OTR-1', unit: 'TR-1', location: 'Calgary', notes: '', priority: 'Standard', status: 'Open', createdAt: '2026-12-01T00:00:00Z' }],
@@ -8,7 +8,7 @@ const state: Operations = {
 }
 const event = (id: string, createdAt: string, type: OperationEvent['type'] = 'incident-created', recordId = 'OTR-1'): OperationEvent => ({ id, createdAt, type, recordId, description: 'Local action' })
 
-describe('operational activity and priorities', () => {
+describe('operational activity', () => {
   it('retains operation order when the clock moves backwards', () => {
     const events = [event('EVT-1', '2026-12-05T12:00:00Z'), event('EVT-2', '2026-12-05T11:00:00Z')]
     expect(recentEvents(events).map(item => item.id)).toEqual(['EVT-2', 'EVT-1'])
@@ -30,13 +30,5 @@ describe('operational activity and priorities', () => {
     expect(eventPath(event('EVT-2', '', 'shop-transfer'), linked)).toBe('/shop/WO-1')
     expect(eventPath(event('EVT-3', '', 'work-order-status', 'WO-1'), linked)).toBe('/shop/WO-1')
     expect(eventPath(event('EVT-4', '', 'work-order-status', 'WO-MISSING'), linked)).toBeNull()
-  })
-  it('removes handoff/completion/resolution exceptions and preserves urgent follow-up', () => {
-    expect(operationalPriorities(state).map(item => item.path)).toEqual(['/otr/OTR-1'])
-    const linked: Operations = { ...state, workOrders: [{ id: 'WO-1', incidentId: 'OTR-1', status: 'Queued', createdAt: '2026-12-01T00:00:00Z' }] }
-    expect(operationalPriorities(linked).map(item => item.path)).toEqual(['/shop/WO-1'])
-    expect(operationalPriorities({ ...linked, workOrders: [{ ...linked.workOrders[0], status: 'Completed' }] })).toEqual([])
-    expect(operationalPriorities({ ...state, incidents: [{ ...state.incidents[0], status: 'Resolved', priority: 'Urgent' }] })).toEqual([])
-    expect(operationalPriorities({ ...linked, incidents: [{ ...state.incidents[0], priority: 'Urgent' }] })[0].detail).toContain('handoff linked')
   })
 })
