@@ -9,7 +9,7 @@ const navigation = [
   { path: '/', label: 'Overview', icon: House },
   { path: '/activity', label: 'Activity', icon: Activity },
   { path: '/otr', label: 'Operations', icon: Workflow },
-  { path: '/incoming', label: 'Reports', icon: ChartNoAxesCombined },
+  { path: '/reports', label: 'Reports', icon: ChartNoAxesCombined },
 ]
 
 const applications = [

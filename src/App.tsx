@@ -5,6 +5,7 @@ import { Dashboard } from '@/features/dashboard/dashboard'
 import { ActivityPage } from '@/features/activity/activity-page'
 import { ApplicationsPage } from '@/features/applications/applications-page'
 import { IncomingPage } from '@/features/incoming/incoming-page'
+import { ReportsPage } from '@/features/reports/reports-page'
 import { OtrQueue } from '@/features/otr/otr'
 import { NewIncidentPage } from '@/features/otr/new-incident-page'
 import { incidentOrigin } from '@/features/otr/incident-creation'
@@ -35,6 +36,7 @@ function WorkspaceRoutes({ state, update, warning }: ReturnType<typeof useOperat
           <Route path="applications" element={<ApplicationsPage state={state} />} />
           <Route path="activity" element={<ActivityPage state={state} />} />
           <Route path="incoming" element={<IncomingPage />} />
+          <Route path="reports" element={<ReportsPage state={state} />} />
           <Route path="otr" element={<OtrQueue state={state} />} />
           <Route path="otr/new" element={null} />
           <Route path="otr/:id" element={<IncidentDetailsPage state={state} update={update} warning={warning} />} />
