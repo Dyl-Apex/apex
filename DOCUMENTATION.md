@@ -202,6 +202,8 @@ The shared workspace supports desktop, tablet and phone layouts. The principal d
 - On desktop with a fine hover-capable pointer, charts preview details on hover or keyboard focus; mouse clicks do not pin details.
 - Tablet/phone and touch/pen interactions select chart details by tap/click. Compact workload tickets close with the upper-right control or Escape. Fleet readouts update through selection and have no close control.
 - Modal focus handling, reduced-motion and forced-colour rules must be retained when changing shared UI.
+- The dashboard and Applications launch buttons gently follow a hovering mouse on desktop (above 1100px), then return on leave, cancel or press. Their hit areas stay fixed; keyboard focus, touch/pen and reduced-motion preferences keep the buttons stationary. The effect uses local pointer handlers and CSS without an animation dependency.
+- The four dashboard KPI cards have a subtle cursor-following surface spotlight on desktop mouse hover. The light sits behind the content, inset from the existing border, and fades on leave/cancel/press. It is absent for keyboard focus, touch/pen, compact layouts, reduced motion and forced colours; counts, sparklines and links retain their existing behaviour.
 
 These describe implemented interaction conventions; they are not a claim of formal accessibility certification or exhaustive assistive-technology testing.
 

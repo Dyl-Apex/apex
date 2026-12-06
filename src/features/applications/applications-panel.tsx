@@ -5,6 +5,28 @@ import { Card } from '@/components/ui/card'
 import { apps } from '@/app/catalog'
 import { railSamples, sampleSummary } from '@/data/demo'
 import type { Operations } from '@/operations/model'
+import type { PointerEvent } from 'react'
+
+function resetMagnet(event: PointerEvent<HTMLSpanElement>) {
+  event.currentTarget.style.removeProperty('--app-magnet-x')
+  event.currentTarget.style.removeProperty('--app-magnet-y')
+}
+
+function moveMagnet(event: PointerEvent<HTMLSpanElement>) {
+  if (event.pointerType !== 'mouse' || event.buttons !== 0 ||
+    !window.matchMedia('(min-width: 1101px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    resetMagnet(event)
+    return
+  }
+
+  // Measure the stationary hit area so the moving surface cannot chase itself.
+  const bounds = event.currentTarget.getBoundingClientRect()
+  if (!bounds.width || !bounds.height) return
+  const x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1))
+  const y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1))
+  event.currentTarget.style.setProperty('--app-magnet-x', `${x * 5}px`)
+  event.currentTarget.style.setProperty('--app-magnet-y', `${y * 3}px`)
+}
 
 export function ApplicationsPanel({ state, standalone = true }: { state: Operations; standalone?: boolean }) {
   const { activeIncidents: active, unfinishedWorkOrders } = selectOperationsSummary(state)
@@ -43,11 +65,13 @@ export function ApplicationsPanel({ state, standalone = true }: { state: Operati
               </div>
               <ChevronRight className="app-chevron" aria-hidden="true" />
             </div>
-            <span className="open-app">
-              <span className="desktop-app-action">{path === '/ai' ? 'Open sample' : 'Open app'}</span>
-              <span className="compact-app-action">Open</span>
-              <ArrowRight className="desktop-app-action" aria-hidden="true" />
-              <ArrowRight className="compact-app-action" aria-hidden="true" />
+            <span className="app-action-target" onPointerMove={moveMagnet} onPointerLeave={resetMagnet} onPointerCancel={resetMagnet} onPointerDown={resetMagnet}>
+              <span className="open-app">
+                <span className="desktop-app-action">{path === '/ai' ? 'Open sample' : 'Open app'}</span>
+                <span className="compact-app-action">Open</span>
+                <ArrowRight className="desktop-app-action" aria-hidden="true" />
+                <ArrowRight className="compact-app-action" aria-hidden="true" />
+              </span>
             </span>
           </Link>
         </Card>)}</div>
