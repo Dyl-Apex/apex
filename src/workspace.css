@@ -226,6 +226,21 @@
 .queue-controls > div { display: grid; gap: 7px; min-width: 0; flex: 1 1 220px; }
 .queue-controls input { width: 100%; }
 .queue-controls label { color: #d4d8de; }
+.queue-filter-control { display: none; }
+@media (max-width: 1100px) {
+  .queue-header .filters { display: none; }
+  .queue-filter-control { display: block; position: relative; flex: 0 0 var(--compact-control-size); width: var(--compact-control-size); }
+  .queue-filter-trigger { position: relative; width: var(--compact-control-size); height: var(--compact-control-size); min-height: 0; padding: 0; }
+  /* Preserve a 44px touch target as the visible compact control scales down. */
+  .queue-filter-trigger::after { content: ''; position: absolute; top: 50%; left: 50%; width: max(44px, 100%); height: max(44px, 100%); transform: translate(-50%, -50%); }
+  .queue-filter-trigger [data-slot="select-value"] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .queue-filter-trigger > svg { display: none; }
+  .queue-filter-icon { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); width: var(--compact-icon-size); height: var(--compact-icon-size); pointer-events: none; }
+  .queue-filter-control[data-filter-active="true"] .queue-filter-icon { color: var(--action-text); }
+  .queue-filter-focus-label { display: none; }
+  .queue-filter-control:has(:focus-visible) .queue-filter-icon { color: var(--keyboard-focus-color); }
+  .queue-filter-control:has(:focus-visible) .queue-filter-focus-label { display: block; position: absolute; top: calc(100% + 2px); right: 0; color: var(--keyboard-focus-color); font-size: 11px; font-style: italic; white-space: nowrap; pointer-events: none; }
+}
 .queue-count, .incident-meta, .record-metadata { color: #b8bec5; font-size: 13px; line-height: 1.5; }
 .queue-count { padding: 0 16px 12px; }
 .incident-reference, .record-reference { overflow-wrap: anywhere; min-width: 0; }

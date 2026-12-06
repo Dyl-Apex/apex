@@ -1,0 +1,13 @@
+.incident-form-dialog { background: var(--surface-panel); transform-origin: center; }
+.incident-form-dialog[data-state="closed"] { pointer-events: none; }
+.incident-form-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.incident-form-dialog-heading h2 { font-family: var(--font-sans); font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.incident-form-dialog-heading h2:focus { color: var(--keyboard-focus-color); font-style: italic; }
+.incident-form-close, .incident-form-cancel { min-height: var(--control-min-height); padding: var(--control-padding-y) 0; border: 0; border-radius: 0; }
+/* Text actions retain the platform's accent focus rather than ghost-button fills. */
+.incident-form-close:hover, .incident-form-cancel:hover { background: transparent; font-style: italic; }
+.incident-form-description { padding: 12px 16px 0; color: var(--muted-foreground); font-size: 13px; }
+.incident-form-dialog-body { width: 100%; padding: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  .incident-form-dialog, .incident-form-overlay { animation: none; }
+}

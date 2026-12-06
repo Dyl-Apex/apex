@@ -1,5 +1,5 @@
 import { Activity, CalendarDays, ChartNoAxesCombined, ChevronDown, Grid2X2, House, Menu, MoreHorizontal, Search, Settings, Sparkles, TrainFront, Truck, Workflow, Wrench } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { DropdownMenu } from 'radix-ui'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import apexLogo from '@/assets/apex-logo.svg'
@@ -21,7 +21,7 @@ const applications = [
   { path: '/ai', label: 'AI', icon: Sparkles },
 ]
 
-export function Shell({ warning }: { warning: string }) {
+export function Shell({ routeOverlay }: { routeOverlay?: ReactNode }) {
   const { pathname } = useLocation()
   const [navigationOpen, setNavigationOpen] = useState(false)
   const navigationOpener = useRef<HTMLButtonElement | null>(null)
@@ -96,8 +96,8 @@ export function Shell({ warning }: { warning: string }) {
         </div>
         <div className="content">
           {pathname === '/' && <p className="dashboard-period"><CalendarDays aria-hidden="true" /><span>Sample week · Charts are fictional; local records are not filtered by date.</span></p>}
-          {warning && <p className="warning" role="status">{warning}</p>}
           <Outlet />
+          {routeOverlay}
         </div>
       </main>
       <nav className="phone-navigation" aria-label="Phone navigation">
