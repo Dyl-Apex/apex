@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-06 — Add magnetic application launch buttons
+
+- Added a subtle mouse-follow translation (up to 5px horizontally and 3px vertically, with a 180ms return) to the four launch buttons shared by Overview and Applications. Feature-local pointer handlers in `applications-panel.tsx` measure a stationary wrapper, reset on leave/cancel/press, and preserve the existing card links. Owning styles in `applications.css` limit motion to fine hover-capable mouse input above 1100px with no reduced-motion preference; keyboard focus stays stationary with accent-coloured italic text. Compact layouts and touch/pen navigation remain intact. Documented the interaction in `DOCUMENTATION.md`; no dependencies or third-party code added.
+- Verification passed: `npm run lint`; `npm test` (13 files, 56 tests); `npm run build` (strict referenced TypeScript projects and Vite, retaining the existing >500 kB main-chunk advisory at 550.29 kB); `npm run typecheck:browser`; and `git diff --check`. Added ignored local `e2e/magnetic-app-buttons.spec.ts`, covered by the strict browser-test project. With `APP_BASE_URL=http://127.0.0.1:4176`, `npm run test:e2e -- --project=chromium e2e/magnetic-app-buttons.spec.ts e2e/assessment.spec.ts -g 'launch|reduced motion and touch|all app entry'` passed all four cases (exit 0): both panel locations, bounded mouse movement/return, stationary hit area, click/keyboard navigation, visible italic focus, reduced motion, emulated touch and no overflow at 390/768/1100/1101/1440px. Initial attempts were blocked by a stale default-preview process lock and then connection refusal; a dedicated preview resolved the runner setup.
+- Separate self-review covered CSS ownership/import order, inherited focus, fixed hit geometry, route callers, feature ownership and explicit TypeScript coverage. Visually inspected desktop and phone screenshots. No workflow/domain/storage changes; full OTR/Shop, other browser engines, physical touch devices and screen readers were not rerun. Local verification only; no commit, push, remote CI or deployment.
+
 ### 2026-12-06 — Verify focused commits for publication
 
 - Organized the pending work into eight Conventional Commits for shared UI primitives, OTR, Shop, dashboard presentation, shell/navigation, the local assistant, Reports and documentation. Fast-forwarded the existing task branch to the already-merged `origin/main` baseline without changing its source tree. Preserved the local-only browser-test/instruction policy; no merge or deployment is included.
