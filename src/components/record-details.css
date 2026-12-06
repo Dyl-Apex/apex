@@ -1,0 +1,63 @@
+/* Shared incident/work-order detail presentation; queue and creation forms keep their owners. */
+.record-page { display: grid; gap: 18px; min-width: 0; }
+.record-page > .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.record-page > .back svg { width: 16px; height: 16px; }
+.record-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; min-width: 0; }
+.record-heading > div { min-width: 0; }
+.record-heading h1 { font-size: clamp(28px, 2.8vw, 38px); overflow-wrap: anywhere; }
+.record-heading p { margin-top: 6px; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.record-heading .badges { flex-shrink: 0; padding-top: 8px; }
+.record-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); column-gap: 28px; row-gap: 24px; align-items: start; padding: 24px; }
+.record-panel { min-width: 0; overflow: hidden; }
+.record-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 20px; }
+.record-panel-heading h2 { font-size: 20px; }
+.record-panel-heading button { flex-shrink: 0; min-height: 40px; }
+.record-panel-body { display: grid; gap: 16px; min-width: 0; }
+.record-metadata-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.record-metadata-grid > div { min-width: 0; }
+.record-metadata-grid dt { margin-bottom: 6px; color: var(--muted-foreground); font-size: 12px; }
+.record-metadata-grid dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; }
+.record-full-reference summary { width: fit-content; min-height: 32px; cursor: pointer; color: var(--action-text); }
+.record-reference-preview { display: block; margin-bottom: 4px; font-size: 12px; overflow-wrap: anywhere; }
+.record-full-reference code { display: block; padding-top: 8px; overflow-wrap: anywhere; font-size: 12px; }
+.record-note { display: grid; gap: 10px; border-top: 1px solid var(--border); padding-top: 18px; }
+.record-note h3 { font-family: var(--font-sans); font-size: 14px; font-weight: 600; }
+.record-note .detail-notes { line-height: 1.6; }
+.record-sidebar { display: grid; gap: 24px; min-width: 0; padding-left: 28px; border-left: 1px solid var(--border); }
+.record-sidebar > section + section { padding-top: 24px; border-top: 1px solid var(--border); }
+.record-controls { display: grid; gap: 12px; }
+.record-controls > label { font-family: var(--font-heading); font-size: 20px; font-weight: 600; }
+.record-controls [role="combobox"]:has(.status-badge) { height: auto; min-height: 44px; padding-block: 8px; }
+.record-panel-body > .inline-link { display: inline-flex; align-items: center; gap: 6px; width: fit-content; min-height: 44px; }
+.record-linked-reference { color: var(--muted-foreground); font-size: 12px; overflow-wrap: anywhere; }
+.record-feedback { line-height: 1.5; overflow-wrap: anywhere; }
+.record-edit-form { display: grid; gap: 16px; min-width: 0; }
+.record-edit-form > div { min-width: 0; }
+.record-edit-form label { display: block; margin-bottom: 7px; }
+.record-edit-form input, .record-edit-form [role="combobox"], .record-edit-form textarea { width: 100%; }
+.record-edit-form textarea { border: 1px solid var(--input); border-radius: .4rem; padding: .5rem .65rem; background: var(--card); color: var(--foreground); }
+.record-edit-form h2:focus { color: var(--keyboard-focus-color); font-style: italic; }
+.record-footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+/* Shared summary text uses flex: none; bound the footer notice so enlarged text can wrap. */
+.record-footer > .summary-context { max-width: 100%; }
+.record-help { min-width: 0; max-width: 65ch; font-size: 12px; line-height: 1.6; }
+.record-help summary { width: fit-content; min-height: 32px; cursor: pointer; color: var(--action-text); align-content: center; }
+.record-help p { margin-top: 8px; color: var(--muted-foreground); }
+.record-main.is-editing { grid-column: 1 / -1; }
+.record-edit-form .form-actions > * { min-height: 44px; }
+@media (max-width: 1100px) {
+  .record-layout { grid-template-columns: minmax(0, 1fr); }
+  .record-sidebar { padding-left: 0; padding-top: 24px; border-left: 0; border-top: 1px solid var(--border); }
+}
+@media (max-width: 700px) {
+  .record-page { gap: 14px; }
+  .record-heading { flex-direction: column; gap: 8px; }
+  .record-heading .badges { padding-top: 0; }
+  .record-layout { padding: 16px; }
+  .record-panel-heading { flex-wrap: wrap; }
+  .record-metadata-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .record-full-reference summary, .record-help summary { min-height: 44px; align-content: center; }
+}
+@media (hover: none), (pointer: coarse) {
+  .record-full-reference summary, .record-help summary { min-height: 44px; align-content: center; }
+}

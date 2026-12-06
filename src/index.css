@@ -91,19 +91,22 @@
 }
 
 .dark {
+    /* Overview owns the visual reference; all routes consume this palette. */
+    --surface-panel: radial-gradient(ellipse at 60% 60%, #151b1f, #0c1114);
+    --action-text: #ffb4bb;
     --background: #090d0f;
     --foreground: #f4f5f7;
-    --card: #121a1e;
+    --card: #0c1114;
     --card-foreground: #f4f5f7;
-    --popover: #191e25;
+    --popover: #171e23;
     --popover-foreground: #f4f5f7;
     --primary: #b82c38;
     --primary-foreground: #fff;
-    --secondary: #242b35;
+    --secondary: #20282e;
     --secondary-foreground: #ebedf1;
-    --muted: #222832;
+    --muted: #20282e;
     --muted-foreground: #aab2be;
-    --accent: #282f39;
+    --accent: #252d33;
     --accent-foreground: #f4f5f7;
     --destructive: #ff8a90;
     --border: #2a3339;

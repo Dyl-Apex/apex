@@ -2,29 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { StatusBadge } from '@/components/status-badge'
 import { Button } from '@/components/ui/button'
-import { railSamples } from '@/data/demo'
 import type { Operations } from '@/operations/model'
 import { createHandover } from './handover'
-
-export function Rail() {
-  const [selectedUnit, setSelectedUnit] = useState('RF-207')
-  const sample = railSamples.find(item => item.unit === selectedUnit) ?? railSamples[0]
-  return <>
-    <div className="page-heading"><div><h1>Apex Rail</h1><p>Inspect a fictional reefer alert before preparing a rail-team handover.</p></div><StatusBadge status="Simulated telemetry" /></div>
-    <section className="panel" aria-labelledby="reefers-title">
-      <div className="panel-header"><h2 id="reefers-title">Sample reefers</h2></div>
-      <p className="sample-context">Fixed fictional readings, with no live feed or freshness guarantee. Inspection changes this screen only.</p>
-      <ul className="records">{railSamples.map(item => <li key={item.unit}><div><strong>{item.unit}</strong><span>{item.detail}</span><Button variant="ghost" aria-pressed={sample.unit === item.unit} aria-controls="reefer-details" onClick={() => setSelectedUnit(item.unit)}>Inspect {item.unit}</Button></div><StatusBadge status={item.status} /></li>)}</ul>
-    </section>
-    <section id="reefer-details" className="panel incident-form" aria-labelledby="reefer-details-title">
-      <h2 id="reefer-details-title">Sample inspection: {sample.unit}</h2>
-      <p><StatusBadge status={sample.status} /></p><p>{sample.detail}</p>
-      <p>{sample.status === 'Check required' ? 'Handover example: report the displayed temperature and fuel reading to the rail team for review. This sample defines no target temperature or fuel threshold, so it cannot establish whether the load is safe.' : 'Handover example: ask the rail team to confirm the displayed hold and release requirements. This prototype does not contact the railroad or authorise release.'}</p>
-      <p className="summary-context">There is no acknowledgement, dispatch or release action here. Actual operating decisions need current provider data and the responsible team.</p>
-      <Link className="inline-link" to="/ai">Prepare a local OTR/Shop handover</Link>
-    </section>
-  </>
-}
 
 type GeneratedBrief = { source: Operations; generatedAt: string; brief: ReturnType<typeof createHandover> }
 

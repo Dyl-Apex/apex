@@ -13,9 +13,13 @@ export const sampleKpiHistory = {
   unitsInService: [336, 339, 338, 342, 341, 345],
 } as const
 
-export const railSamples = [
+export type RailSample =
+  | { unit: string; status: 'Check required'; readings: { temperatureC: number; fuelPercent: number } }
+  | { unit: string; status: 'Rail hold'; detail: string }
+
+export const railSamples: RailSample[] = [
   { unit: 'RF-118', detail: 'Repair complete · Railroad confirmation pending', status: 'Rail hold' },
-  { unit: 'RF-207', detail: 'Temperature: -12 C · Fuel: 24%', status: 'Check required' },
+  { unit: 'RF-207', readings: { temperatureC: -12, fuelPercent: 24 }, status: 'Check required' },
   { unit: 'RF-309', detail: 'Inspection complete · Release confirmation pending', status: 'Rail hold' },
 ]
 

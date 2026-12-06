@@ -23,7 +23,7 @@
 .applications-panel { padding: 0 12px 10px; }
 .applications-heading { height: 40px; display: flex; align-items: center; gap: 14px; }
 .applications-heading h2 { font-size: 18px; }
-.app-card { border-radius: 7px; background: linear-gradient(120deg,#26303570,#161d21); }
+.app-card { border-radius: 7px; background: var(--surface-panel); }
 .app-card > a { min-height: 100px; padding: 9px 10px 7px; gap: 10px; }
 .app-card-heading { gap: 18px; padding: 0 6px; min-height: 46px; }
 .app-icon { width: 35px; height: 35px; }
