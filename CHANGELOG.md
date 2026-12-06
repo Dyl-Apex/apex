@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-06 — Clarify supported Node.js versions and remove pending Docker setup
+
+- Removed the uncommitted Dockerfile, Compose configuration and Docker context allowlist at the user's request; restored the direct Node.js setup guide. Simplified the README prerequisite to “Node.js 22.19.0 or a newer LTS version”, with npm included, to avoid a confusing list of version ranges. This is setup guidance based on the tested version, not a newly enforced minimum. Dependency engine compatibility remains Node 22.13+ within 22.x, 24.x or 26+; Vitest excludes Node 20, 23 and 25. No exact npm version is enforced by this project's manifest; other compatible toolchains remain untested.
+- Docker Desktop was never installed. Confirmed no active Docker download/installer processes, removed the task's partial installer and 32 download parts from the exact temporary paths, and restored the pre-existing WSL service to its original stopped/disabled state. Existing WSL/Ubuntu installations were preserved.
+- Verification: inspected installed toolchain manifests and all package-lock.json Node/npm engine declarations; used the installed semver library to confirm that Node 22.13.0, 22.19.0, 24.0.0 and 26.0.0 satisfy every declared Node engine range. Text/diff self-review and git diff --check passed. Application source, dependencies, CSS, routes and TypeScript projects are unchanged; lint/tests/build/browser checks were not repeated for this final documentation-only diff. Remote CI and deployment remain unverified.
+
 ### 2026-12-06 — Add a cursor spotlight to dashboard KPIs
 
 - Added a soft mouse-following surface light to Work Orders, Open Calls, Attention Items and Units In Service in `dashboard.tsx` and the owning KPI rules in `dashboard.css`. The inset, non-interactive pseudo-element sits behind content, preserving borders, red corner tabs, counts, sparklines and linked destinations. It fades on leave/cancel/press and is disabled for keyboard focus, touch/pen, widths at or below 1100px, reduced motion and forced colours. Updated `DOCUMENTATION.md`; no dependencies or third-party code added. Preserved the pending magnetic-button changes as a separate feature.
