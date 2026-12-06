@@ -62,7 +62,7 @@ try {
     page.on('pageerror', error => errors.push(error.message))
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
     await page.goto(origin, { waitUntil: 'networkidle' })
-    await page.getByRole('heading', { name: /Good morning, Nick|Command Centre/ }).first().waitFor()
+    await page.getByRole('heading', { name: /Command Centre/ }).first().waitFor()
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(1200)
     const metrics = await page.evaluate(() => {

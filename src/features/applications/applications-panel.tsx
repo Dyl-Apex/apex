@@ -13,7 +13,6 @@ export function ApplicationsPanel({ state, standalone = true }: { state: Operati
     '/shop': { text: `${sampleSummary.shopJobs + unfinishedOrders} sample + unfinished local jobs`, tone: 'ready', compact: `${sampleSummary.shopJobs + unfinishedOrders} jobs` },
     '/rail': { text: `${railSamples.length} sample alerts`, tone: 'attention', compact: `${railSamples.length} alert${railSamples.length === 1 ? '' : 's'}` },
     '/otr': { text: `${sampleSummary.openCalls + active.length} sample + local calls`, tone: 'ready', compact: `${sampleSummary.openCalls + active.length} calls` },
-    '/ai': { text: 'Simulated assistant', tone: 'sample', compact: 'Simulation' },
   }
   return <>
     {standalone && <div className="page-heading">
@@ -27,20 +26,20 @@ export function ApplicationsPanel({ state, standalone = true }: { state: Operati
         <h2>Apex Applications</h2>
       </div>
       <p className="sample-context">Local OTR/Shop records + fixed sample totals · Rail and AI are simulations.</p>
-      <div className="apps">{apps.map(({ name, path, icon: Icon }) => <Card key={path} className={`app-card ${path === '/ai' ? 'app-disconnected' : ''}`}>
+      <div className="apps">{apps.map(({ name, path, icon: Icon }) => <Card key={path} className={`app-card ring-0 ${path === '/ai' ? 'app-disconnected' : ''}`}>
           <Link to={path} aria-label={`Open ${name}`}>
             <div className="app-card-heading">
-              <Icon className="app-icon" strokeWidth={1.35} aria-hidden="true" />
+              <Icon className="app-icon" strokeWidth={1.5} aria-hidden="true" />
               <div>
                 <h3>
                   <span className="full-label">{name}</span>
                   <span className="compact-label">{name.replace('Apex ', '')}</span>
                 </h3>
-                <span className="app-status">
+                {path !== '/ai' && <span className="app-status">
                   <i className={appStatus[path].tone} aria-hidden="true" />
                   <span className="full-label">{appStatus[path].text}</span>
                   <span className="compact-label">{appStatus[path].compact}</span>
-                </span>
+                </span>}
               </div>
               <ChevronRight className="app-chevron" aria-hidden="true" />
             </div>

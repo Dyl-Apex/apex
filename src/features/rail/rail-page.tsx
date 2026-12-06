@@ -87,7 +87,6 @@ export function RailPage() {
   return <>
     <div className="page-heading">
       <div><h1>Apex Rail</h1><p>Inspect a fictional reefer alert before preparing a rail-team handover.</p></div>
-      <StatusBadge status="Simulated telemetry" />
     </div>
     <p className="summary-context">Fixed fictional readings, with no live feed or freshness guarantee. Inspection changes this screen only.</p>
       <section className="panel rail-alerts" aria-label="Rail alerts">
