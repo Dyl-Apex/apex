@@ -1,0 +1,20 @@
+/* Reports owns its filters, record cohorts and current-state summaries. */
+.reports-page { display: grid; gap: 1rem; min-width: 0; }
+.report-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.report-toolbar > * { max-width: 100%; }
+.report-toolbar > [role="combobox"] { width: min(15rem, 100%); }
+.report-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; border: 1px solid var(--border); border-radius: var(--control-radius); overflow: hidden; background: var(--border); }
+.report-metrics > div { padding: 1rem; background: var(--surface-panel); }
+.report-metrics dt { color: var(--muted-foreground); }
+.report-metrics dd { margin: .4rem 0 0; font: 600 2rem var(--font-heading); }
+.report-record-state { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+.report-reference { overflow-wrap: anywhere; font-size: .8rem; }
+.report-footer { padding: 1rem; }
+@media (max-width: 1100px) {
+  .report-toolbar > [role="combobox"] { flex: 1 1 12rem; }
+}
+@media (max-width: 700px) {
+  .report-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-records > li { align-items: flex-start; }
+  .report-record-state { flex-direction: column; align-items: flex-end; }
+}

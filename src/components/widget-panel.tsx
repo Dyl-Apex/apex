@@ -1,7 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
-import { ChevronRight, Info } from 'lucide-react'
-import { Popover } from 'radix-ui'
-import { Link } from 'react-router'
+import { ChevronRight } from 'lucide-react'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup } from '@/components/ui/select'
 
 type WidgetPanelProps = {
@@ -34,15 +32,6 @@ export function WidgetPanel({ title, badge, className, children, collapsible = t
 export function WidgetHeader({ title }: { title: string }) {
   return <div className="widget-header">
     <h2>{title}</h2>
-    <Popover.Root>
-      <Popover.Trigger className="widget-menu" aria-label={`About ${title}`}><Info aria-hidden="true" /></Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Content className="floating-panel" align="end" sideOffset={5}>
-          <p>Fictional sample data · Local prototype</p>
-          <Link className="inline-link" to="/settings">Workspace details</Link>
-        </Popover.Content>
-      </Popover.Portal>
-    </Popover.Root>
   </div>
 }
 

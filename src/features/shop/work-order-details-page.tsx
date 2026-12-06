@@ -1,10 +1,10 @@
-import { useState } from 'react'
 import { ChevronLeft, ArrowUpRight } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import '@/components/record-details.css'
 import './work-order-details.css'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { StatusBadge } from '@/components/status-badge'
+import { toast } from '@/components/ui/toast-manager'
 import { Label } from '@/components/ui/label'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@/components/ui/select'
 import { workOrderStatuses } from '@/operations/model'
@@ -21,8 +21,6 @@ export function WorkOrderDetailsPage({ state, update }: { state: Operations; upd
 }
 
 function WorkOrderEditor({ order, incident, update }: { order: WorkOrder; incident: Incident; update: Update }) {
-  const [feedback, setFeedback] = useState('')
-  const [error, setError] = useState('')
   return <div className="record-page">
     <Link className="inline-link back" to="/shop"><ChevronLeft aria-hidden="true" />Back to work orders</Link>
     <div className="record-heading"><div><h1>Work order for {incident.unit}</h1><p>{incident.location}</p></div><div className="badges"><StatusBadge status={order.status} /></div></div>
@@ -33,25 +31,21 @@ function WorkOrderEditor({ order, incident, update }: { order: WorkOrder; incide
           <Label className="sr-only" htmlFor="work-order-status">Work-order status</Label>
           <Select value={order.status} onValueChange={value => {
             const status = workOrderStatuses.find(option => option === value)
-            setFeedback('')
-            setError('')
-            if (!status) { setError('Choose a valid work-order status.'); return }
+            if (!status) { toast.add({ title: 'Choose a valid work-order status.', type: 'error' }); return }
             if (status === order.status) return
             if (update({ type: 'work-order-status', id: order.id, status, createdAt: new Date().toISOString() })) {
-              setFeedback(`Work-order status updated to ${status} in this tab.`)
-            } else setError('The status could not be changed. Review the workspace warning and current order before trying again.')
+              toast.add({ title: `Work-order status updated to ${status}.`, description: incident.unit, type: 'success' })
+            } else toast.add({ title: 'The status could not be changed.', description: 'Review the workspace warning and current order before trying again.', type: 'error', priority: 'high', timeout: 0 })
           }}><SelectTrigger className="w-full" id="work-order-status" aria-describedby="work-order-status-help"><SelectValue /></SelectTrigger><SelectContent position="popper" align="start"><SelectGroup>{workOrderStatuses.map(status => <SelectItem key={status} value={status}><StatusBadge status={status} /></SelectItem>)}</SelectGroup></SelectContent></Select>
           <p id="work-order-status-help" className="summary-context">Changes apply to this work order only.</p>
         </div>
       </header>
-      <p className={feedback ? 'record-feedback success' : 'sr-only'} role="status">{feedback}</p>
-      {error && <p role="alert" className="error">{error}</p>}
       <dl className="work-order-metadata">
         <div><dt>Work order:</dt><dd><code className="work-order-reference-preview">{order.id.length > 22 ? `${order.id.slice(0, 16)}…` : order.id}</code></dd></div>
         <div><dt>Created:</dt><dd><time dateTime={order.createdAt}>{new Date(order.createdAt).toLocaleString(undefined, {
           year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit', timeZoneName: 'short',
         })}</time></dd></div>
-        <div className="work-order-reference"><dt className="sr-only">Record reference</dt><dd><details className="record-full-reference"><summary>Full work-order reference</summary><code>{order.id}</code></details></dd></div>
+        {order.id.length > 22 && <div className="work-order-reference"><dt className="sr-only">Record reference</dt><dd><details className="record-full-reference"><summary>Full work-order reference</summary><code>{order.id}</code></details></dd></div>}
       </dl>
       <Tabs defaultValue="source">
         <TabsList aria-label="Work-order information" className="work-order-tabs">

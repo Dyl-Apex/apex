@@ -1,0 +1,40 @@
+/* shadcn/Base UI stacked toast geometry; Apex palette, focus and responsive controls. */
+.apex-toast-viewport { --toast-bottom: max(20px, env(safe-area-inset-bottom)); position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: var(--toast-bottom); z-index: 100; width: min(400px, calc(100vw - 32px), calc(100% - 32px)); pointer-events: none; outline: none; }
+.apex-toast {
+  --toast-gap: 12px;
+  --toast-size: var(--toast-frontmost-height, var(--toast-height));
+  --toast-scale: max(0, 1 - var(--toast-index) * .05);
+  --toast-y: calc(var(--toast-offset-y) * -1 - var(--toast-index) * var(--toast-gap) + var(--toast-swipe-movement-y));
+  position: absolute; right: 0; bottom: 0; z-index: calc(1000 - var(--toast-index)); width: 100%; height: var(--toast-size); max-height: calc(100dvh - var(--toast-bottom) - 32px); pointer-events: auto;
+  border: 1px solid var(--border); border-radius: var(--control-radius); background: var(--popover); color: var(--popover-foreground); box-shadow: 0 8px 28px #0005; transform-origin: bottom;
+  transform: translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-index) * -12px + var(--toast-swipe-movement-y))) scale(var(--toast-scale));
+  transition: transform 220ms ease, opacity 220ms ease, height 150ms ease;
+}
+.apex-toast::after { content: ''; position: absolute; top: 100%; left: 0; width: 100%; height: calc(var(--toast-gap) + 1px); }
+/* Passive confirmations must not intercept the next workflow action beneath them. */
+.apex-toast[data-type="success"], .apex-toast[data-type="info"] { pointer-events: none; }
+.apex-toast[data-expanded] { height: var(--toast-height); transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--toast-y)); }
+.apex-toast[data-limited] { opacity: 0; pointer-events: none; }
+.apex-toast[data-starting-style], .apex-toast[data-ending-style] { opacity: 0; transform: translateY(24px); }
+.apex-toast-content { display: flex; align-items: flex-start; gap: 10px; max-height: calc(100dvh - var(--toast-bottom) - 32px); overflow-y: auto; padding: clamp(12px, 1.5vw, 18px); transition: opacity 150ms ease; }
+.apex-toast-content[data-behind]:not([data-expanded]) { opacity: 0; }
+.apex-toast-message { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.apex-toast-title { font-family: var(--font-sans); font-size: var(--control-font-size); font-weight: 600; line-height: 1.4; }
+.apex-toast-description { margin-top: 4px; color: var(--muted-foreground); font-size: var(--widget-control-font-size); line-height: 1.5; }
+.apex-toast-icon { flex: none; width: var(--control-icon-size); height: var(--control-icon-size); margin-top: 2px; }
+.apex-toast[data-type="success"] .apex-toast-icon { color: #9aefb5; }
+.apex-toast[data-type="warning"] .apex-toast-icon { color: #f9d69f; }
+.apex-toast[data-type="error"] .apex-toast-icon { color: var(--destructive); }
+.apex-toast-close { pointer-events: auto; flex: none; width: 44px; height: 44px; min-height: 44px; margin: -8px -8px -8px 0; padding: 0; border: 0; border-radius: 0; color: var(--muted-foreground); background: transparent; }
+.apex-toast-close:hover { color: var(--action-text); background: transparent; }
+.apex-toast:focus-visible .apex-toast-title { color: var(--keyboard-focus-color); font-style: italic; }
+@media (max-width: 700px) {
+  .apex-toast-viewport { --toast-bottom: calc(84px + env(safe-area-inset-bottom)); right: max(12px, env(safe-area-inset-right)); bottom: var(--toast-bottom); width: min(calc(100% - 24px), calc(100vw - max(24px, env(safe-area-inset-left) + env(safe-area-inset-right)))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apex-toast, .apex-toast-content { transition: none; }
+}
+@media (forced-colors: active) {
+  .apex-toast { border-color: CanvasText; background: Canvas; color: CanvasText; }
+  .apex-toast-description, .apex-toast .apex-toast-icon { color: CanvasText; }
+}

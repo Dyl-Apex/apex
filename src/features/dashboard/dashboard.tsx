@@ -1,5 +1,6 @@
+import { NewIncidentLink } from '@/features/otr/new-incident-link'
 import { selectOperationsSummary } from '@/operations/selectors'
-import { useState } from 'react'
+import { toast } from '@/components/ui/toast-manager'
 import { Boxes, ChevronDown, Clock, Truck, Wrench } from 'lucide-react'
 import { Popover } from 'radix-ui'
 import { Link } from 'react-router'
@@ -19,16 +20,12 @@ import { PriorityCenter } from './priority-center'
 
 export function Dashboard({ state }: { state: Operations }) {
   const { activeIncidents: active, urgentIncidents: urgent } = selectOperationsSummary(state)
-  const [connectionTest, setConnectionTest] = useState('')
   const recent = recentEvents(state.events, 4)
   return <div className="desktop-dashboard">
     <header className="dashboard-hero">
       <h1>
-        <span className="dashboard-greeting">Good morning, Nick</span>
-        <span className="dashboard-compact-heading">
-          <span className="desktop-heading">Apex Command Centre</span>
-          <span className="phone-heading">Command Centre</span>
-        </span>
+        <span className="desktop-heading">Apex Command Centre</span>
+        <span className="phone-heading">Command Centre</span>
       </h1>
       <div className="dashboard-heading-meta">
         <p>
@@ -74,7 +71,7 @@ export function Dashboard({ state }: { state: Operations }) {
           <WidgetHeader title="Recent Activity" />
           <p className="sample-context">Latest local actions in operation order · <Link className="inline-link" to="/activity">View all activity</Link>
           </p>{recent.length ? <ul className="recent-activity">{recent.map(event => <EventRow key={event.id} event={event} state={state} compact />)}</ul> : <div className="empty">
-            <p>No local actions recorded yet. <Link className="inline-link" to="/otr/new">Create an incident</Link> to start the timeline.</p>
+            <p>No local actions recorded yet. <NewIncidentLink id="new-incident-overview-empty" className="inline-link">Create an incident</NewIncidentLink> to start the timeline.</p>
             <p>Sample context: Rail telemetry and arrival schedules are fictional previews; they do not create local events.</p>
           </div>}</WidgetPanel>
       </DashboardWidget>
@@ -93,16 +90,16 @@ export function Dashboard({ state }: { state: Operations }) {
         </WidgetPanel>
       </DashboardWidget>
       <DashboardWidget adaptConnections>
-        <WidgetPanel className="panel connections-widget" title="Application Connections" attentionSummary badge="Simulated">
+        <WidgetPanel className="panel connections-widget" title="Application Connections">
           <WidgetHeader title="Application Connections" />
           <p className="sample-context">Simulated service states · No live connections.</p>
           <ul>{apps.map(({ name, path, icon: Icon }) => <li key={path}>
               <Icon />
               <Link to={path}>{name}</Link>
               <span className={path === '/ai' ? 'connection-error' : ''}>
-                <i />{path === '/ai' ? 'Sample error' : 'Sample ready'}{path === '/ai' && <button onClick={() => setConnectionTest('Apex AI: no live connection. This is a local simulation.')}>Explain</button>}</span>
-              <button className="row-action" onClick={() => setConnectionTest(`${name}: ${path === '/ai' ? 'no live connection' : 'sample connection available'}. This is a local simulation.`)}>Simulate</button>
-            </li>)}</ul>{connectionTest && <p className="connection-result" role="status">{connectionTest}</p>}</WidgetPanel>
+                <i />{path === '/ai' ? 'Sample error' : 'Sample ready'}{path === '/ai' && <button onClick={() => toast.add({ title: 'Apex AI: no live connection.', description: 'This is a local simulation.', type: 'info' })}>Explain</button>}</span>
+              <button className="row-action" onClick={() => toast.add({ title: `${name}: ${path === '/ai' ? 'no live connection' : 'sample connection available'}.`, description: 'This is a local simulation.', type: 'info' })}>Simulate</button>
+            </li>)}</ul></WidgetPanel>
       </DashboardWidget>
     </div>
   </div>

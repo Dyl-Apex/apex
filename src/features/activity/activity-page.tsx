@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import type { Operations } from '@/operations/model'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { EventRow } from './event-row'
@@ -14,9 +13,8 @@ export function ActivityPage({ state }: { state: Operations }) {
         <h1>Activity</h1>
         <p>Browser-local operational events, newest operation first.</p>
       </div>
-      <Link className="action-link" to="/otr/new">New incident</Link>
     </div>
-    <p className="summary-context">Events are retained in this browser until an explicit demo reset. Legacy starter records have no invented past events. Displayed times use your browser timezone; daily counts use UTC calendar days.</p>
+    <p className="summary-context">Events are retained in this browser until site data is cleared. Legacy starter records have no invented past events. Displayed times use your browser timezone; daily counts use UTC calendar days.</p>
     <section className="panel" aria-labelledby="daily-events-title">
       <div className="panel-header">
         <h2 id="daily-events-title">Local events · Last 7 UTC days</h2>
@@ -41,7 +39,7 @@ export function ActivityPage({ state }: { state: Operations }) {
       <div className="panel-header">
         <h2 id="event-history-title">Operational timeline</h2>
       </div>
-      {state.events.length ? <ul className="records event-timeline">{recentEvents(state.events).map(event => <EventRow key={event.id} event={event} state={state} />)}</ul> : <p className="empty">No local events recorded yet. <Link className="inline-link" to="/otr/new">Create an incident</Link> to start a traceable history.</p>}
+      {state.events.length ? <ul className="records event-timeline">{recentEvents(state.events).map(event => <EventRow key={event.id} event={event} state={state} />)}</ul> : <p className="empty">No local events recorded yet. Incident and work-order changes will appear here.</p>}
     </section>
   </>
 }

@@ -1,5 +1,65 @@
 # Third-party notices
 
+## Visual polish guidance
+
+The dashboard and shared-surface polish follows the audit method in [Unslop](https://github.com/heydamir/unslop) by [Damir Sokolovsky](https://x.com/heydamir), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Apex's implementation is original project code: solid surfaces and quieter controls, with Apex KPI sparklines and red card tabs retained at the user’s request, retaining Apex branding, charts and keyboard-focus conventions. No upstream example code, images, fonts or video assets were copied.
+
+## shadcn Base UI Toast
+
+`src/components/ui/toast.tsx`, `toast-manager.ts` and `toast.css` adapt the manager/provider/portal/viewport/list composition and stacking geometry from the official [shadcn Base UI Toast documentation](https://ui.shadcn.com/docs/components/base/toast) and [base-nova registry source](https://ui.shadcn.com/r/styles/base-nova/toast.json), retrieved 2026-12-06. Local adaptations use existing Lucide icons and Button, Apex tokens, responsive sizing and safe areas, accent-text focus, persistent warning/error lifetimes, a stable modal-aware portal host and passive confirmation pointer behavior. The existing Radix primitives remain in use elsewhere. The direct dependency `@base-ui/react` is pinned to 1.9.0; its shipped license is reproduced below, with transitive versions in `package-lock.json` and licenses in their npm packages. Installation used `--ignore-scripts`.
+
+shadcn/ui source license:
+
+```text
+MIT License
+
+Copyright (c) 2023 shadcn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+Base UI package license:
+
+```text
+MIT License
+
+Copyright (c) 2019 Material-UI SAS
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Compact Shadcn Studio status badges
 
 `src/components/status-badge.tsx` adapts Shadcn Studio's published [Dot Badge (badge-05)](https://github.com/shadcnstudio/shadcn-studio/blob/main/src/components/shadcn-studio/badge/badge-05.tsx) composition and [Small Badge (badge-09)](https://github.com/shadcnstudio/shadcn-studio/blob/main/src/components/shadcn-studio/badge/badge-09.tsx) spacing, retrieved 2026-12-05. Local adaptations add operation-status colour mapping, 20px minimum height, 12px labels, 6px decorative dots, tighter spacing, soft category backgrounds, wrapping and the existing keyboard/forced-colour treatments. No separate npm package is required by these source examples.
@@ -46,6 +106,7 @@ The local `src/components/ui/dialog.tsx` wrapper composes the installed Radix Di
 
 | Package | Resolved version | License |
 | --- | --- | --- |
+| `@base-ui/react` | 1.9.0 | MIT |
 | `@fontsource/barlow` | 5.3.0 | OFL-1.1 |
 | `@fontsource/barlow-semi-condensed` | 5.3.0 | OFL-1.1 |
 | `@playwright/test` | 1.59.1 | Apache-2.0 |

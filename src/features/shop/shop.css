@@ -6,17 +6,19 @@
    this queue uses text affordances rather than enclosing interaction highlights. */
 .shop-orders tr:hover, .shop-orders tr:has([aria-expanded="true"]) { background: transparent; }
 .shop-orders .shop-unit { width: 15%; min-width: 125px; max-width: 180px; white-space: normal; overflow-wrap: anywhere; font-size: 20px; font-weight: 700; }
-.shop-reference { width: 220px; }
-.shop-reference-preview { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shop-reference { display: grid; grid-template-columns: minmax(0, max-content) var(--compact-control-size); align-items: center; column-gap: 4px; width: 220px; }
+.shop-reference-preview { display: block; grid-column: 1; grid-row: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .shop-reference-preview, .shop-reference .record-reference, .shop-created { font-family: ui-monospace, monospace; font-size: 12px; }
-.shop-reference-controls { display: flex; align-items: baseline; gap: 16px; }
-.shop-reference-controls details { min-width: 0; flex: 1; }
+.shop-reference-controls { display: contents; }
+.shop-reference-controls details { min-width: 0; grid-column: 1 / -1; grid-row: 2; }
 .shop-reference-controls summary { width: fit-content; padding-block: 4px; cursor: pointer; color: var(--muted-foreground); }
 .shop-reference .record-reference { padding-block: 4px; white-space: normal; }
-.shop-copy { height: auto; padding: 4px 0; border: 0; border-radius: 0; font-size: 12px; }
+.shop-copy { position: relative; grid-column: 2; grid-row: 1; width: var(--compact-control-size); height: var(--compact-control-size); min-height: 0; padding: 0; border: 0; border-radius: 0; font-size: var(--control-font-size); }
+.shop-copy::after { content: ''; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
 .shop-copy:hover { background: transparent; font-style: italic; }
-.shop-copy-icon { display: none; }
-.shop-copy-feedback { white-space: normal; color: var(--muted-foreground); font-size: 12px; }
+.shop-copy-icon { display: block; width: var(--compact-icon-size); height: var(--compact-icon-size); }
+.shop-copy-text { display: none; }
+.shop-reference:has(.shop-copy:focus-visible) .shop-reference-preview { color: var(--keyboard-focus-color); font-style: italic; }
 .shop-created { color: var(--muted-foreground); }
 .shop-actions { display: grid; gap: 4px; min-width: 145px; }
 .shop-actions .shop-review { font-size: 14px; font-weight: 500; }
@@ -34,16 +36,7 @@
   .shop-reference-cell { grid-column: 1; grid-row: 2; }
   .shop-created-cell { grid-column: 1; grid-row: 3; display: flex; align-items: center; min-height: 32px; }
   .shop-actions-cell { grid-column: 2; grid-row: 2 / span 2; display: grid; grid-template-rows: subgrid; justify-self: end; align-self: stretch; }
-  .shop-reference { display: grid; grid-template-columns: minmax(0, 1fr) 32px; align-items: center; width: auto; }
-  .shop-reference-preview { grid-column: 1; grid-row: 1; }
-  /* Reuse the single button beside the preview on compact screens. */
-  .shop-reference-controls { display: contents; }
-  .shop-reference-controls details { grid-column: 1 / -1; grid-row: 2; }
-  .shop-copy { grid-column: 2; grid-row: 1; align-self: center; width: 32px; height: 32px; padding: 0; }
-  .shop-copy-icon { display: block; width: 16px; height: 16px; }
-  .shop-copy-text { display: none; }
-  .shop-reference:has(.shop-copy:focus-visible) .shop-reference-preview { color: var(--keyboard-focus-color); font-style: italic; }
-  .shop-copy-feedback { grid-column: 1 / -1; grid-row: 3; }
+  .shop-reference { width: auto; }
   .shop-created { overflow-wrap: anywhere; }
   /* Share the actual reference/time tracks, including when the timestamp wraps. */
   .shop-actions { display: contents; }
@@ -54,10 +47,10 @@
   .shop-actions a { min-height: 32px; align-content: center; }
 }
 @media (min-width: 1101px) and (hover: none), (min-width: 1101px) and (pointer: coarse) {
-  .shop-reference-controls summary, .shop-copy, .shop-actions a { min-height: 44px; align-content: center; }
+  .shop-reference-controls summary, .shop-actions a { min-height: 44px; align-content: center; }
 }
 @media (forced-colors: active) {
   .shop-orders thead { background: Canvas; }
-  .shop-orders thead th, .shop-created, .shop-copy-feedback { color: CanvasText; }
+  .shop-orders thead th, .shop-created { color: CanvasText; }
   .shop-copy, .shop-actions a, .shop-reference-controls summary { color: LinkText; }
 }

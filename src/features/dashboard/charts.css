@@ -29,7 +29,7 @@
 .workload-ticket-day { padding-right: 32px; font-size: 13px; font-weight: 500; line-height: 18px; }
 .workload-ticket-total { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 4px 0 12px; border-bottom: 1px dashed #77858e; }
 .workload-ticket-total strong { font-family: var(--font-heading); font-size: 46px; font-weight: 700; line-height: 1; letter-spacing: -1px; }
-.workload-ticket-total > span { padding-bottom: 3px; border-bottom: 2px solid #ff3545; color: #c4ccd1; font-size: 12px; font-weight: 600; line-height: 17px; text-transform: uppercase; letter-spacing: .8px; }
+.workload-ticket-total > span { padding-bottom: 3px; color: #c4ccd1; font-size: 12px; font-weight: 600; line-height: 17px; text-transform: uppercase; letter-spacing: .8px; }
 .workload-ticket-rows { margin: 6px 0 10px; }
 .workload-ticket-rows > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 26px; border-bottom: 1px solid #74818a33; }
 .workload-ticket-rows dt { display: flex; align-items: center; gap: 8px; font-weight: 500; }

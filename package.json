@@ -17,6 +17,7 @@
     "check": "npm run lint && npm test && npm run build"
   },
   "dependencies": {
+    "@base-ui/react": "1.9.0",
     "@fontsource/barlow": "^5.3.0",
     "@fontsource/barlow-semi-condensed": "^5.3.0",
     "@radix-ui/react-presence": "1.1.11",
