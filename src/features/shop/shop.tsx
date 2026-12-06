@@ -1,15 +1,12 @@
 import { useState } from 'react'
 import { Copy as CopyIcon } from 'lucide-react'
 import { isUnfinishedWorkOrder } from '@/operations/selectors'
-import { Link, useParams } from 'react-router'
+import { Link } from 'react-router'
 import { StatusBadge } from '@/components/status-badge'
 import { Button } from '@/components/ui/button'
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table'
 import { sampleSummary } from '@/data/demo'
-import { workOrderStatuses } from '@/operations/model'
-import type { Incident, Operation, Operations, WorkOrder } from '@/operations/model'
-import { Label } from '@/components/ui/label'
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@/components/ui/select'
+import type { Operations } from '@/operations/model'
 import './shop.css'
 
 const createdDate = new Intl.DateTimeFormat(undefined, { day: '2-digit', month: 'short', year: 'numeric' })
@@ -66,49 +63,6 @@ export function Shop({ state }: { state: Operations }) {
             </div></TableCell>
           </TableRow>
         })}</TableBody></Table> : <p className="empty">No work orders yet. <Link className="inline-link" to="/otr">Open OTR and transfer an incident</Link> to get started.</p>}
-    </section>
-  </>
-}
-
-function Reference({ order }: { order: WorkOrder }) {
-  return <><p>Created <time dateTime={order.createdAt}>{new Date(order.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</time></p><details><summary>Full work-order reference</summary><p className="detail-notes record-reference">{order.id}</p></details></>
-}
-
-export function WorkOrderDetails({ state, update }: { state: Operations; update: (action: Operation) => boolean }) {
-  const { id } = useParams()
-  const order = state.workOrders.find(item => item.id === id)
-  const incident = state.incidents.find(item => item.id === order?.incidentId)
-  if (!order || !incident) return <><h1>Work order unavailable</h1><p>The order or its source incident could not be found in this browser.</p><Link className="inline-link" to="/shop">Back to work orders</Link></>
-  return <WorkOrderEditor key={order.id} order={order} incident={incident} update={update} />
-}
-
-function WorkOrderEditor({ order, incident, update }: { order: WorkOrder; incident: Incident; update: (action: Operation) => boolean }) {
-  const [feedback, setFeedback] = useState('')
-  const [error, setError] = useState('')
-  return <>
-    <Link className="inline-link back" to="/shop">Back to work orders</Link>
-    <div className="page-heading"><div><h1>Work order for {incident.unit}</h1><p>{incident.location}</p></div><StatusBadge status={order.status} /></div>
-    <section className="panel incident-form" aria-labelledby="work-order-title">
-      <h2 id="work-order-title">Shop follow-up</h2>
-      <Reference order={order} />
-      <p>Source priority: <StatusBadge status={incident.priority} /> · Roadside status: <StatusBadge status={incident.status} /></p>
-      <p className="detail-notes">{incident.notes || 'No source notes added.'}</p>
-      <p className="summary-context">Source details follow the current incident. Shop status is independent of roadside status. Any Shop status can be selected for review or correction; reopening a completed order returns it to unfinished job counts. This local simulation does not invoice or assign repairs.</p>
-      <div><Label htmlFor="work-order-status">Work-order status</Label>
-        <Select value={order.status} onValueChange={value => {
-          const status = workOrderStatuses.find(option => option === value)
-          setFeedback('')
-          setError('')
-          if (!status) { setError('Choose a valid work-order status.'); return }
-          if (status === order.status) return
-          if (update({ type: 'work-order-status', id: order.id, status, createdAt: new Date().toISOString() })) {
-            setFeedback(`Work-order status updated to ${status} in this tab.`)
-          } else setError('The status could not be changed. Review the workspace warning and current order before trying again.')
-        }}><SelectTrigger className="w-full" id="work-order-status"><SelectValue /></SelectTrigger><SelectContent position="popper" align="start"><SelectGroup>{workOrderStatuses.map(status => <SelectItem key={status} value={status}><StatusBadge status={status} /></SelectItem>)}</SelectGroup></SelectContent></Select>
-      </div>
-      <p role="status">{feedback}</p>
-      {error && <p role="alert" className="error">{error}</p>}
-      <Link className="inline-link" to={`/otr/${incident.id}`}>View source incident</Link>
     </section>
   </>
 }

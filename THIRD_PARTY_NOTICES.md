@@ -1125,3 +1125,5 @@ Repository: https://github.com/tinylibs/tinyexec
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
 ```
+
+The local `src/components/ui/tabs.tsx` wrapper is original project code around the existing Radix UI Tabs dependency; it adds no dependency or copied third-party implementation.
