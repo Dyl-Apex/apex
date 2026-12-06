@@ -17,6 +17,24 @@ import { FleetStatusChart } from './fleet-status-chart'
 import { DashboardWidget } from './dashboard-widget'
 import { KpiSparkline } from './kpi-sparkline'
 import { PriorityCenter } from './priority-center'
+import type { PointerEvent } from 'react'
+
+function clearKpiSpotlight(event: PointerEvent<HTMLAnchorElement>) {
+  event.currentTarget.style.removeProperty('--kpi-spotlight-opacity')
+}
+
+function moveKpiSpotlight(event: PointerEvent<HTMLAnchorElement>) {
+  if (event.pointerType !== 'mouse' || event.buttons !== 0 ||
+    !window.matchMedia('(min-width: 1101px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)').matches) {
+    clearKpiSpotlight(event)
+    return
+  }
+
+  const bounds = event.currentTarget.getBoundingClientRect()
+  event.currentTarget.style.setProperty('--kpi-spotlight-x', `${event.clientX - bounds.left}px`)
+  event.currentTarget.style.setProperty('--kpi-spotlight-y', `${event.clientY - bounds.top}px`)
+  event.currentTarget.style.setProperty('--kpi-spotlight-opacity', '1')
+}
 
 export function Dashboard({ state }: { state: Operations }) {
   const { activeIncidents: active, urgentIncidents: urgent } = selectOperationsSummary(state)
@@ -47,7 +65,8 @@ export function Dashboard({ state }: { state: Operations }) {
       { label: 'Open Calls', shortLabel: 'Calls', value: sampleSummary.openCalls + active.length, history: sampleKpiHistory.openCalls, icon: Truck, path: '/otr?filter=active', bad: false },
       { label: 'Attention Items', shortLabel: 'Attention', value: sampleSummary.overdue + urgent.length, history: sampleKpiHistory.overdue, icon: Clock, path: '/otr?filter=urgent', bad: true },
       { label: 'Units In Service', shortLabel: 'In Service', value: sampleSummary.unitsInService, history: sampleKpiHistory.unitsInService, icon: Boxes, path: '/incoming', bad: false },
-    ].map(({ label, shortLabel, value, history, icon: Icon, path, bad }) => <Link className="kpi-card" to={path} key={label}>
+    ].map(({ label, shortLabel, value, history, icon: Icon, path, bad }) => <Link className="kpi-card" to={path} key={label}
+        onPointerMove={moveKpiSpotlight} onPointerLeave={clearKpiSpotlight} onPointerCancel={clearKpiSpotlight} onPointerDown={clearKpiSpotlight}>
         <Icon aria-hidden="true" />
         <div>
           <h2>

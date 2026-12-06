@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-06 — Add a cursor spotlight to dashboard KPIs
+
+- Added a soft mouse-following surface light to Work Orders, Open Calls, Attention Items and Units In Service in `dashboard.tsx` and the owning KPI rules in `dashboard.css`. The inset, non-interactive pseudo-element sits behind content, preserving borders, red corner tabs, counts, sparklines and linked destinations. It fades on leave/cancel/press and is disabled for keyboard focus, touch/pen, widths at or below 1100px, reduced motion and forced colours. Updated `DOCUMENTATION.md`; no dependencies or third-party code added. Preserved the pending magnetic-button changes as a separate feature.
+- Verification passed: `npm run lint`; `npm test` (13 files, 56 tests); `npm run build` (strict referenced TypeScript projects plus Vite, existing >500 kB chunk advisory at 550.94 kB); `npm run typecheck:browser`; and `git diff --check`. Added ignored local `e2e/kpi-spotlight.spec.ts`, included by the strict browser-test project. With `APP_BASE_URL=http://127.0.0.1:4176`, `npm run test:e2e -- --project=chromium e2e/kpi-spotlight.spec.ts e2e/magnetic-app-buttons.spec.ts` passed all five cases (exit 0), covering all four KPI links, cursor coordinates/fade, mouse/keyboard navigation, italic focus, reduced motion, forced colours, pen input, emulated touch and responsive overflow at 390/768/1100/1101px, plus the existing magnetic-button checks.
+- Separate self-review checked CSS cascade/stacking, pointer hit testing, retained links and counts, feature ownership and TypeScript coverage. Visually inspected desktop hover and phone screenshots. No operations/storage changes; the full OTR/Shop workflow, other browser engines, physical devices and screen-reader speech were not rerun. Local verification only; no commit, push, remote CI or deployment.
+
 ### 2026-12-06 — Add magnetic application launch buttons
 
 - Added a subtle mouse-follow translation (up to 5px horizontally and 3px vertically, with a 180ms return) to the four launch buttons shared by Overview and Applications. Feature-local pointer handlers in `applications-panel.tsx` measure a stationary wrapper, reset on leave/cancel/press, and preserve the existing card links. Owning styles in `applications.css` limit motion to fine hover-capable mouse input above 1100px with no reduced-motion preference; keyboard focus stays stationary with accent-coloured italic text. Compact layouts and touch/pen navigation remain intact. Documented the interaction in `DOCUMENTATION.md`; no dependencies or third-party code added.
