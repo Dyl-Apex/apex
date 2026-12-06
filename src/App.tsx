@@ -8,7 +8,8 @@ import { IncomingPage } from '@/features/incoming/incoming-page'
 import { SettingsPage } from '@/features/settings/settings-page'
 import { IncidentDetails, NewIncident, OtrQueue } from '@/features/otr/otr'
 import { Shop, WorkOrderDetails } from '@/features/shop/shop'
-import { ApexAi, Rail } from '@/features/simulated/simulated'
+import { ApexAi } from '@/features/simulated/simulated'
+import { RailPage } from '@/features/rail/rail-page'
 
 export default function App() {
   const { state, update, warning, reset, canEdit } = useOperations()
@@ -26,7 +27,7 @@ export default function App() {
           <Route path="otr/:id" element={<IncidentDetails state={state} update={update} />} />
           <Route path="shop" element={<Shop state={state} />} />
           <Route path="shop/:id" element={<WorkOrderDetails state={state} update={update} />} />
-          <Route path="rail" element={<Rail />} />
+          <Route path="rail" element={<RailPage />} />
           <Route path="ai" element={<ApexAi state={state} />} />
           <Route path="*" element={<><h1>Page unavailable</h1><Link className="inline-link" to="/">Back to Command Centre</Link></>} />
         </Route>

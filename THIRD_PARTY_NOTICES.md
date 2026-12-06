@@ -42,6 +42,8 @@ Direct packages resolved for this project are listed below. Transitive versions 
 
 The dashboard refresh uses the user-supplied visual reference, unmodified Lucide library icons, and Radix UI popover/menu primitives. The transparent logo in `src/assets/apex-logo.svg` is a vector trace of the user-supplied artwork, using paths and a red gradient without embedded raster images or background filters. No externally downloaded images were added. Typography uses locally hosted Barlow (400, 500, 600 and 700) and Barlow Semi Condensed (600 and 700) from Fontsource, replacing the unused Geist package. Only the Latin webfont subsets are imported; both font families are licensed under OFL-1.1. The Select primitive in `src/components/ui/select.tsx` was generated from the official shadcn/ui registry using the installed CLI and the existing Radix Nova preset; its source retains upstream terms with local focus styling that uses text and labels instead of focus frames.
 
+The local `src/components/ui/dialog.tsx` wrapper composes the installed Radix Dialog primitives, following the project's existing Sheet composition. It was authored locally; no additional shadcn dialog template or dependency was copied or installed. Radix UI's existing MIT dependency notice applies.
+
 | Package | Resolved version | License |
 | --- | --- | --- |
 | `@fontsource/barlow` | 5.3.0 | OFL-1.1 |

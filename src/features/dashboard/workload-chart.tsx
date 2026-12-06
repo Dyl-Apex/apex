@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Presence } from '@radix-ui/react-presence'
+import { popupMotionClassName } from '@/components/popup-motion'
 import { sampleWorkload, summarizeWorkload, workloadSeries } from './workload-data'
 import { placeWorkloadTooltip } from './workload-tooltip'
 import { useChartSelection } from './use-chart-selection'
@@ -43,7 +44,7 @@ export function WorkloadChart() {
   const ticketPlacement = placeWorkloadTooltip(width, activeBarLeft, barWidth * 1.1)
   const ticketSide = ticketPlacement.side
   const compactTicket = ticketPlacement.width < 160 || height < 260
-  const ticket = <Presence present={active !== null}><div key={ticketDayIndex} data-state={active === null ? 'closed' : 'open'} data-interaction={ticketSnapshot.dismissible ? 'tap' : 'hover'} inert={active === null} aria-hidden={active === null || undefined} className={`workload-tooltip data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-0 data-[state=open]:duration-400 data-[state=open]:ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-0 data-[state=closed]:duration-400 data-[state=closed]:ease-in ${compactTicket ? 'is-compact' : ''} ${ticketSide === 'below' ? 'is-docked' : ''}`} role="region" aria-label={`${activeDay.day} workload details`} style={{ left: ticketPlacement.left, width: ticketPlacement.width, transformOrigin: 'center' }}>
+  const ticket = <Presence present={active !== null}><div key={ticketDayIndex} data-state={active === null ? 'closed' : 'open'} data-interaction={ticketSnapshot.dismissible ? 'tap' : 'hover'} inert={active === null} aria-hidden={active === null || undefined} className={`workload-tooltip ${popupMotionClassName} ${compactTicket ? 'is-compact' : ''} ${ticketSide === 'below' ? 'is-docked' : ''}`} role="region" aria-label={`${activeDay.day} workload details`} style={{ left: ticketPlacement.left, width: ticketPlacement.width, transformOrigin: 'center' }}>
     <div className="workload-ticket">
       <span className="workload-ticket-tab" aria-hidden="true" />
       {ticketSnapshot.dismissible && <ChartDetailClose label="Close workload details" onClose={selection.close} />}

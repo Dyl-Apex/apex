@@ -1,0 +1,57 @@
+.rail-alerts { overflow: hidden; }
+.rail-inspection { background: var(--surface-panel); transform-origin: center; }
+.rail-inspection[data-state="closed"] { pointer-events: none; }
+.rail-inspect-compact, .rail-inline-inspection { display: none; }
+.rail-alert-heading, .rail-inspection-heading { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.rail-alert-heading h2, .rail-inspection-heading h2 { font-family: var(--font-sans); font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.rail-alert-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rail-alert-heading h2 { flex-shrink: 0; }
+.rail-alert-heading .widget-filters { flex: 0 1 160px; min-width: 0; padding: 0; }
+.rail-filter-icon, .rail-filter-focus-label { display: none; }
+.rail-filter-count { padding: 12px 16px; color: var(--muted-foreground); font-size: 12px; }
+.rail-unit-list { list-style: none; margin: 0; padding: 0; }
+.rail-alert-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 12px 16px; }
+.rail-unit-list li + li { border-top: 1px solid var(--border); }
+.rail-unit-copy { min-width: 0; overflow-wrap: anywhere; }
+.rail-unit-copy strong { display: block; font-size: 16px; font-weight: 700; }
+.rail-unit-copy > span { display: block; margin-top: 3px; color: var(--muted-foreground); font-size: 12px; line-height: 1.4; }
+.rail-inspect { height: auto; min-height: 36px; padding: 4px 0; border: 0; border-radius: 0; font-size: 12px; white-space: normal; }
+/* The shared ghost button's hover fill is disabled for Rail's text actions. */
+.rail-inspect:hover, .rail-inspect[aria-expanded="true"] { background: transparent; color: var(--action-text); font-style: italic; }
+.rail-inspection-heading { position: sticky; top: 0; z-index: 1; background: var(--surface-panel); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.rail-inspection-close { min-height: 44px; padding: 4px 0; border: 0; border-radius: 0; }
+.rail-inspection-close:hover { background: transparent; font-style: italic; }
+.rail-inspection-body { display: grid; gap: 10px; padding: 12px 16px 16px; font-size: 13px; line-height: 1.4; }
+.rail-inspection-unit { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.rail-inspection-unit h3 { font-size: 28px; font-weight: 700; }
+.rail-readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+.rail-readings > div + div { border-left: 1px solid var(--border); padding-left: 20px; }
+.rail-readings dt { color: var(--muted-foreground); font-size: 12px; }
+.rail-readings dd { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; }
+.rail-hold-detail { font-weight: 600; }
+.rail-handover { justify-self: start; }
+@media (max-width: 1100px) {
+  .rail-inspection, .rail-inspection-overlay { animation: none; }
+  .rail-inspect-desktop { display: none; }
+  .rail-inspect-compact { display: inline-flex; }
+  .rail-inline-inspection:not([hidden]) { display: block; border-top: 1px solid var(--border); }
+  .rail-alert-heading .widget-filters { position: relative; flex: 0 0 44px; width: 44px; }
+  /* Keep the shared filter control; only its compact trigger becomes icon-only. */
+  .rail-alert-heading .widget-filters .dashboard-select { flex: 0 0 44px; width: 44px; height: 44px; min-height: 44px; padding: 0; }
+  .rail-alert-heading .dashboard-select [data-slot="select-value"] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rail-alert-heading .dashboard-select > svg { display: none; }
+  .rail-filter-icon { display: block; position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 18px; height: 18px; pointer-events: none; }
+  .widget-filters[data-filter-active="true"] .rail-filter-icon { color: var(--action-text); }
+  .rail-alert-heading .widget-filters:has(:focus-visible) .rail-filter-icon { color: var(--keyboard-focus-color); }
+  .rail-alert-heading .widget-filters:has(:focus-visible) .rail-filter-focus-label { display: block; position: absolute; top: calc(100% + 2px); right: 0; color: var(--keyboard-focus-color); font-size: 11px; font-style: italic; white-space: nowrap; pointer-events: none; }
+  .rail-alert-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; }
+  .rail-unit-copy { grid-row: 1 / span 2; }
+  .rail-alert-row > .status-badge, .rail-inspect { grid-column: 2; justify-self: end; }
+  .rail-inspect { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-inspection, .rail-inspection-overlay { animation: none; }
+}
+@media (hover: none), (pointer: coarse) {
+  .rail-inspect, .rail-handover { min-height: 44px; align-content: center; }
+}
