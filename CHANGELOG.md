@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-06 — Keep Reports status badges readable on mobile
+
+- Fixed `src/features/reports/reports.css`: prevent the record-status column from shrinking and keep its badge labels on one line. Previously, long record details could squeeze Completed, Dispatched, Queued, Open and Urgent into narrow stacks of letters. Record details still wrap; mobile status/priority badges remain vertically stacked and desktop badges retain their horizontal arrangement. The change is scoped to Reports, preserving shared badge styles, routes, data and the 700px/1100px breakpoints. No dependencies or third-party code added.
+- Added ignored local `e2e/report-status-layout.spec.ts`, included in the existing strict browser-test TypeScript project. Before the fix, Chromium reproduced a badge split across six text lines. After the fix, with `APP_BASE_URL=http://127.0.0.1:4177`, `npm run test:e2e -- --project=chromium e2e/report-status-layout.spec.ts e2e/reports-ai.spec.ts` passed all 10 cases (exit 0). Checked all six workflow statuses plus Urgent with long fictional record details, single-line/non-overflowing labels, non-overlapping columns, linked navigation and no page overflow at 320/390/700/701/1100/1101/1440px. Existing Reports/AI checks covered filters, CSV export/failure, empty states, keyboard navigation and reconciliation with OTR/Shop updates on phone and desktop.
+- `npm run lint`, `npm test` (13 files, 56 tests), `npm run build` (strict referenced TypeScript projects and Vite), `npm run typecheck:browser` and `git diff --check` passed. The existing >500 kB main-chunk advisory remains at 549.51 kB on this main-based fix branch. Visually inspected 320px and 1440px screenshots; separate self-review checked stylesheet order, shared record/badge cascade, scoped ownership and TypeScript coverage. Other browsers, physical devices and screen-reader speech were not checked. No commit, push, remote CI or deployment for this fix; the earlier effects remain on their published feature branch.
+
 ### 2026-12-06 — Verify focused commits for publication
 
 - Organized the pending work into eight Conventional Commits for shared UI primitives, OTR, Shop, dashboard presentation, shell/navigation, the local assistant, Reports and documentation. Fast-forwarded the existing task branch to the already-merged `origin/main` baseline without changing its source tree. Preserved the local-only browser-test/instruction policy; no merge or deployment is included.
