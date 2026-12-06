@@ -1,15 +1,40 @@
-import { isUnfinishedWorkOrder } from '@/operations/selectors'
 import { useState } from 'react'
+import { Copy as CopyIcon } from 'lucide-react'
+import { isUnfinishedWorkOrder } from '@/operations/selectors'
 import { Link, useParams } from 'react-router'
 import { StatusBadge } from '@/components/status-badge'
-import { Label } from '@/components/ui/label'
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@/components/ui/select'
+import { Button } from '@/components/ui/button'
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table'
 import { sampleSummary } from '@/data/demo'
 import { workOrderStatuses } from '@/operations/model'
 import type { Incident, Operation, Operations, WorkOrder } from '@/operations/model'
+import { Label } from '@/components/ui/label'
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@/components/ui/select'
+import './shop.css'
 
-function Reference({ order }: { order: WorkOrder }) {
-  return <><p>Created <time dateTime={order.createdAt}>{new Date(order.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</time></p><details><summary>Full work-order reference</summary><p className="detail-notes record-reference">{order.id}</p></details></>
+const createdDate = new Intl.DateTimeFormat(undefined, { day: '2-digit', month: 'short', year: 'numeric' })
+const createdTime = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short' })
+
+function QueueReference({ id }: { id: string }) {
+  const [feedback, setFeedback] = useState('')
+
+  async function copyReference() {
+    try {
+      await navigator.clipboard.writeText(id)
+      setFeedback('Reference copied.')
+    } catch {
+      setFeedback('Could not copy. Expand Full reference to select and copy the text.')
+    }
+  }
+
+  return <div className="shop-reference">
+    <span className="shop-reference-preview">{id}</span>
+    <div className="shop-reference-controls">
+      <details><summary>Full reference</summary><p className="record-reference">{id}</p></details>
+      <Button variant="ghost" size="sm" className="inline-link shop-copy" aria-label={`Copy work-order reference ${id}`} title="Copy work-order reference" onClick={copyReference}><CopyIcon className="shop-copy-icon" aria-hidden="true" /><span className="shop-copy-text">Copy</span></Button>
+    </div>
+    <p className="shop-copy-feedback" role="status">{feedback}</p>
+  </div>
 }
 
 export function Shop({ state }: { state: Operations }) {
@@ -19,15 +44,34 @@ export function Shop({ state }: { state: Operations }) {
     <p className="summary-context">This queue shows {state.workOrders.length} browser-local orders ({active} unfinished). Overview Work Orders adds {sampleSummary.workOrders} fixed samples to all local orders; the application card adds {sampleSummary.shopJobs} sample jobs to unfinished local orders. Samples are not editable here. Estimates, inventory and invoicing are unavailable.</p>
     <section className="panel" aria-labelledby="orders-title">
       <div className="panel-header"><h2 id="orders-title">Work orders</h2></div>
-      {state.workOrders.length ? <ul className="records work-orders">{state.workOrders.map(order => {
-        const incident = state.incidents.find(item => item.id === order.incidentId)
-        return <li key={order.id} id={order.id}>
-          <div><Link className="inline-link" to={`/shop/${order.id}`}><strong>{incident?.unit ?? 'Source unavailable'}</strong><span>Review work order</span></Link><Reference order={order} /><Link className="inline-link" to={`/otr/${order.incidentId}`}>View source incident</Link></div>
-          <StatusBadge status={order.status} />
-        </li>
-      })}</ul> : <p className="empty">No work orders yet. <Link className="inline-link" to="/otr">Open OTR and transfer an incident</Link> to get started.</p>}
+      {state.workOrders.length ? <Table className="shop-orders" role="table" aria-labelledby="orders-title">
+        <TableHeader role="rowgroup"><TableRow role="row">
+          <TableHead scope="col" role="columnheader">Unit</TableHead>
+          <TableHead scope="col" role="columnheader">Work-order reference</TableHead>
+          <TableHead scope="col" role="columnheader">Created</TableHead>
+          <TableHead scope="col" role="columnheader">Status</TableHead>
+          <TableHead scope="col" role="columnheader">Action</TableHead>
+        </TableRow></TableHeader>
+        <TableBody role="rowgroup">{state.workOrders.map(order => {
+          const incident = state.incidents.find(item => item.id === order.incidentId)
+          const created = new Date(order.createdAt)
+          return <TableRow key={order.id} id={order.id} role="row">
+            <TableHead scope="row" role="rowheader" className="shop-unit">{incident?.unit ?? 'Source unavailable'}</TableHead>
+            <TableCell role="cell" className="shop-reference-cell"><QueueReference id={order.id} /></TableCell>
+            <TableCell role="cell" className="shop-created-cell"><time className="shop-created" dateTime={order.createdAt}>{createdDate.format(created)} / {createdTime.format(created)}</time></TableCell>
+            <TableCell role="cell" className="shop-status-cell"><StatusBadge status={order.status} /></TableCell>
+            <TableCell role="cell" className="shop-actions-cell"><div className="shop-actions">
+              <Link className="inline-link shop-review" to={`/shop/${order.id}`}>Review work order <span aria-hidden="true">→</span></Link>
+              <Link className="inline-link" to={`/otr/${order.incidentId}`}>View source incident</Link>
+            </div></TableCell>
+          </TableRow>
+        })}</TableBody></Table> : <p className="empty">No work orders yet. <Link className="inline-link" to="/otr">Open OTR and transfer an incident</Link> to get started.</p>}
     </section>
   </>
+}
+
+function Reference({ order }: { order: WorkOrder }) {
+  return <><p>Created <time dateTime={order.createdAt}>{new Date(order.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</time></p><details><summary>Full work-order reference</summary><p className="detail-notes record-reference">{order.id}</p></details></>
 }
 
 export function WorkOrderDetails({ state, update }: { state: Operations; update: (action: Operation) => boolean }) {
