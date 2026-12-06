@@ -3,7 +3,7 @@
 .work-order-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .work-order-header h2 { font-size: 24px; }
 .work-order-status { display: grid; gap: 6px; justify-items: end; min-width: 0; max-width: 100%; }
-.work-order-status [role="combobox"] { width: 180px; max-width: 100%; height: auto; min-height: 36px; padding-block: 6px; }
+.work-order-status [role="combobox"] { width: clamp(140px, 20vw, 220px); max-width: 100%; height: auto; min-height: var(--control-min-height); padding-block: var(--control-padding-y); }
 .work-order-status .summary-context { text-align: right; }
 .work-order-metadata { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--border); color: var(--muted-foreground); font-size: 12px; }
 .work-order-metadata > div { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
@@ -13,7 +13,7 @@
 .work-order-metadata .work-order-reference { flex: 1; }
 .work-order-reference .record-full-reference summary { min-height: 32px; }
 .work-order-tabs { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.work-order-tabs [role="tab"] { min-height: 36px; padding: 0; border: 0; background: transparent; color: var(--foreground); cursor: pointer; font-weight: 600; text-align: left; }
+.work-order-tabs [role="tab"] { min-height: var(--control-min-height); padding: 0; border: 0; background: transparent; color: var(--foreground); cursor: pointer; font-size: var(--control-font-size); font-weight: 600; text-align: left; white-space: normal; }
 .work-order-tabs [role="tab"][data-state="active"] { color: var(--action-text); }
 .work-order-tabs [role="tab"]:hover { color: var(--action-text); font-style: italic; }
 .work-order-tab-content { display: grid; gap: 16px; padding-top: 12px; min-width: 0; line-height: 1.6; overflow-wrap: anywhere; }
@@ -23,9 +23,6 @@
 .work-order-source .record-metadata-grid { flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 0; }
 .work-order-source .inline-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
 .work-order-source .inline-link svg { flex: none; }
-@media (max-width: 1100px) {
-  .work-order-status [role="combobox"], .work-order-tabs [role="tab"], .work-order-source .inline-link, .work-order-reference .record-full-reference summary { min-height: 44px; }
-}
 @media (max-width: 700px) {
   .work-order-details { padding: 16px; }
   .work-order-header { flex-wrap: wrap; }
@@ -36,7 +33,7 @@
   .work-order-source .record-metadata-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (hover: none), (pointer: coarse) {
-  .work-order-status [role="combobox"], .work-order-tabs [role="tab"], .work-order-source .inline-link, .work-order-reference .record-full-reference summary { min-height: 44px; }
+  .work-order-source .inline-link, .work-order-reference .record-full-reference summary { min-height: var(--control-min-height); }
 }
 @media (forced-colors: active) {
   .work-order-tabs [role="tab"][data-state="active"] { color: LinkText; font-style: italic; }

@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Copy as CopyIcon } from 'lucide-react'
 import { isUnfinishedWorkOrder } from '@/operations/selectors'
 import { Link } from 'react-router'
 import { StatusBadge } from '@/components/status-badge'
 import { Button } from '@/components/ui/button'
+import { toast } from '@/components/ui/toast-manager'
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table'
 import { sampleSummary } from '@/data/demo'
 import type { Operations } from '@/operations/model'
@@ -13,24 +14,38 @@ const createdDate = new Intl.DateTimeFormat(undefined, { day: '2-digit', month: 
 const createdTime = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short' })
 
 function QueueReference({ id }: { id: string }) {
-  const [feedback, setFeedback] = useState('')
+  const preview = useRef<HTMLSpanElement>(null)
+  const [truncated, setTruncated] = useState(false)
+
+  useLayoutEffect(() => {
+    const element = preview.current
+    if (!element) return
+    let active = true
+    const measure = () => {
+      if (active) setTruncated(element.scrollWidth > element.clientWidth + 1)
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    measure()
+    void document.fonts.ready.then(measure)
+    return () => { active = false; observer.disconnect() }
+  }, [id])
 
   async function copyReference() {
     try {
       await navigator.clipboard.writeText(id)
-      setFeedback('Reference copied.')
+      toast.add({ id: 'copy-reference', title: 'Reference copied.', description: id, type: 'success', timeout: 5000, priority: 'low' })
     } catch {
-      setFeedback('Could not copy. Expand Full reference to select and copy the text.')
+      toast.add({ id: 'copy-reference', title: 'Could not copy.', description: truncated ? 'Expand Full reference to select and copy the text.' : 'Select and copy the reference text.', type: 'error', priority: 'high', timeout: 0 })
     }
   }
 
   return <div className="shop-reference">
-    <span className="shop-reference-preview">{id}</span>
+    <span ref={preview} className="shop-reference-preview">{id}</span>
     <div className="shop-reference-controls">
-      <details><summary>Full reference</summary><p className="record-reference">{id}</p></details>
+      {truncated && <details><summary>Full reference</summary><p className="record-reference">{id}</p></details>}
       <Button variant="ghost" size="sm" className="inline-link shop-copy" aria-label={`Copy work-order reference ${id}`} title="Copy work-order reference" onClick={copyReference}><CopyIcon className="shop-copy-icon" aria-hidden="true" /><span className="shop-copy-text">Copy</span></Button>
     </div>
-    <p className="shop-copy-feedback" role="status">{feedback}</p>
   </div>
 }
 
