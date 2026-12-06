@@ -1,17 +1,15 @@
-import { Activity, CalendarDays, ChartNoAxesCombined, ChevronDown, Grid2X2, House, Menu, MoreHorizontal, Search, Settings, Sparkles, TrainFront, Truck, Workflow, Wrench } from 'lucide-react'
+import { Activity, ChartNoAxesCombined, House, Menu, MoreHorizontal, Sparkles, TrainFront, Truck, Workflow, Wrench } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { DropdownMenu } from 'radix-ui'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import apexLogo from '@/assets/apex-logo.svg'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { NewIncidentLink } from '@/features/otr/new-incident-link'
 
 const navigation = [
   { path: '/', label: 'Overview', icon: House },
-  { path: '/applications', label: 'Applications', icon: Grid2X2 },
   { path: '/activity', label: 'Activity', icon: Activity },
   { path: '/otr', label: 'Operations', icon: Workflow },
   { path: '/incoming', label: 'Reports', icon: ChartNoAxesCombined },
-  { path: '/settings', label: 'Settings', icon: Settings },
 ]
 
 const applications = [
@@ -42,21 +40,16 @@ export function Shell({ routeOverlay }: { routeOverlay?: ReactNode }) {
             <div className="sheet-sections">
               <nav className="sheet-navigation" aria-label="Workspace navigation">
                 <h3>Workspace</h3>
-                {navigation.filter(({ path }) => path !== '/otr' && path !== '/settings').map(({ path, label, icon: Icon }) => <SheetClose asChild key={path}><NavLink to={path} end={path === '/'}><Icon aria-hidden="true" /><span>{label}</span></NavLink></SheetClose>)}
+                {navigation.filter(({ path }) => path !== '/otr').map(({ path, label, icon: Icon }) => <SheetClose asChild key={path}><NavLink to={path} end={path === '/'}><Icon aria-hidden="true" /><span>{label}</span></NavLink></SheetClose>)}
               </nav>
               <nav className="sheet-navigation sheet-applications" aria-label="Apex applications">
                 <h3>Applications</h3>
                 {applications.map(({ path, label, icon: Icon }) => <SheetClose asChild key={path}><NavLink to={path}><Icon aria-hidden="true" /><span>{label}</span></NavLink></SheetClose>)}
               </nav>
             </div>
-            <footer className="sheet-footer">
-              <SheetClose asChild><NavLink to="/settings"><Settings aria-hidden="true" /><span>Settings</span></NavLink></SheetClose>
-              <div className="sheet-workspace-note"><span className="sheet-workspace-mark">A</span><span>Apex workspace<small>Local demo</small></span></div>
-            </footer>
           </SheetContent>
         </Sheet>
         <Link to="/" className="tablet-brand" aria-label="Apex Command Centre home"><img src={apexLogo} alt="" /><span>APEX<small>PLATFORM</small></span></Link>
-        <Link to="/applications" className="tablet-explore" aria-label="Explore applications"><Search aria-hidden="true" /></Link>
       </header>
       <a href="#main" className="skip-link" onClick={(event) => {
         event.preventDefault()
@@ -69,40 +62,28 @@ export function Shell({ routeOverlay }: { routeOverlay?: ReactNode }) {
         </Link>
         <nav className="sheet-navigation" aria-label="Main navigation">
           <h3>Workspace</h3>
-          {navigation.filter(({ path }) => path !== '/otr' && path !== '/settings').map(({ path, label, icon: Icon }) => <NavLink key={path} to={path} end={path === '/'}><Icon aria-hidden="true" /><span>{label}</span></NavLink>)}
+          {navigation.filter(({ path }) => path !== '/otr').map(({ path, label, icon: Icon }) => <NavLink key={path} to={path} end={path === '/'}><Icon aria-hidden="true" /><span>{label}</span></NavLink>)}
         </nav>
         <nav className="sheet-navigation sheet-applications" aria-label="Desktop Apex applications">
           <h3>Applications</h3>
           {applications.map(({ path, label, icon: Icon }) => <NavLink key={path} to={path}><Icon aria-hidden="true" /><span>{label}</span></NavLink>)}
         </nav>
-        <footer className="sheet-footer desktop-sidebar-footer">
-          <NavLink to="/settings"><Settings aria-hidden="true" /><span>Settings</span></NavLink>
-          <div className="sheet-workspace-note"><span className="sheet-workspace-mark">A</span><span>Apex workspace<small>Local demo</small></span></div>
-        </footer>
       </aside>
       <main className="main" id="main" tabIndex={-1}>
         <div className="account-bar">
-          <Link className="activity-shortcut" to="/activity" aria-label="Open Activity" title="Open Activity"><Activity size={19} aria-hidden="true" /></Link>
-          <DropdownMenu.Root>
-            <DropdownMenu.Trigger className="account-control" aria-label="Owner profile menu">
-              <span className="avatar">NR</span><span className="profile-name">Nick Roberts<small>Owner</small></span><ChevronDown size={16} aria-hidden="true" />
-            </DropdownMenu.Trigger>
-            <DropdownMenu.Portal><DropdownMenu.Content className="floating-panel profile-menu" align="end" sideOffset={10}>
-              <DropdownMenu.Label>Nick · Demo owner</DropdownMenu.Label>
-              <p>Fictional profile · Local prototype</p>
-              <DropdownMenu.Item asChild><Link to="/settings">Workspace settings</Link></DropdownMenu.Item>
-            </DropdownMenu.Content></DropdownMenu.Portal>
-          </DropdownMenu.Root>
+          {pathname === '/otr' && <NewIncidentLink id="new-incident-header" className="action-link header-new-incident">New incident</NewIncidentLink>}
+          {pathname !== '/activity' && <Link className="activity-shortcut" to="/activity" aria-label="Open Activity" title="Open Activity"><Activity size={19} aria-hidden="true" /></Link>}
+          <div className="account-control" role="group" aria-label="Nick Reid, Owner">
+            <span className="avatar" aria-hidden="true">NR</span><span className="profile-name">Nick Reid<small>Owner</small></span>
+          </div>
         </div>
         <div className="content">
-          {pathname === '/' && <p className="dashboard-period"><CalendarDays aria-hidden="true" /><span>Sample week · Charts are fictional; local records are not filtered by date.</span></p>}
           <Outlet />
           {routeOverlay}
         </div>
       </main>
       <nav className="phone-navigation" aria-label="Phone navigation">
         <NavLink to="/" end><House aria-hidden="true" /><span>Overview</span></NavLink>
-        <NavLink to="/applications" className={['/shop', '/rail', '/otr', '/ai'].some(path => pathname.startsWith(path)) ? 'section-active' : undefined}><Grid2X2 aria-hidden="true" /><span>Apps</span></NavLink>
         <NavLink to="/activity"><Activity aria-hidden="true" /><span>Activity</span></NavLink>
         <button aria-label="More navigation" aria-haspopup="dialog" aria-expanded={navigationOpen} onClick={event => { navigationOpener.current = event.currentTarget; setNavigationOpen(true) }}><MoreHorizontal aria-hidden="true" /><span>More</span></button>
       </nav>

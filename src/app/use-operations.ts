@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { loadOperations, saveOperations, StorageConflict } from '@/data/storage'
-import { demoOperations } from '@/data/demo'
 import { operationsReducer } from '@/operations/model'
 import type { Operation, Operations } from '@/operations/model'
 
@@ -59,6 +58,5 @@ export function useOperations() {
     const state = operationsReducer(current.current.state, action)
     return state !== current.current.state && persist(state)
   }
-  function reset() { return persist(structuredClone(demoOperations)) }
-  return { state: snapshot.state, warning: [access, snapshot.warning].filter(Boolean).join(' '), update, reset, canEdit: !access }
+  return { state: snapshot.state, warning: [access, snapshot.warning].filter(Boolean).join(' '), update }
 }

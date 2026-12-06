@@ -4,7 +4,6 @@ import { useOperations } from '@/app/use-operations'
 import { Dashboard } from '@/features/dashboard/dashboard'
 import { ActivityPage } from '@/features/activity/activity-page'
 import { ApplicationsPage } from '@/features/applications/applications-page'
-import { SettingsPage } from '@/features/settings/settings-page'
 import { IncomingPage } from '@/features/incoming/incoming-page'
 import { OtrQueue } from '@/features/otr/otr'
 import { NewIncidentPage } from '@/features/otr/new-incident-page'
@@ -23,7 +22,7 @@ export default function App() {
   return <Toaster><WorkspaceNotifications warning={operations.warning} /><HashRouter><WorkspaceRoutes {...operations} /></HashRouter></Toaster>
 }
 
-function WorkspaceRoutes({ state, update, warning, reset, canEdit }: ReturnType<typeof useOperations>) {
+function WorkspaceRoutes({ state, update, warning }: ReturnType<typeof useOperations>) {
   const location = useLocation()
   const desktop = useDesktopIncidentForm()
   const creating = location.pathname === '/otr/new'
@@ -35,7 +34,6 @@ function WorkspaceRoutes({ state, update, warning, reset, canEdit }: ReturnType<
           <Route index element={<Dashboard state={state} />} />
           <Route path="applications" element={<ApplicationsPage state={state} />} />
           <Route path="activity" element={<ActivityPage state={state} />} />
-          <Route path="settings" element={<SettingsPage reset={reset} canEdit={canEdit} />} />
           <Route path="incoming" element={<IncomingPage />} />
           <Route path="otr" element={<OtrQueue state={state} />} />
           <Route path="otr/new" element={null} />
