@@ -6,7 +6,7 @@
 
 Install the following before starting:
 
-- **Node.js 22.19.0** and **npm 10.9.3**, the versions used for local development. npm is included with Node.js.
+- **Node.js 22.19.0 or a newer LTS version**. npm is included with Node.js.
 - **Git**, to clone the repository.
 - A modern web browser.
 
