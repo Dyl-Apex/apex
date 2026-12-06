@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-06 — Prepare add accessible toasts and fluid control primitives for publication
+
+- Add shared Base UI notifications and responsive primitive sizing, retaining accent-text focus and touch targets.
+- Final combined working-tree verification: `npm run lint`, `npm test` (56 passed), `npm run build`, `npm run typecheck:tooling`, `npm run typecheck:browser` and `git diff --check` passed. The build retains its >500 kB chunk advisory. Browser/push verification is recorded in the final documentation commit.
+
 ### 2026-12-06 — Tighten compact Shop row spacing
 
 - Commit preparation (2026-12-06): reviewed the final source, callers, CSS ownership/cascade, route ownership and strict TypeScript coverage. Re-ran `npm run lint` (passed), `npm test` (44 passed), `npm run build` (passed; existing 509.15 kB main-chunk advisory), `npm run typecheck:tooling` and `npm run typecheck:browser` (both passed). `npm run test:e2e -- --workers=3 e2e/shop-orders.spec.ts e2e/rail.spec.ts e2e/record-details.spec.ts e2e/theme.spec.ts` passed all 120 Chromium/Firefox/WebKit checks on the complete candidate. Visually reviewed Shop phone, Shop detail desktop and Rail modal screenshots. Browser tests/artifacts remain ignored. Reviewed dependency/configuration changes (none); the pre-commit working-tree scan covered all 96 publishable files and found none of the incident indicators from the local cleanup checker or hidden-space payloads. This is scoped evidence, not a general security guarantee. Remote CI, merge and deployment are not verified. Earlier entries describe historical iterations; this note records final commit preparation.

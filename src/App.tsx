@@ -1,3 +1,4 @@
+import { Toaster } from '@/components/ui/toast'
 import { HashRouter, Link, Route, Routes } from 'react-router'
 import { Shell } from '@/app/shell'
 import { useOperations } from '@/app/use-operations'
@@ -16,7 +17,7 @@ import { RailPage } from '@/features/rail/rail-page'
 export default function App() {
   const { state, update, warning, reset, canEdit } = useOperations()
   return (
-    <HashRouter>
+    <Toaster><HashRouter>
       <Routes>
         <Route element={<Shell warning={warning} />}>
           <Route index element={<Dashboard state={state} />} />
@@ -34,6 +35,6 @@ export default function App() {
           <Route path="*" element={<><h1>Page unavailable</h1><Link className="inline-link" to="/">Back to Command Centre</Link></>} />
         </Route>
       </Routes>
-    </HashRouter>
+    </HashRouter></Toaster>
   )
 }

@@ -1,0 +1,31 @@
+/* Shared primitive sizing. Feature-owned variants follow in their owning stylesheets. */
+[data-slot="button"], [data-slot="select-trigger"] {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: var(--control-min-height);
+  padding: var(--control-padding-y) var(--control-padding-x);
+  font-size: var(--control-font-size);
+  line-height: 1.4;
+  border-radius: var(--control-radius);
+}
+[data-slot="button"] { white-space: normal; overflow-wrap: anywhere; }
+:where([data-slot="button"], [data-slot="select-trigger"], [data-slot="select-item"]) svg { width: var(--control-icon-size); height: var(--control-icon-size); }
+[data-slot="button"]:where([data-size="sm"], [data-size="xs"]) {
+  min-height: max(calc(var(--control-height) - 4px), var(--touch-control-min));
+  padding-inline: calc(var(--control-padding-x) * .8);
+}
+[data-slot="button"]:where([data-size="lg"]) { min-height: calc(var(--control-min-height) + 4px); }
+[data-slot="button"]:where([data-size^="icon"]) { width: var(--control-min-height); height: var(--control-min-height); padding: 0; }
+[data-slot="select-trigger"] > [data-slot="select-value"] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+[data-slot="select-trigger"] .status-badge, [data-slot="select-item"] .status-badge { font-size: inherit; }
+[data-slot="input"] { height: auto; min-height: var(--control-min-height); padding: var(--control-padding-y) var(--control-padding-x); font-size: var(--control-font-size); line-height: 1.4; border-radius: var(--control-radius); }
+[data-slot="select-content"] { max-width: calc(100vw - 24px); }
+[data-slot="select-item"] {
+  min-height: var(--control-min-height);
+  padding-block: var(--control-padding-y);
+  font-size: var(--control-font-size);
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
