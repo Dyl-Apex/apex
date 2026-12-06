@@ -12,7 +12,7 @@ import { useDesktopIncidentForm } from '@/features/otr/use-desktop-incident-form
 import { IncidentDetailsPage } from '@/features/otr/incident-details-page'
 import { Shop } from '@/features/shop/shop'
 import { WorkOrderDetailsPage } from '@/features/shop/work-order-details-page'
-import { ApexAi } from '@/features/simulated/simulated'
+import { ApexAi } from '@/features/ai/ai-page'
 import { RailPage } from '@/features/rail/rail-page'
 import { Toaster } from '@/components/ui/toast'
 import { WorkspaceNotifications } from '@/app/workspace-notifications'
